@@ -1,0 +1,64 @@
+Erdős 137, the multiple_powerful_factors variant
+Lean verification materials for @yxchen-leo, prepared with Codex
+December 2026
+
+Distributed under the Apache License, Version 2.0 (see LICENSE).
+Existing copyright notices and credit comments in upstream code are retained.
+The original projects and their contributors are responsible for their own
+work. Inclusion here does not imply their endorsement of this application.
+
+Sources and adaptations
+
+* OpenAI, openai/math
+  https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean
+  The 507-file source closure of OAI.NumberTheory.ABC.Main is reproduced
+  unchanged in upstream.zip in the source distribution. The effective
+  form OAI.NumberTheory.ABC.Effective.Main has 569 source dependencies
+  including the entry module. It shares 491 of the above files. The other
+  78 files are reproduced unchanged in effective.zip from the same revision.
+  Original notices
+  include Johannes Hölzl (2017) and The Formal Conjectures Authors (2025).
+  port433.py records the changes for Lean 4.33.1. They concern renamed
+  interfaces, missing or older lemmas, and replacements of tactics and
+  proof steps. The 4.34.1 build uses the original bytes.
+
+* Left to Solve contributors, lefttosolve2/open-math-agents
+  https://github.com/lefttosolve2/open-math-agents/tree/cf6301851d11f36de39cf1633e29d82c1e61d1db
+  @FelixDou (R1, R2), @Noctluxis (R3), @nathanrblum-lab (R2.H2.R1)
+  and @Ciphore (R2.H1). The original files are kept in upstream.zip.
+  R2.H1 includes work from AlexKontorovich/PrimeNumberTheoremAnd at
+  55270df80721 and its listed contributors. See its source headers.
+  sources.py generates the adapted copies. The compact application
+  includes the two transfer lemmas from R2 and a single-term estimate
+  from R2.H2.R1. The three- and seven-shift arguments also benefited
+  from Left to Solve notes, including those by @iLvoznyi, @FelixDou
+  and @0thomas. The source package includes a copy of @0thomas's proposed
+  reduction in PR 276861 (commit e9cea6a290ac6053e4795fb1e0c374050a72cef9,
+  normalized line endings). FoldMain137 writes out its H2 statement and
+  supplies a proof. This proposal is used for comparison only.
+  PR277120.zip holds three original reductions and three H1 proofs by
+  @bennybuoy (PR 277120, commit d4ae474b699520df752e589579825b515eba0fa9).
+  The six files are compiled only in check_children.py. Center137.lean and
+  Consequences137.lean prove the respective H2 propositions independently.
+  The local type comparison also uses the original tools/oma_guard.lean
+  by the Left to Solve project (the file oma_guard.lean.txt, identified
+  by its SHA-256 in statement_check.py).
+  https://lefttosolve.com/p/Erdos137.erdos_137.variants.multiple_powerful_factors
+
+* The Formal Conjectures Authors, google-deepmind/formal-conjectures
+  https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  The types of the Erdős and ABC statements are compared with that pin.
+  Statement137.lean records the propositions without placeholder proofs.
+  In the optional kernel archive, reference/137.lean.txt and the reference
+  export are controls. They are kept separate from the positive proof.
+
+* Lean and the Mathlib community, including their dependencies and
+  contributors. The optional kernel archive contains the declarations
+  reachable in the Lean 4.33.1 proofs and in the reference statement.
+  https://github.com/leanprover/lean4/tree/819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474
+
+The two verification archives contain no prebuilt executable checker.
+The instructions identify the separately distributed checker projects.
+The mathematical account also cites prior conditional work by Sunay Venkat,
+Andrew Granville and Jonathan Sondow's work on Ramanujan primes.

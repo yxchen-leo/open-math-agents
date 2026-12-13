@@ -1,0 +1,8 @@
+100554 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed OMA.solution
+replayed E137Proof.Elementary.many
+replayed E137Proof.Elementary.many_high
+fresh closure replay OK, 348193 ms

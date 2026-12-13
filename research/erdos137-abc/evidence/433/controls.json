@@ -1,0 +1,15 @@
+{
+  "upstream_lean": {
+    "exit_code": 1,
+    "diagnostic": "unexpected axiom sorryAx"
+  },
+  "upstream_lean4lean": {
+    "exit_code": 1,
+    "diagnostic": "unexpected axiom sorryAx"
+  },
+  "nanoda_without_propext": {
+    "exit_code": 1,
+    "diagnostic": "export file declares unpermitted axiom \"propext\"",
+    "export_sha256": "21eff3227150324326bec1a8a2b1762d9bc6097842ea2a019fe56ea5d25de949"
+  }
+}

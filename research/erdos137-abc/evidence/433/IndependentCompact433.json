@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "21eff3227150324326bec1a8a2b1762d9bc6097842ea2a019fe56ea5d25de949",
+  "bytes": 922726921,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Elementary.many": {
+      "type": 16258966,
+      "value": 16258969
+    },
+    "OMA.solution": {
+      "type": 168986,
+      "value": 16258973
+    },
+    "E137Proof.Elementary.many_high": {
+      "type": 1517758,
+      "value": 16258974
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 101717 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Compact433.ndjson",
+    "use_stdin": false,
+    "num_threads": 2,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "OMA.solution",
+      "E137Proof.Elementary.many",
+      "E137Proof.Elementary.many_high"
+    ],
+    "pp_output_path": "ReadbackCompact433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

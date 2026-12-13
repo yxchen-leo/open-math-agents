@@ -1,0 +1,18 @@
+{
+  "kind": "local type comparison only",
+  "guard_sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+  "application_sha256": "084a03259e51231ed207e432d01e59c4482d406ca629962c8f0113913e15ab66",
+  "target": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+  "negative": {
+    "theorem": "E137Audit.zero_case",
+    "command": "#oma_guard proof E137Audit.zero_case @Erdos137.erdos_137.variants.multiple_powerful_factors",
+    "diagnostic": "OMA guard: E137Audit.zero_case does not have the catalogued statement's type",
+    "exit_code": 1
+  },
+  "positive": {
+    "theorem": "OMA.solution",
+    "command": "#oma_guard proof OMA.solution @Erdos137.erdos_137.variants.multiple_powerful_factors",
+    "diagnostic": "OMA guard: ok",
+    "exit_code": 0
+  }
+}

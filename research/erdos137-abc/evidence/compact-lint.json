@@ -1,0 +1,15 @@
+{
+  "file": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.lean",
+  "type": "proof",
+  "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+  "ok": false,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "FormalConjectures.ErdosProblems.«137»",
+  "errors": [
+    "only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'"
+  ],
+  "target": "type_of% @Erdos137.erdos_137.variants.multiple_powerful_factors",
+  "decl": "Erdos137.erdos_137.variants.multiple_powerful_factors"
+}

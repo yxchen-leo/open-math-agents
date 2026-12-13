@@ -1,0 +1,51 @@
+{
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "formal_source_sha256": "aec701ac8a19a3959478c27efc22b135b5ba4d073f7cde4000973f1bb3d0576c",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "shared_bytes": 9770115,
+  "shared_sha256": "6a3bdfca2a4882473f1ea220d5e81ed0e59c253d3bc80087c7efbad1465dfea4",
+  "reference_with_placeholder": {
+    "root": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+    "sha256": "c0d3b7f8c384f035a9decd939004f9caf11c1e75884210130bcff250cd2895b9",
+    "type_index": 168988,
+    "proof_index": 169058,
+    "new_type_nodes": 56,
+    "binder_labels": [
+      "k",
+      "n",
+      "m",
+      "hm",
+      "P",
+      "p",
+      "a._@._internal._hyg.0"
+    ],
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice",
+      "sorryAx"
+    ]
+  },
+  "proved": {
+    "root": "OMA.solution",
+    "sha256": "21eff3227150324326bec1a8a2b1762d9bc6097842ea2a019fe56ea5d25de949",
+    "type_index": 168986,
+    "proof_index": 16258973,
+    "new_type_nodes": 56,
+    "binder_labels": [
+      "k",
+      "n",
+      "m",
+      "_hm",
+      "P",
+      "p",
+      "a._@._internal._hyg.0"
+    ],
+    "axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "equal_de_bruijn_types": true
+}
