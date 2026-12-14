@@ -6,16 +6,21 @@ $$
  \left[1-(1-2^{-\ell})^s\right].
 $$
 
-The [standalone Lean proof](./MO94143.lean) proves convergence and the bound $\log_2 s+1/2$ for every positive integer $s$. The [elementary argument](./四项下界.md) gives the ten rational intervals. [DyadicProfile.lean](./DyadicProfile.lean) proves the exact extremum formula for the optimal constant, the strict $1/(10s)$ margin, and nonconvergence of the offset. The 20 decimal places below are checked separately by integer interval arithmetic. See the [proof guide](./倍增公式与最优常数.md).
+The [standalone Lean proof](./MO94143.lean) proves convergence and the bound $\log_2 s+1/2$ for every positive integer $s$. The [elementary argument](./四项下界.md) gives the ten rational intervals. [DyadicProfile.lean](./DyadicProfile.lean) proves the exact extremum formula for the optimal constant, the strict $1/(10s)$ margin, and nonconvergence of the offset. See the [proof guide](./倍增公式与最优常数.md).
 
-**Correction.** The tail in the product identity in §1 begins with $1-e^{-s}$. It is $Q(s)$, so the first term of the error estimate in §2 has been corrected accordingly. The two Lean proofs above are independent of this identity.
+[ProfileDigits.lean](./ProfileDigits.lean) gives strict rational bounds for both limiting offsets to 20 decimal places. Its [interval estimates](./最优常数的20位小数.md) and finite comparisons are checked in the Lean kernel. An independent Python calculation uses Hermite interpolation.
+
+**Correction.** The tail in the product identity in §1 begins with $1-e^{-s}$. It is $Q(s)$, so the first term of the error estimate in §2 has been corrected accordingly. The Lean proofs above are independent of this identity.
 
 With Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`, run the following in a POSIX shell in this directory with the project dependencies available.
 
 ~~~sh
 lake env lean -o MO94143.olean MO94143.lean
+lake env sh -c 'LEAN_PATH=.:$LEAN_PATH leanchecker -v MO94143'
 lake env sh -c 'LEAN_PATH=.:$LEAN_PATH lean -o DyadicProfile.olean DyadicProfile.lean'
 lake env sh -c 'LEAN_PATH=.:$LEAN_PATH leanchecker -v DyadicProfile'
+lake env sh -c 'LEAN_PATH=.:$LEAN_PATH lean -o ProfileDigits.olean ProfileDigits.lean'
+lake env sh -c 'LEAN_PATH=.:$LEAN_PATH leanchecker -v ProfileDigits'
 ~~~
 
 ## 结论
@@ -28,7 +33,11 @@ $$
 $$
  0.62949466975834344088<c_*<0.62949466975834344089 .
 $$
-最优常数是一个连续周期函数的最小值，下面给出精确表达式。随附的程序用整数进行区间运算，严格核验小数上下界。数学推导不依赖浮点数。
+常数 $c_*$ 也是 $S(s)-\log_2s$ 的下极限。上极限 $c^*$ 满足
+$$
+ 0.62951249321033706246<c^*<0.62951249321033706247 .
+$$
+两者分别是一个连续函数在 $[1,2]$ 上的最小值和最大值。下文给出极值公式和一种独立核验小数界的方法。[Lean 证明导读](./最优常数的20位小数.md)说明形式化中采用的不同估计。
 
 原帖中的 fedja 曾建议考虑 $\log_2 s$。[GitHub 讨论 #162214](https://github.com/lefttosolve2/open-math-agents/issues/162214) 中，sturdy4days 先前已报告另一对全参数估计及本地 Lean 验证，并指出[已合并的 Lean 题面](https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean)只处理 $s=1$ 的例子。这里考察的是最优统一加法常数和随尺度变化的余项。
 
@@ -156,4 +165,4 @@ PASS: 173 dyadic intervals, maximum depth 27
 0.62951249321033706246 < max < 0.62951249321033706247
 ~~~
 
-这是含可复现有限计算的数学证明。区间算法及其解析误差界尚未在 Lean 中逐条形式化。
+[Lean 证明](./ProfileDigits.lean)用倍增公式和三次多项式余项估计核验同一组小数界，覆盖 131 个子区间。本文的 Hermite 插值计算可作独立复核，Lean 证明不依赖 Python 输出。
