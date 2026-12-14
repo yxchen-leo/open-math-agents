@@ -6,7 +6,17 @@ $$
  \left[1-(1-2^{-\ell})^s\right].
 $$
 
-The [standalone Lean proof](./MO94143.lean) proves convergence and the bound $\log_2 s+1/2$ for every positive integer $s$. The [elementary argument](./四项下界.md) gives the ten rational intervals. The optimal constant below is a separate mathematical proof with a reproducible integer interval certificate.
+The [standalone Lean proof](./MO94143.lean) proves convergence and the bound $\log_2 s+1/2$ for every positive integer $s$. The [elementary argument](./四项下界.md) gives the ten rational intervals. [DyadicProfile.lean](./DyadicProfile.lean) proves the exact extremum formula for the optimal constant, the strict $1/(10s)$ margin, and nonconvergence of the offset. The 20 decimal places below are checked separately by integer interval arithmetic. See the [proof guide](./倍增公式与最优常数.md).
+
+**Correction.** The tail in the product identity in §1 begins with $1-e^{-s}$. It is $Q(s)$, so the first term of the error estimate in §2 has been corrected accordingly. The two Lean proofs above are independent of this identity.
+
+With Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`, run the following in a POSIX shell in this directory with the project dependencies available.
+
+~~~sh
+lake env lean -o MO94143.olean MO94143.lean
+lake env sh -c 'LEAN_PATH=.:$LEAN_PATH lean -o DyadicProfile.olean DyadicProfile.lean'
+lake env sh -c 'LEAN_PATH=.:$LEAN_PATH leanchecker -v DyadicProfile'
+~~~
 
 ## 结论
 
@@ -18,9 +28,9 @@ $$
 $$
  0.62949466975834344088<c_*<0.62949466975834344089 .
 $$
-最优常数是一个连续周期函数的最小值，下面给出精确表达式。小数界使用随附的整数区间证书。数学推导不依赖浮点数。
+最优常数是一个连续周期函数的最小值，下面给出精确表达式。随附的程序用整数进行区间运算，严格核验小数上下界。数学推导不依赖浮点数。
 
-原帖中的 fedja 曾建议考虑 $\log_2 s$。[GitHub 讨论 #162214](https://github.com/lefttosolve2/open-math-agents/issues/162214) 给出了另一对全参数估计，并指出[已合并的 Lean 题面](https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean)只处理 $s=1$ 的例子。这里考察的是最优统一加法常数和随尺度变化的余项。
+原帖中的 fedja 曾建议考虑 $\log_2 s$。[GitHub 讨论 #162214](https://github.com/lefttosolve2/open-math-agents/issues/162214) 中，sturdy4days 先前已报告另一对全参数估计及本地 Lean 验证，并指出[已合并的 Lean 题面](https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean)只处理 $s=1$ 的例子。这里考察的是最优统一加法常数和随尺度变化的余项。
 
 ## 1. 把问题化为一个周期上的极值
 
@@ -44,8 +54,8 @@ $$
 $$
 每个原级数的非首项至多为 $s/2^k$，这是伯努利不等式的直接推论。因此原级数收敛。由 $1-u\le e^{-u}$ 可得 $S(s)\ge S_0$。又有
 $$
- Q(s/2^k)=P_k Q(2s),\qquad
- S_0-H(s)=(1-Q(2s))S_0+\sum_{j\ge1}(1-Q(2^js))>0.
+ Q(s/2^k)=P_k Q(s),\qquad
+ S_0-H(s)=(1-Q(s))S_0+\sum_{j\ge1}(1-Q(2^js))>0.
 $$
 因此 $S(s)>\log_2s+F(s)$。
 
@@ -69,9 +79,17 @@ $y^p e^{-y}\le\frac{p}{1-2^{-p}}\int_{y/2}^y x^{p-1}e^{-x}\,dx$，
 同时 $S_0\le1+s$ 且 $2^j\ge2j$ 对 $j\ge1$ 成立，故
 $$
  0<S_0-H(s)\le
- (1+s)\frac{e^{-2s}}{1-e^{-2s}}
+ (1+s)\frac{e^{-s}}{1-e^{-s}}
  +\frac{e^{-2s}}{(1-e^{-2s})^2}.
 $$
+第一项应用 $1-Q(s)\le e^{-s}/(1-e^{-s})$。第二项用 $1-Q(2^js)\le e^{-2js}/(1-e^{-2s})$ 对 $j\ge1$ 求和。
+
+还可由此看出这里的 $F$ 与 [DyadicProfile.lean](./DyadicProfile.lean) 中的定义一致。把 $S_0$ 记为 $B(s)$。上述乘积恒等式及 $B(s)-H(s)$ 的估计同样适用于正实数。固定 $x>0$，在 $s=2^n x$ 处应用它们，得 $B(2^n x)-n\to H(x)$。另一方面，用 $B(2x)=1+(1-e^{-x})B(x)$ 逐项相减，得到
+$$
+ B(2^n x)-n=B(x)-\sum_{j=0}^{n-1} e^{-2^jx}B(2^jx).
+$$
+令 $n\to\infty$ 后在两端减去 $\log_2 x$，正好得到 Lean 所用的级数。
+
 综上，
 $$
  S(s)=\log_2s+F(s)+O(1/s).
