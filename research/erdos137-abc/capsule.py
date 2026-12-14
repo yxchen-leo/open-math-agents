@@ -11,6 +11,7 @@ import lzma
 from pathlib import Path
 import subprocess as sp
 import tempfile
+import trace_compact
 from compare_exports import compare, ensure, sha, TARGET, FC_FILE, PERMITTED
 
 PIN='7aa17cf6d5aca6a298db935f5a317076db2d1e25'
@@ -80,6 +81,9 @@ def main():
         ensure(comparison==json.loads((HERE/'TypeComparison.json').read_bytes()),'comparison changed')
         print('The exported propositions agree up to bound names.',flush=True)
         print('Positive proof object SHA-256',OBJ,flush=True)
+        terms=trace_compact.trace(obj)
+        ensure(terms==json.loads((HERE/'TermTrace.json').read_bytes()),'different proof terms')
+        print('Checked four proof terms and eight paths, including the call to the ABC theorem.',flush=True)
         if a.inspect:
             print('Inspection only. Proof checking was skipped.')
             return

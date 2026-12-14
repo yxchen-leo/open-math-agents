@@ -1,0 +1,2 @@
+'OAI.NumberTheory.ABC.Effective.log_radical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ABC.Effective.explicit_abc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

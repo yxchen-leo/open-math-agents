@@ -1,0 +1,539 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "source_graph": "b9cd2490502226a29dbe7ad5720a29251d9ae05f336fd471823d15a298e3638a",
+  "abc": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "short_file_sha256": "084a03259e51231ed207e432d01e59c4482d406ca629962c8f0113913e15ab66",
+  "replay": true,
+  "expected_axioms": "[propext, Classical.choice, Quot.sound]",
+  "modules": [
+    {
+      "module": "FormalConjectures.ErdosProblems.137",
+      "sha256": "aec701ac8a19a3959478c27efc22b135b5ba4d073f7cde4000973f1bb3d0576c",
+      "types_only": true
+    },
+    {
+      "module": "FormalConjectures.Wikipedia.ABC",
+      "sha256": "e05d9ee80f0e05233958028176323b94341eececc0defd9449b8ddeb11dbca88",
+      "types_only": true
+    },
+    {
+      "module": "Compact433",
+      "sha256": "084a03259e51231ed207e432d01e59c4482d406ca629962c8f0113913e15ab66",
+      "axioms_checked": []
+    },
+    {
+      "module": "AuditCompact433",
+      "sha256": "48bb4fcf2c27d9de56c7d076a8a844d415283044761bf0f0234dcb68e9b138b0",
+      "axioms_checked": [
+        "OMA.solution",
+        "E137Proof.Elementary.many",
+        "E137Proof.Elementary.many_high"
+      ]
+    },
+    {
+      "module": "Statement137",
+      "sha256": "556404ddf62f612480ed189a41b38e2facaaa9891d27a7f5c2e9109b6cfd7cb1",
+      "axioms_checked": []
+    },
+    {
+      "module": "Reduction137",
+      "sha256": "c4cdeba9547c9bff4c3df04f82bfca84deec8832aabd99b8b91acc10f8d4e09a",
+      "axioms_checked": []
+    },
+    {
+      "module": "Fixed137",
+      "sha256": "c1cc90a316575e3e5be4d878b37635a98639fd550a081b2f1d436b9bd0c442c3",
+      "axioms_checked": []
+    },
+    {
+      "module": "Polynomial137",
+      "sha256": "08d16ef888d7b4c5e0c767b503ae67839b8b197f91a159a3fb2990a36f225e8f",
+      "axioms_checked": []
+    },
+    {
+      "module": "ThreeTerms",
+      "sha256": "323ebbf026932390980f9d594d47d007a58d9620ad7c4a124c26966a567548c0",
+      "axioms_checked": []
+    },
+    {
+      "module": "Windows137",
+      "sha256": "7858f2ca822c7e089ab305636a3c6564615b4cdbafa7a93511c34439db4314dc",
+      "axioms_checked": []
+    },
+    {
+      "module": "Close137",
+      "sha256": "b1c826d0fff40c01094b3ab7e352e8e2c068c6aadd57e391322bb7d7a36dd26b",
+      "axioms_checked": []
+    },
+    {
+      "module": "Solution137",
+      "sha256": "a577e93a08785a64e30c0d243847aa42f263e9058012a2e6f161908353a05039",
+      "axioms_checked": [
+        "OAI.NumberTheory.ABC.abc",
+        "H1Finish.polynomial",
+        "E137Proof.radical_window",
+        "E137Proof.fixed_proved",
+        "E137Proof.solution",
+        "Erdos137.erdos_137.variants.multiple_powerful_factors"
+      ]
+    },
+    {
+      "module": "ChooseBound",
+      "sha256": "92bd49513731a267ee33f3d8947e98183aaccfea6b391630f993befac0a64725",
+      "axioms_checked": []
+    },
+    {
+      "module": "ChooseUpper",
+      "sha256": "d2120f12d22d0f475ce47112521ab4d7c00433a84461dccde4a93c38be65972e",
+      "axioms_checked": []
+    },
+    {
+      "module": "ChooseMany",
+      "sha256": "662e59cc3a79e6462eadb6946eeff482122bb88794bc82153246189d5fdaee48",
+      "axioms_checked": []
+    },
+    {
+      "module": "Rows",
+      "sha256": "7d0afd14af9e1a887a93bd676ae8e6db47eaf1686b38aba6a00774947d551c18",
+      "axioms_checked": []
+    },
+    {
+      "module": "Seven",
+      "sha256": "c07c0b6680bf58d780430d5dddc2ca97d080dacb8c6514d99a2d0a885256668a",
+      "axioms_checked": []
+    },
+    {
+      "module": "High",
+      "sha256": "530464de134a2025fac9c8e6906cfcd6747bf7abeef61705c91e3f4c5bf02109",
+      "axioms_checked": []
+    },
+    {
+      "module": "Uniform",
+      "sha256": "16b4e38e66da51c875d6edf1cee1f1f95cbb4f6ba6e0e684639b07fc1352ad3e",
+      "axioms_checked": []
+    },
+    {
+      "module": "Quantitative137",
+      "sha256": "747c6d6b5f954fd53765745e340e57227d9291d4c01330889894483b1082f892",
+      "axioms_checked": [
+        "E137Proof.Elementary.low",
+        "E137Proof.Elementary.many_high",
+        "E137Proof.Elementary.many",
+        "E137Proof.Elementary.solution"
+      ]
+    },
+    {
+      "module": "Short137",
+      "sha256": "d4b80298330c405ab8ddba61709340386625e1166849de09271d2f0d127ecf69",
+      "axioms_checked": []
+    },
+    {
+      "module": "Counts",
+      "sha256": "d23d88b5292dd5f7249795fae98653e978b7a094ec9de26fee282f911bd5bce9",
+      "axioms_checked": []
+    },
+    {
+      "module": "Band",
+      "sha256": "28420672c1e49d0e621465d260113c0e674c21fabc208f7fd7c55a68ba29e459",
+      "axioms_checked": []
+    },
+    {
+      "module": "Minimum",
+      "sha256": "d498d4f9d97122f0f0e959ef7f52b6131874167c81d2ff442a08e8612ec885cc",
+      "axioms_checked": []
+    },
+    {
+      "module": "Sharp137",
+      "sha256": "b8e988e88a36bdfd4b7f6b12336af0897a1ea1bc4c406ca4e8e86684319b797f",
+      "axioms_checked": [
+        "E137Proof.Sharp.generous",
+        "E137Proof.Sharp.band_lower",
+        "E137Proof.Sharp.one_upper",
+        "E137Proof.Sharp.asymptotic",
+        "E137Proof.Sharp.expanded"
+      ]
+    },
+    {
+      "module": "Near",
+      "sha256": "ff1d294f5209ea2729521733d306a65fe7576348798c751644f441a832d70f49",
+      "axioms_checked": []
+    },
+    {
+      "module": "Localize",
+      "sha256": "6cd730e32572f0b8fbbbc58ba240871632a71e4abe4477689415c51049edd840",
+      "axioms_checked": []
+    },
+    {
+      "module": "Half",
+      "sha256": "8e22803e9e16feba87f9b10df298ae7d89860ba384244d97c539ed449d720617",
+      "axioms_checked": []
+    },
+    {
+      "module": "Ramanujan",
+      "sha256": "d1f20e844401bfc8e91f0ba54c888e3782b19d5d26197e1fed7e38136a40b0b1",
+      "axioms_checked": []
+    },
+    {
+      "module": "ExactMin",
+      "sha256": "979707a9683f9ccb29b62989fab706896e0b032520cec50188b0704c452f8a9b",
+      "axioms_checked": []
+    },
+    {
+      "module": "Conclusions137",
+      "sha256": "dd58388b9100b09f240526df5dffb49f066204433a01ff3f0ab89bc3e9cda193",
+      "axioms_checked": [
+        "OAI.NumberTheory.ABC.abc",
+        "Erdos137.erdos_137.variants.multiple_powerful_factors",
+        "E137Proof.Elementary.solution",
+        "E137Proof.Elementary.many",
+        "E137Proof.Elementary.many_high",
+        "E137Proof.first_route_step",
+        "E137Proof.third_route_step",
+        "E137Proof.Sharp.expanded",
+        "E137Proof.Sharp.minimizing_offsets",
+        "E137Proof.Sharp.loss_bound",
+        "E137Proof.Sharp.ram_value",
+        "E137Proof.Sharp.ram_strict",
+        "E137Proof.Sharp.minima",
+        "E137Proof.Sharp.every_length",
+        "E137Proof.Sharp.least_lengths"
+      ]
+    },
+    {
+      "module": "Inclusive137",
+      "sha256": "e56f8347688a3164c3c814d31d1bb9d8821d5a9567b80098c65757168d327b48",
+      "axioms_checked": [
+        "E137Proof.Sharp.inclusive_solution",
+        "E137Proof.Sharp.inclusive_threshold",
+        "E137Proof.Sharp.sharp_obstruction"
+      ]
+    },
+    {
+      "module": "ShiftBound137",
+      "sha256": "6a0746d715e9571bda0b998b9af0dc990f122e2d98e1df504cd342458b3f2862",
+      "axioms_checked": []
+    },
+    {
+      "module": "Extensions137",
+      "sha256": "14afa274733ca043df45299b8fe9b4830e5a5e8a92e6a15b36e3a2b043ae0181",
+      "axioms_checked": [
+        "E137Proof.Sharp.inclusive_solution",
+        "E137Proof.Sharp.inclusive_threshold",
+        "E137Proof.Sharp.sharp_obstruction",
+        "E137Proof.Sharp.from_lower",
+        "E137Proof.Sharp.all_cutoffs",
+        "E137Proof.Sharp.all_local",
+        "E137Proof.Sharp.exact_from",
+        "E137Proof.Sharp.all_minima"
+      ]
+    },
+    {
+      "module": "Positions137",
+      "sha256": "3f0443c3a19e98961aa1123f36cfe76ec1d1322568ae621b8d9b3d4af1bc45dd",
+      "axioms_checked": [
+        "E137Proof.Sharp.separated_iff",
+        "E137Proof.Sharp.separated_many",
+        "E137Proof.Sharp.separated_from",
+        "E137Proof.Sharp.separated_thresholds"
+      ]
+    },
+    {
+      "module": "All137",
+      "sha256": "0ab8687830f64d235df77039af3d30e49f484c3cf9d3a65860bd373b8c5c8f06",
+      "axioms_checked": [
+        "OAI.NumberTheory.ABC.abc",
+        "Erdos137.erdos_137.variants.multiple_powerful_factors",
+        "E137Proof.Elementary.solution",
+        "E137Proof.Elementary.many",
+        "E137Proof.Elementary.many_high",
+        "E137Proof.first_route_step",
+        "E137Proof.third_route_step",
+        "E137Proof.Sharp.expanded",
+        "E137Proof.Sharp.minimizing_offsets",
+        "E137Proof.Sharp.loss_bound",
+        "E137Proof.Sharp.ram_value",
+        "E137Proof.Sharp.ram_strict",
+        "E137Proof.Sharp.minima",
+        "E137Proof.Sharp.every_length",
+        "E137Proof.Sharp.least_lengths",
+        "E137Proof.Sharp.inclusive_solution",
+        "E137Proof.Sharp.inclusive_threshold",
+        "E137Proof.Sharp.sharp_obstruction",
+        "E137Proof.Sharp.from_lower",
+        "E137Proof.Sharp.all_cutoffs",
+        "E137Proof.Sharp.all_local",
+        "E137Proof.Sharp.exact_from",
+        "E137Proof.Sharp.all_minima",
+        "E137Proof.Sharp.separated_iff",
+        "E137Proof.Sharp.separated_many",
+        "E137Proof.Sharp.separated_from",
+        "E137Proof.Sharp.separated_thresholds",
+        "E137Proof.Sharp.zero_asymptotic",
+        "E137Proof.Sharp.separated_every_length",
+        "E137Proof.Sharp.positioned"
+      ]
+    },
+    {
+      "module": "Fold137",
+      "sha256": "f7af0fb25d59457588e2f529199225e31f27ed9735c7002a6f9fedd804ae6808",
+      "axioms_checked": []
+    },
+    {
+      "module": "Loss137",
+      "sha256": "2c45a1f6ed77d0b58b5938d5683e49eb823ad3ad427bb06f551f2f08ae088a93",
+      "axioms_checked": []
+    },
+    {
+      "module": "FoldLoss137",
+      "sha256": "137eac7acec32eb8cd0d6fc2104470979d12466f702c0124cda0234abc119ae2",
+      "axioms_checked": []
+    },
+    {
+      "module": "Cluster137",
+      "sha256": "7c1d96c62dad203b81b0037dad2847462ba11c740e4074dadf3433fdce4c3a91",
+      "axioms_checked": [
+        "E137Proof.Fold.cluster_bound"
+      ]
+    },
+    {
+      "module": "RowContent137",
+      "sha256": "02ed5aa7846bed5450f606891e4aa0fc49d83e1c21c27078583c5f5007cc14dc",
+      "axioms_checked": [
+        "E137Proof.Fold.two_exceptions",
+        "E137Proof.Fold.fixed_width"
+      ]
+    },
+    {
+      "module": "Pell137",
+      "sha256": "ec832dab8b419fc790a799c2d1b0b2b361a59903bd1e68bee9205b7a603994d8",
+      "axioms_checked": [
+        "E137Proof.Fold.prescribed",
+        "E137Proof.Fold.miss_two"
+      ]
+    },
+    {
+      "module": "Density137",
+      "sha256": "746f82535d86a60285047425f5a52c436b4b7090b1ecd9ff3e81aacd547ecbf9",
+      "axioms_checked": [
+        "E137Proof.Fold.weight_lower",
+        "E137Proof.Fold.row_density",
+        "E137Proof.Fold.height_ratio"
+      ]
+    },
+    {
+      "module": "Joint137",
+      "sha256": "8ba744f75d5d1afc1d8aa33f54e5b0a0708e79807991da78cdea1c2e7d5f880b",
+      "axioms_checked": [
+        "E137Proof.Fold.fixed_mass",
+        "E137Proof.Fold.eventually_full",
+        "E137Proof.Fold.exact_pair",
+        "E137Proof.Fold.fixed_separated",
+        "E137Proof.Fold.joint_finite",
+        "E137Proof.Fold.joint_iff",
+        "E137Proof.Fold.ordinary_finite",
+        "E137Proof.Fold.powerful_finite"
+      ]
+    },
+    {
+      "module": "FoldMain137",
+      "sha256": "66f6535ff03e5b063ba9b16bbe18b76f5f60ca11bfda6028323d96b28bdfd0d5",
+      "axioms_checked": [
+        "E137Proof.Fold.cluster",
+        "E137Proof.Fold.fixed_mass",
+        "E137Proof.Fold.mass_lower",
+        "E137Proof.Fold.density",
+        "E137Proof.Fold.ratio",
+        "E137Proof.Fold.almost_all",
+        "E137Proof.Fold.at_least_half",
+        "E137Proof.Fold.uniform",
+        "E137Proof.Fold.solution",
+        "E137Proof.Fold.prescribed",
+        "E137Proof.Fold.eventually_full",
+        "E137Proof.Fold.exact_pair",
+        "E137Proof.Fold.fixed_separated",
+        "E137Proof.Fold.joint_finite",
+        "E137Proof.Fold.joint_iff",
+        "E137Proof.Fold.ordinary_finite",
+        "E137Proof.Fold.powerful_finite",
+        "E137Proof.Fold.sparse_scales",
+        "E137Proof.Fold.proposed_step"
+      ]
+    },
+    {
+      "module": "Example137",
+      "sha256": "41ffe1dd99041e7f26e4ade83de571688708167535e2b4f832801837dfc73339",
+      "axioms_checked": [
+        "E137Proof.Demo.product_value",
+        "E137Proof.Demo.six_primes",
+        "E137Proof.Demo.example_862"
+      ]
+    },
+    {
+      "module": "Suite137",
+      "sha256": "d47fd68a2728fbe2d6adec1e42d9e2737b9221ca2befb6da0899a485bae2212e",
+      "axioms_checked": [
+        "OAI.NumberTheory.ABC.abc",
+        "Erdos137.erdos_137.variants.multiple_powerful_factors",
+        "E137Proof.Elementary.solution",
+        "E137Proof.Elementary.many",
+        "E137Proof.Elementary.many_high",
+        "E137Proof.first_route_step",
+        "E137Proof.third_route_step",
+        "E137Proof.Sharp.expanded",
+        "E137Proof.Sharp.minimizing_offsets",
+        "E137Proof.Sharp.loss_bound",
+        "E137Proof.Sharp.ram_value",
+        "E137Proof.Sharp.ram_strict",
+        "E137Proof.Sharp.minima",
+        "E137Proof.Sharp.every_length",
+        "E137Proof.Sharp.least_lengths",
+        "E137Proof.Sharp.inclusive_solution",
+        "E137Proof.Sharp.inclusive_threshold",
+        "E137Proof.Sharp.sharp_obstruction",
+        "E137Proof.Sharp.from_lower",
+        "E137Proof.Sharp.all_cutoffs",
+        "E137Proof.Sharp.all_local",
+        "E137Proof.Sharp.exact_from",
+        "E137Proof.Sharp.all_minima",
+        "E137Proof.Sharp.separated_iff",
+        "E137Proof.Sharp.separated_many",
+        "E137Proof.Sharp.separated_from",
+        "E137Proof.Sharp.separated_thresholds",
+        "E137Proof.Sharp.zero_asymptotic",
+        "E137Proof.Sharp.separated_every_length",
+        "E137Proof.Sharp.positioned",
+        "E137Proof.Fold.cluster",
+        "E137Proof.Fold.fixed_mass",
+        "E137Proof.Fold.mass_lower",
+        "E137Proof.Fold.density",
+        "E137Proof.Fold.ratio",
+        "E137Proof.Fold.almost_all",
+        "E137Proof.Fold.at_least_half",
+        "E137Proof.Fold.uniform",
+        "E137Proof.Fold.solution",
+        "E137Proof.Fold.prescribed",
+        "E137Proof.Fold.eventually_full",
+        "E137Proof.Fold.exact_pair",
+        "E137Proof.Fold.fixed_separated",
+        "E137Proof.Fold.joint_finite",
+        "E137Proof.Fold.joint_iff",
+        "E137Proof.Fold.ordinary_finite",
+        "E137Proof.Fold.powerful_finite",
+        "E137Proof.Fold.sparse_scales",
+        "E137Proof.Fold.proposed_step",
+        "E137Proof.Demo.product_value",
+        "E137Proof.Demo.six_primes",
+        "E137Proof.Demo.example_862"
+      ]
+    },
+    {
+      "module": "FormalR1",
+      "sha256": "f1a7b6f93dfda2032585c4dfd3d11c40db0b37b57da1933ca01ecfab10f72f2d",
+      "axioms_checked": []
+    },
+    {
+      "module": "FormalR3",
+      "sha256": "f0f8a99f07b9c54204ca87284daa385445875e285e52899a6b9ac1f4274639ab",
+      "axioms_checked": []
+    },
+    {
+      "module": "Compare433",
+      "sha256": "4dc84ff7e05562268633a1057e540d2d05317016784c0c0e700ff33ed36e000f",
+      "axioms_checked": [
+        "E137Proof.radical_window",
+        "E137Proof.R2Window.fixed",
+        "E137Proof.ofABC",
+        "E137Proof.platform_implication"
+      ]
+    },
+    {
+      "module": "Platform433",
+      "sha256": "afbca09f22d5164e0324f43f22ea780cd0b0319c10fe13135dc0b14fdb43cf2a",
+      "axioms_checked": [
+        "OAI.NumberTheory.ABC.abc",
+        "H1Finish.polynomial",
+        "E137Proof.ofABC",
+        "OMA.solution"
+      ]
+    },
+    {
+      "module": "Audit433",
+      "sha256": "6e49f8fe38d587fe3b999388380ee40d141a806cc085bca4bdae407bba2e2dd4",
+      "axioms_checked": [
+        "OMA.solution",
+        "E137Audit.route_one",
+        "E137Audit.route_two",
+        "E137Audit.route_three",
+        "E137Audit.second_solution",
+        "E137Proof.Sharp.expanded",
+        "E137Audit.precise_thresholds",
+        "E137Audit.minima"
+      ]
+    },
+    {
+      "module": "AuditPlus433",
+      "sha256": "f5d303cf606cd49dbf332b1d8fd229b16642ca5038dda5fb2fcc37e4f23e3886",
+      "axioms_checked": [
+        "OMA.solution",
+        "E137Audit.route_one",
+        "E137Audit.route_two",
+        "E137Audit.route_three",
+        "E137Audit.second_solution",
+        "E137Proof.Sharp.expanded",
+        "E137Audit.precise_thresholds",
+        "E137Audit.minima",
+        "E137Audit.third_solution",
+        "E137Audit.finite_all_lengths",
+        "E137Audit.separated_joint",
+        "E137Proof.Fold.cluster",
+        "E137Proof.Fold.fixed_mass",
+        "E137Proof.Fold.mass_lower",
+        "E137Proof.Fold.density",
+        "E137Proof.Fold.ratio",
+        "E137Proof.Fold.almost_all",
+        "E137Proof.Fold.at_least_half",
+        "E137Proof.Fold.uniform",
+        "E137Proof.Fold.solution",
+        "E137Proof.Fold.prescribed",
+        "E137Proof.Fold.eventually_full",
+        "E137Proof.Fold.exact_pair",
+        "E137Proof.Fold.fixed_separated",
+        "E137Proof.Fold.joint_finite",
+        "E137Proof.Fold.joint_iff",
+        "E137Proof.Fold.ordinary_finite",
+        "E137Proof.Fold.powerful_finite",
+        "E137Proof.Fold.sparse_scales",
+        "E137Proof.Fold.proposed_step"
+      ]
+    },
+    {
+      "module": "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2",
+      "sha256": "fa515b25f83095f04cff2c59973d232f17098e728bd333d3818d2d773ef9793a",
+      "axioms_checked": []
+    },
+    {
+      "module": "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R1",
+      "sha256": "22651104ecb638033244bb82b26c5fae55c1c70ec21af58b506b3367180a085e",
+      "axioms_checked": []
+    },
+    {
+      "module": "FormalR2H1",
+      "sha256": "94e85a50b5ce98edf7e2c45685e8dc72a87cf81b5b83561de78bdfbd9f38f0f4",
+      "axioms_checked": []
+    },
+    {
+      "module": "Verbatim433",
+      "sha256": "1ab079167187695213c2ef57d1e2caf325b1599f5658ff00112ea7eed01a600f",
+      "axioms_checked": [
+        "OMA.solution",
+        "Verbatim137.both_centers",
+        "Verbatim137.even_center",
+        "Verbatim137.odd_center",
+        "Verbatim137.window",
+        "Verbatim137.solution"
+      ]
+    }
+  ]
+}

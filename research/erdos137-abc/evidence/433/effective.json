@@ -1,0 +1,123 @@
+{
+  "core_sha256": "8c301198b495bd4d461e950c3cf301ebf2b098196b6c4a5525e842c9a9435eb2",
+  "replay": true,
+  "modules": [
+    {
+      "module": "ExplicitLow137",
+      "sha256": "c5dd97f2e53e7e916ba2dc49e7a3bc9a2f6b7d2477a14511da4d24d81999ce57",
+      "axioms_checked": []
+    },
+    {
+      "module": "ExplicitHigh137",
+      "sha256": "f42d307668e2b02a0c9ecc673ef490ed8097c97c44038fe5a5c11dbdd8cb74a0",
+      "axioms_checked": []
+    },
+    {
+      "module": "Effective137",
+      "sha256": "7bc24dbcee0e556147ded14587a87071690910345ed242f99ee41650fb4016a5",
+      "axioms_checked": [
+        "E137Proof.Explicit.root_bound",
+        "E137Proof.Explicit.low_at",
+        "E137Proof.Explicit.power_at",
+        "E137Proof.Explicit.cutoff_value",
+        "E137Proof.Explicit.explicit_control",
+        "E137Proof.Explicit.at_high",
+        "E137Proof.Explicit.sufficient",
+        "E137Proof.Explicit.all_lengths",
+        "E137Proof.Explicit.allow_zero",
+        "E137Proof.Explicit.inclusive",
+        "E137Proof.Explicit.solution"
+      ]
+    },
+    {
+      "module": "ExplicitPair137",
+      "sha256": "ba06444b5d096d93203e9c4d414113e3b2c7c71b3a718523b66d4924500f52ee",
+      "axioms_checked": []
+    },
+    {
+      "module": "ExplicitFrontier137",
+      "sha256": "cb96910a59b4a5f3e33a8dbaa592e9134b73bc631748401b27b1c2426960ec82",
+      "axioms_checked": [
+        "E137Proof.Explicit.root_bound",
+        "E137Proof.Explicit.low_at",
+        "E137Proof.Explicit.power_at",
+        "E137Proof.Explicit.cutoff_value",
+        "E137Proof.Explicit.explicit_control",
+        "E137Proof.Explicit.at_high",
+        "E137Proof.Explicit.sufficient",
+        "E137Proof.Explicit.all_lengths",
+        "E137Proof.Explicit.allow_zero",
+        "E137Proof.Explicit.inclusive",
+        "E137Proof.Explicit.solution",
+        "E137Proof.Explicit.level_value",
+        "E137Proof.Explicit.power_abc",
+        "E137Proof.Explicit.triple_at",
+        "E137Proof.Explicit.two_small",
+        "E137Proof.Explicit.long",
+        "E137Proof.Explicit.frontier",
+        "E137Proof.Explicit.sharp_height",
+        "E137Proof.Explicit.separated_all",
+        "E137Proof.Explicit.separated_zero",
+        "E137Proof.Explicit.bad_box",
+        "E137Proof.Explicit.ordinary_box",
+        "E137Proof.Explicit.one_in_three",
+        "E137Proof.Explicit.disjoint_triples",
+        "E137Proof.Explicit.short_endpoint",
+        "E137Proof.Explicit.one_endpoint",
+        "E137Proof.Explicit.powerful_endpoint"
+      ]
+    },
+    {
+      "module": "Effective433",
+      "sha256": "ea5288b386e2637e42b199b6ed3a0181e665ff40e10d650ae8a8c164cb61fc64",
+      "axioms_checked": [
+        "E137Proof.Explicit.root_bound",
+        "E137Proof.Explicit.low_at",
+        "E137Proof.Explicit.power_at",
+        "E137Proof.Explicit.cutoff_value",
+        "E137Proof.Explicit.explicit_control",
+        "E137Proof.Explicit.at_high",
+        "E137Proof.Explicit.sufficient",
+        "E137Proof.Explicit.all_lengths",
+        "E137Proof.Explicit.allow_zero",
+        "E137Proof.Explicit.inclusive",
+        "E137Proof.Explicit.solution",
+        "OMA.solution"
+      ]
+    },
+    {
+      "module": "EffectiveSet433",
+      "sha256": "33e35b6efc4cd1928718a70b67f2a0dd8a965f2dc0ce1381047e98483042b0dc",
+      "axioms_checked": [
+        "E137Proof.Explicit.root_bound",
+        "E137Proof.Explicit.low_at",
+        "E137Proof.Explicit.power_at",
+        "E137Proof.Explicit.cutoff_value",
+        "E137Proof.Explicit.explicit_control",
+        "E137Proof.Explicit.at_high",
+        "E137Proof.Explicit.sufficient",
+        "E137Proof.Explicit.all_lengths",
+        "E137Proof.Explicit.allow_zero",
+        "E137Proof.Explicit.inclusive",
+        "E137Proof.Explicit.solution",
+        "E137Proof.Explicit.level_value",
+        "E137Proof.Explicit.power_abc",
+        "E137Proof.Explicit.triple_at",
+        "E137Proof.Explicit.two_small",
+        "E137Proof.Explicit.long",
+        "E137Proof.Explicit.frontier",
+        "E137Proof.Explicit.sharp_height",
+        "E137Proof.Explicit.separated_all",
+        "E137Proof.Explicit.separated_zero",
+        "E137Proof.Explicit.bad_box",
+        "E137Proof.Explicit.ordinary_box",
+        "E137Proof.Explicit.one_in_three",
+        "E137Proof.Explicit.disjoint_triples",
+        "E137Proof.Explicit.short_endpoint",
+        "E137Proof.Explicit.one_endpoint",
+        "E137Proof.Explicit.powerful_endpoint",
+        "OMA.solution"
+      ]
+    }
+  ]
+}

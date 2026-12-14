@@ -1,0 +1,32 @@
+102669 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.Explicit.root_bound
+replayed E137Proof.Explicit.low_at
+replayed E137Proof.Explicit.power_at
+replayed E137Proof.Explicit.cutoff_value
+replayed E137Proof.Explicit.explicit_control
+replayed E137Proof.Explicit.at_high
+replayed E137Proof.Explicit.sufficient
+replayed E137Proof.Explicit.all_lengths
+replayed E137Proof.Explicit.allow_zero
+replayed E137Proof.Explicit.inclusive
+replayed E137Proof.Explicit.solution
+replayed E137Proof.Explicit.level_value
+replayed E137Proof.Explicit.power_abc
+replayed E137Proof.Explicit.triple_at
+replayed E137Proof.Explicit.two_small
+replayed E137Proof.Explicit.long
+replayed E137Proof.Explicit.frontier
+replayed E137Proof.Explicit.sharp_height
+replayed E137Proof.Explicit.separated_all
+replayed E137Proof.Explicit.separated_zero
+replayed E137Proof.Explicit.bad_box
+replayed E137Proof.Explicit.ordinary_box
+replayed E137Proof.Explicit.one_in_three
+replayed E137Proof.Explicit.disjoint_triples
+replayed E137Proof.Explicit.short_endpoint
+replayed E137Proof.Explicit.one_endpoint
+replayed E137Proof.Explicit.powerful_endpoint
+fresh closure replay OK, 565787 ms

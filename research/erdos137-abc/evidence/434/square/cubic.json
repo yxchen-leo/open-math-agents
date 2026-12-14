@@ -1,0 +1,34 @@
+{
+  "square_sha256": "5f900fecca91cc6fe576815d11151b1001b870ca521090f5ee2f4d392a72ae8b",
+  "module": "Cubic137",
+  "sha256": "3bf86b2cf84d3ed36f789b03011f1001e8430fd82d573e5b0f882f75adebce75",
+  "replay": true,
+  "axioms_checked": [
+    "E137Proof.Cubic.quotient_count",
+    "E137Proof.Cubic.quotient_small",
+    "E137Proof.Cubic.low",
+    "E137Proof.Cubic.identity",
+    "E137Proof.Cubic.product_four",
+    "E137Proof.Cubic.high",
+    "E137Proof.Cubic.cubic_list",
+    "E137Proof.Cubic.of_list",
+    "E137Proof.Cubic.many_of_input",
+    "E137Proof.Cubic.many",
+    "E137Proof.Cubic.solution",
+    "OMA.solution"
+  ],
+  "axiom_report": [
+    "'E137Proof.Cubic.quotient_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.quotient_small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.low' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.identity' depends on axioms: [propext]",
+    "'E137Proof.Cubic.product_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.high' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.cubic_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.of_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.many_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.many' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Cubic.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

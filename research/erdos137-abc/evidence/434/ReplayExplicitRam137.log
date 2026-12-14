@@ -1,0 +1,31 @@
+102948 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.Periodic.lower_comparison
+replayed E137Proof.Periodic.coefficients
+replayed E137Proof.Periodic.theta_limits
+replayed E137Proof.Periodic.far_half
+replayed E137Proof.Periodic.many_factors
+replayed E137Proof.Periodic.rival
+replayed E137Proof.Explicit.exact_necessity
+replayed E137Proof.Explicit.exact_sufficiency
+replayed E137Proof.Explicit.exact_all
+replayed E137Proof.Explicit.moving_minimum
+replayed E137Proof.Explicit.exact_minima
+replayed E137Proof.Explicit.endpoint_minimum
+replayed E137Proof.Explicit.moving_threshold
+replayed E137Proof.Explicit.exact_thresholds
+replayed E137Proof.Periodic.ram_log
+replayed E137Proof.Periodic.ram_bound
+replayed E137Proof.Explicit.weighted_rule
+replayed E137Proof.Explicit.short_rule
+replayed E137Proof.Explicit.short_solution
+replayed E137Proof.Periodic.full_limits
+replayed E137Proof.Periodic.outer_effective
+replayed E137Proof.Explicit.outer_rows
+replayed E137Proof.Explicit.last_failure_test
+replayed E137Proof.Explicit.three_radius
+replayed E137Proof.Explicit.shift_rule
+replayed E137Proof.Explicit.first_change
+fresh closure replay OK, 571905 ms

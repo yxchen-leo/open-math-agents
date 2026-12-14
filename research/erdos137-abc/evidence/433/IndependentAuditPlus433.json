@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "2e85bf9dcf055dcc33d3c1a5cc4dca25526d5d279c4875c3dd9fc4d35d58baec",
+  "bytes": 1012387945,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "OMA.solution": {
+      "type": 1217121,
+      "value": 17625503
+    },
+    "E137Audit.route_one": {
+      "type": 17656822,
+      "value": 17656824
+    },
+    "E137Audit.route_two": {
+      "type": 1282773,
+      "value": 17656825
+    },
+    "E137Audit.route_three": {
+      "type": 17657336,
+      "value": 17658674
+    },
+    "E137Audit.second_solution": {
+      "type": 1217121,
+      "value": 17684381
+    },
+    "E137Proof.Sharp.expanded": {
+      "type": 17710576,
+      "value": 17710577
+    },
+    "E137Audit.precise_thresholds": {
+      "type": 17740214,
+      "value": 17740351
+    },
+    "E137Audit.minima": {
+      "type": 17741239,
+      "value": 17741327
+    },
+    "E137Proof.Fold.ratio": {
+      "type": 17806830,
+      "value": 17807764
+    },
+    "E137Proof.Fold.at_least_half": {
+      "type": 17808730,
+      "value": 17810498
+    },
+    "E137Proof.Fold.uniform": {
+      "type": 17662686,
+      "value": 17811263
+    },
+    "E137Proof.Fold.solution": {
+      "type": 1282774,
+      "value": 17811265
+    },
+    "E137Audit.third_solution": {
+      "type": 1217121,
+      "value": 17811266
+    },
+    "E137Proof.Fold.eventually_full": {
+      "type": 17819870,
+      "value": 17819998
+    },
+    "E137Proof.Fold.joint_finite": {
+      "type": 17820351,
+      "value": 17820694
+    },
+    "E137Proof.Fold.ordinary_finite": {
+      "type": 17820703,
+      "value": 17820755
+    },
+    "E137Proof.Fold.powerful_finite": {
+      "type": 17820876,
+      "value": 17821026
+    },
+    "E137Audit.finite_all_lengths": {
+      "type": 17821036,
+      "value": 17821037
+    },
+    "E137Proof.Fold.prescribed": {
+      "type": 17828871,
+      "value": 17829477
+    },
+    "E137Proof.Fold.exact_pair": {
+      "type": 17833217,
+      "value": 17833763
+    },
+    "E137Proof.Fold.joint_iff": {
+      "type": 17834303,
+      "value": 17834786
+    },
+    "E137Audit.separated_joint": {
+      "type": 17834303,
+      "value": 17834793
+    },
+    "E137Proof.Fold.cluster": {
+      "type": 17834805,
+      "value": 17834812
+    },
+    "E137Proof.Fold.fixed_mass": {
+      "type": 17834834,
+      "value": 17834841
+    },
+    "E137Proof.Fold.mass_lower": {
+      "type": 17834857,
+      "value": 17835177
+    },
+    "E137Proof.Fold.density": {
+      "type": 17806518,
+      "value": 17835182
+    },
+    "E137Proof.Fold.almost_all": {
+      "type": 17835439,
+      "value": 17836312
+    },
+    "E137Proof.Fold.fixed_separated": {
+      "type": 17836608,
+      "value": 17836986
+    },
+    "E137Proof.Fold.sparse_scales": {
+      "type": 17840380,
+      "value": 17842048
+    },
+    "E137Proof.Fold.proposed_step": {
+      "type": 17843848,
+      "value": 17846676
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 108504 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "AuditPlus433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "OMA.solution",
+      "E137Audit.route_one",
+      "E137Audit.route_two",
+      "E137Audit.route_three",
+      "E137Audit.second_solution",
+      "E137Proof.Sharp.expanded",
+      "E137Audit.precise_thresholds",
+      "E137Audit.minima",
+      "E137Audit.third_solution",
+      "E137Audit.finite_all_lengths",
+      "E137Audit.separated_joint",
+      "E137Proof.Fold.cluster",
+      "E137Proof.Fold.fixed_mass",
+      "E137Proof.Fold.mass_lower",
+      "E137Proof.Fold.density",
+      "E137Proof.Fold.ratio",
+      "E137Proof.Fold.almost_all",
+      "E137Proof.Fold.at_least_half",
+      "E137Proof.Fold.uniform",
+      "E137Proof.Fold.solution",
+      "E137Proof.Fold.prescribed",
+      "E137Proof.Fold.eventually_full",
+      "E137Proof.Fold.exact_pair",
+      "E137Proof.Fold.fixed_separated",
+      "E137Proof.Fold.joint_finite",
+      "E137Proof.Fold.joint_iff",
+      "E137Proof.Fold.ordinary_finite",
+      "E137Proof.Fold.powerful_finite",
+      "E137Proof.Fold.sparse_scales",
+      "E137Proof.Fold.proposed_step"
+    ],
+    "pp_output_path": "ReadbackAuditPlus433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

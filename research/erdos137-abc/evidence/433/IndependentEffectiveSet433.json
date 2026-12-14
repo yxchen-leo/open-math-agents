@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "f3405bafebd5a91e66e594ee2de0cd5b3eadba4202f25c25d7911b76bc6204db",
+  "bytes": 958385516,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Explicit.root_bound": {
+      "type": 104552,
+      "value": 105857
+    },
+    "E137Proof.Explicit.low_at": {
+      "type": 678605,
+      "value": 681457
+    },
+    "E137Proof.Explicit.power_at": {
+      "type": 689693,
+      "value": 689779
+    },
+    "E137Proof.Explicit.cutoff_value": {
+      "type": 893324,
+      "value": 893331
+    },
+    "E137Proof.Explicit.explicit_control": {
+      "type": 16734172,
+      "value": 16735228
+    },
+    "E137Proof.Explicit.at_high": {
+      "type": 16774228,
+      "value": 16774245
+    },
+    "E137Proof.Explicit.sufficient": {
+      "type": 16775215,
+      "value": 16775336
+    },
+    "E137Proof.Explicit.all_lengths": {
+      "type": 16775351,
+      "value": 16775384
+    },
+    "E137Proof.Explicit.allow_zero": {
+      "type": 16776395,
+      "value": 16776737
+    },
+    "E137Proof.Explicit.inclusive": {
+      "type": 16777622,
+      "value": 16777766
+    },
+    "E137Proof.Explicit.solution": {
+      "type": 16777785,
+      "value": 16777866
+    },
+    "E137Proof.Explicit.level_value": {
+      "type": 16777877,
+      "value": 16778016
+    },
+    "E137Proof.Explicit.power_abc": {
+      "type": 16778029,
+      "value": 16779031
+    },
+    "E137Proof.Explicit.triple_at": {
+      "type": 16841834,
+      "value": 16842608
+    },
+    "E137Proof.Explicit.two_small": {
+      "type": 16844306,
+      "value": 16844779
+    },
+    "E137Proof.Explicit.long": {
+      "type": 16849901,
+      "value": 16850126
+    },
+    "E137Proof.Explicit.frontier": {
+      "type": 16851963,
+      "value": 16852144
+    },
+    "E137Proof.Explicit.sharp_height": {
+      "type": 16863941,
+      "value": 16864133
+    },
+    "E137Proof.Explicit.separated_all": {
+      "type": 16864157,
+      "value": 16864187
+    },
+    "E137Proof.Explicit.separated_zero": {
+      "type": 16864982,
+      "value": 16865116
+    },
+    "E137Proof.Explicit.bad_box": {
+      "type": 16865126,
+      "value": 16865157
+    },
+    "E137Proof.Explicit.ordinary_box": {
+      "type": 16865294,
+      "value": 16865320
+    },
+    "E137Proof.Explicit.one_in_three": {
+      "type": 16867664,
+      "value": 16872521
+    },
+    "E137Proof.Explicit.disjoint_triples": {
+      "type": 16874386,
+      "value": 16874946
+    },
+    "E137Proof.Explicit.short_endpoint": {
+      "type": 16875492,
+      "value": 16875570
+    },
+    "E137Proof.Explicit.one_endpoint": {
+      "type": 16878012,
+      "value": 16878472
+    },
+    "E137Proof.Explicit.powerful_endpoint": {
+      "type": 16878481,
+      "value": 16878568
+    },
+    "OMA.solution": {
+      "type": 16777784,
+      "value": 16878569
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 103494 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "EffectiveSet433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Explicit.root_bound",
+      "E137Proof.Explicit.low_at",
+      "E137Proof.Explicit.power_at",
+      "E137Proof.Explicit.cutoff_value",
+      "E137Proof.Explicit.explicit_control",
+      "E137Proof.Explicit.at_high",
+      "E137Proof.Explicit.sufficient",
+      "E137Proof.Explicit.all_lengths",
+      "E137Proof.Explicit.allow_zero",
+      "E137Proof.Explicit.inclusive",
+      "E137Proof.Explicit.solution",
+      "E137Proof.Explicit.level_value",
+      "E137Proof.Explicit.power_abc",
+      "E137Proof.Explicit.triple_at",
+      "E137Proof.Explicit.two_small",
+      "E137Proof.Explicit.long",
+      "E137Proof.Explicit.frontier",
+      "E137Proof.Explicit.sharp_height",
+      "E137Proof.Explicit.separated_all",
+      "E137Proof.Explicit.separated_zero",
+      "E137Proof.Explicit.bad_box",
+      "E137Proof.Explicit.ordinary_box",
+      "E137Proof.Explicit.one_in_three",
+      "E137Proof.Explicit.disjoint_triples",
+      "E137Proof.Explicit.short_endpoint",
+      "E137Proof.Explicit.one_endpoint",
+      "E137Proof.Explicit.powerful_endpoint",
+      "OMA.solution"
+    ],
+    "pp_output_path": "ReadbackEffectiveSet433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

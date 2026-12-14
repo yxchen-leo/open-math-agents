@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "ad069249a176bb2a35ded3858e916031a2ff589b0b130fb6997ddd78b60d5b5a",
+  "bytes": 925642681,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Quartic.primorial_six": {
+      "type": 598985,
+      "value": 599384
+    },
+    "E137Proof.Quartic.ratio_supply": {
+      "type": 4384603,
+      "value": 4384811
+    },
+    "E137Proof.Quartic.ratio_low": {
+      "type": 4398422,
+      "value": 4401064
+    },
+    "E137Proof.Quartic.high_rows": {
+      "type": 4474989,
+      "value": 16280805
+    },
+    "E137Proof.Quartic.many": {
+      "type": 16281668,
+      "value": 16281800
+    },
+    "E137Proof.Quartic.solution": {
+      "type": 16285810,
+      "value": 16285928
+    },
+    "OMA.solution": {
+      "type": 16281820,
+      "value": 16285929
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 101857 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Five433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Quartic.primorial_six",
+      "E137Proof.Quartic.ratio_supply",
+      "E137Proof.Quartic.ratio_low",
+      "E137Proof.Quartic.high_rows",
+      "E137Proof.Quartic.many",
+      "E137Proof.Quartic.solution",
+      "OMA.solution"
+    ],
+    "pp_output_path": "ReadbackFive433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

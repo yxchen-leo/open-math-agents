@@ -1,0 +1,85 @@
+theorem E137Proof.Consequences.binomial_bound :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    forall (n : Nat),
+    LT.lt (HPow.hPow k (OfNat.ofNat 2)) n → Exists
+      (fun (P : Finset Nat) =>
+      And (LE.le k (HMul.hMul (OfNat.ofNat 5) (Finset.card P)))
+        (And
+          (LE.le (HPow.hPow (HAdd.hAdd k (OfNat.ofNat 1)) k)
+            (HPow.hPow (Finset.prod P (fun (a : Nat) => a)) (OfNat.ofNat 5)))
+          (forall (p : Nat),
+          Membership.mem P p → And (LT.lt k p)
+            (And (Nat.Prime p)
+              (And (Dvd.dvd p (Nat.choose n k))
+                (Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) (Nat.choose n k))))))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Consequences.superexponential (C : Nat) :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    forall (n : Nat),
+    LT.lt (HPow.hPow k (OfNat.ofNat 2)) n → Exists
+      (fun (s : Finset Nat) =>
+      And (LT.lt (HPow.hPow C k) (Finset.prod s (fun (a : Nat) => a)))
+        (forall (p : Nat),
+        Membership.mem s p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Nat.choose n k))
+            (Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) (Nat.choose n k))))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Consequences.every_center :
+  Filter.Eventually
+    (fun (t : Nat) =>
+    LT.lt (HPow.hPow (HAdd.hAdd t (OfNat.ofNat 2)) (OfNat.ofNat 7))
+      (HPow.hPow
+        (Finset.prod
+          (Nat.primeFactors
+            (HMul.hMul (HMul.hMul (HAdd.hAdd t (OfNat.ofNat 1)) (HAdd.hAdd t (OfNat.ofNat 2)))
+              (HAdd.hAdd t (OfNat.ofNat 3)))) (fun (a : Nat) => a)) (OfNat.ofNat 4))) Filter.atTop :=
+  _
+
+theorem E137Proof.Consequences.no_run :
+  Exists
+    (fun (h : Nat) =>
+    Filter.Eventually
+      (fun (t : Nat) =>
+      Exists
+        (fun (n : Nat) =>
+        And (Membership.mem (Finset.Ioc t (HAdd.hAdd t h)) n)
+          (LT.lt (HPow.hPow (HAdd.hAdd n (OfNat.ofNat 1)) (OfNat.ofNat 7))
+            (HPow.hPow
+              (Finset.prod
+                (Nat.primeFactors
+                  (HMul.hMul (HMul.hMul n (HAdd.hAdd n (OfNat.ofNat 1))) (HAdd.hAdd n (OfNat.ofNat 2))))
+                (fun (a : Nat) => a)) (OfNat.ofNat 4))))) Filter.atTop) :=
+  _
+
+theorem E137Proof.Consequences.simple_window (h k : Nat) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Filter.Eventually
+    (fun (m : Nat) =>
+    LE.le (HPow.hPow m (HMul.hMul h k))
+      (HMul.hMul (HPow.hPow m (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd k (OfNat.ofNat 1))))
+        (HPow.hPow
+          (Finset.prod (Finset.Ioc m (HAdd.hAdd m h)) (fun (x : Nat) => E137Proof.Consequences.simple x))
+          k))) Filter.atTop :=
+  _
+
+theorem E137Proof.Consequences.twelve :
+  Filter.Eventually
+    (fun (a : Nat) =>
+    LE.le (HPow.hPow (HAdd.hAdd a (OfNat.ofNat 12)) (OfNat.ofNat 9))
+      (Finset.prod (Finset.Ioc a (HAdd.hAdd a (OfNat.ofNat 12)))
+        (fun (x : Nat) =>
+        Finset.prod
+          (Finset.filter (fun (p : Nat) => Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) x))
+            (Nat.primeFactors x)) (fun (a : Nat) => a)))) Filter.atTop :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

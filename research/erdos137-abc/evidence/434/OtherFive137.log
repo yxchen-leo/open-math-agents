@@ -1,0 +1,16 @@
+101061 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+Five137:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 4546
+Five137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 4211
+Five137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 6184
+Five137:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry.0.OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.range_three._proof_1_1: lean4lean took 1293
+Lean4Lean checked 98881 declarations
+replayed E137Proof.Quartic.primorial_six
+replayed E137Proof.Quartic.ratio_supply
+replayed E137Proof.Quartic.ratio_low
+replayed E137Proof.Quartic.high_rows
+replayed E137Proof.Quartic.many
+replayed E137Proof.Quartic.solution
+Lean4Lean fresh closure replay OK, 523202 ms

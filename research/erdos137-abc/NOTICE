@@ -16,8 +16,18 @@ Sources and adaptations
   form OAI.NumberTheory.ABC.Effective.Main has 569 source dependencies
   including the entry module. It shares 491 of the above files. The other
   78 files are reproduced unchanged in effective.zip from the same revision.
-  Original notices
-  include Johannes Hölzl (2017) and The Formal Conjectures Authors (2025).
+  SquareList137.lean adapts the choice of parameters and finite sequence
+  argument from Rational/Deduction.lean and Rational/Reduction.lean to
+  1 + (u^2 - 1) = u^2. The separate 504-module build omits these two
+  modules and Main.lean. It uses the underlying finite-list assembly.
+  ScaleEnd137.lean, OneScale137.lean, OneScale433.lean and StepList433.lean
+  use the same OpenAI sources to treat a single fixed defect. The last of
+  these restricts the first summand. CubicList137.lean and PairList137.lean
+  specialize the same argument to a family of consecutive cubic values
+  and a square family. Their generated applications preserve this credit. The R2.H2.R2 reduction keeps the
+  source credit to @nathanrblum-lab for radical_sq_le_single and uses
+  the earlier discussion of the sextic credited in its H2 file.
+  Original notices include Johannes Hölzl (2017) and The Formal Conjectures Authors (2025).
   port433.py records the changes for Lean 4.33.1. They concern renamed
   interfaces, missing or older lemmas, and replacements of tactics and
   proof steps. The 4.34.1 build uses the original bytes.
@@ -62,3 +72,10 @@ The two verification archives contain no prebuilt executable checker.
 The instructions identify the separately distributed checker projects.
 The mathematical account also cites prior conditional work by Sunay Venkat,
 Andrew Granville and Jonathan Sondow's work on Ramanujan primes.
+For other work on this exact statement, see RELATED.md, including
+Max Guillabert (CRX), https://github.com/max-otc/crx-erdos-137.
+The CRX application is studied separately. None of its proof text is
+used to construct the proofs in this directory.
+RELATED.md also compares Steven Kearney’s square-family argument at
+https://github.com/steven-khimba/open-math-agents/releases/tag/erdos137-v1.0.0
+and the existing work of the R2 contributors named above.

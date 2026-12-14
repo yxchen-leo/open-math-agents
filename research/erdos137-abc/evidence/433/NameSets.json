@@ -1,0 +1,613 @@
+{
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "abc": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "query_sha256": "ff30fe90bb3e3d6f8e7429dedf47ff2ddfd59a2f36936d520ed0e328f52616fb",
+  "groups": {
+    "compact_application": {
+      "names": 12846,
+      "contributing_modules": 477,
+      "names_sha256": "c051e7f25b278489887cb277d5cfc1f738590f5c611ff761d29c973b9403ef6a"
+    },
+    "full_abc": {
+      "names": 12846,
+      "contributing_modules": 477,
+      "names_sha256": "c051e7f25b278489887cb277d5cfc1f738590f5c611ff761d29c973b9403ef6a"
+    },
+    "finite_obstruction": {
+      "names": 11771,
+      "contributing_modules": 400,
+      "names_sha256": "4f318044ccecf5488f94b13c040d4f63d108283b422b95391d855d61425c25b8"
+    },
+    "no_transport": {
+      "names": 10072,
+      "contributing_modules": 286,
+      "names_sha256": "e79d33d886d9494817bf7dc26770378a80dbb4e9491f242e1e0b3fafaf152cb7"
+    },
+    "rational_assemble": {
+      "names": 222,
+      "contributing_modules": 26,
+      "names_sha256": "1ca8c11474971d20a2ac195a97cf7100b67fa27ecb2f4cdc74e521c6ee93de00"
+    },
+    "linked_application": {
+      "names": 12833,
+      "contributing_modules": 474,
+      "names_sha256": "a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832"
+    },
+    "small_list": {
+      "names": 12833,
+      "contributing_modules": 474,
+      "names_sha256": "a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832"
+    },
+    "square_application": {
+      "names": 12833,
+      "contributing_modules": 474,
+      "names_sha256": "a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832"
+    },
+    "square_list": {
+      "names": 12833,
+      "contributing_modules": 474,
+      "names_sha256": "a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832"
+    },
+    "one_scale_application": {
+      "names": 12833,
+      "contributing_modules": 474,
+      "names_sha256": "a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832"
+    },
+    "cubic_application": {
+      "names": 12833,
+      "contributing_modules": 474,
+      "names_sha256": "a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832"
+    },
+    "pair_application": {
+      "names": 12833,
+      "contributing_modules": 474,
+      "names_sha256": "a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832"
+    }
+  },
+  "differences": {
+    "compact_application": {
+      "only_in_full_abc": [],
+      "only_in_this_proof": [],
+      "same_name_different_module": []
+    },
+    "linked_application": {
+      "only_in_full_abc": [
+        {
+          "source": "OAI.NumberTheory.ABC.Basic",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.Conjecture"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.abc.match_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_2"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc.variants.lt_constant_mul._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.of_forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reorder"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.exceptional_bound"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.one_le_radical"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reduction"
+        }
+      ],
+      "only_in_this_proof": [],
+      "same_name_different_module": [
+        {
+          "name": "OAI.NumberTheory.ABC.Witt.Jet.congr_simp",
+          "full_module": "OAI.NumberTheory.ABC.Witt.JetBasic",
+          "this_module": "OAI.NumberTheory.ABC.Decoder.Transfer"
+        }
+      ]
+    },
+    "small_list": {
+      "only_in_full_abc": [
+        {
+          "source": "OAI.NumberTheory.ABC.Basic",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.Conjecture"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.abc.match_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_2"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc.variants.lt_constant_mul._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.of_forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reorder"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.exceptional_bound"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.one_le_radical"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reduction"
+        }
+      ],
+      "only_in_this_proof": [],
+      "same_name_different_module": [
+        {
+          "name": "OAI.NumberTheory.ABC.Witt.Jet.congr_simp",
+          "full_module": "OAI.NumberTheory.ABC.Witt.JetBasic",
+          "this_module": "OAI.NumberTheory.ABC.Decoder.Transfer"
+        }
+      ]
+    },
+    "square_application": {
+      "only_in_full_abc": [
+        {
+          "source": "OAI.NumberTheory.ABC.Basic",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.Conjecture"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.abc.match_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_2"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc.variants.lt_constant_mul._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.of_forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reorder"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.exceptional_bound"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.one_le_radical"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reduction"
+        }
+      ],
+      "only_in_this_proof": [],
+      "same_name_different_module": [
+        {
+          "name": "OAI.NumberTheory.ABC.Witt.Jet.congr_simp",
+          "full_module": "OAI.NumberTheory.ABC.Witt.JetBasic",
+          "this_module": "OAI.NumberTheory.ABC.Decoder.Transfer"
+        }
+      ]
+    },
+    "square_list": {
+      "only_in_full_abc": [
+        {
+          "source": "OAI.NumberTheory.ABC.Basic",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.Conjecture"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.abc.match_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_2"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc.variants.lt_constant_mul._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.of_forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reorder"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.exceptional_bound"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.one_le_radical"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reduction"
+        }
+      ],
+      "only_in_this_proof": [],
+      "same_name_different_module": [
+        {
+          "name": "OAI.NumberTheory.ABC.Witt.Jet.congr_simp",
+          "full_module": "OAI.NumberTheory.ABC.Witt.JetBasic",
+          "this_module": "OAI.NumberTheory.ABC.Decoder.Transfer"
+        }
+      ]
+    },
+    "one_scale_application": {
+      "only_in_full_abc": [
+        {
+          "source": "OAI.NumberTheory.ABC.Basic",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.Conjecture"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.abc.match_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_2"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc.variants.lt_constant_mul._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.of_forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reorder"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.exceptional_bound"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.one_le_radical"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reduction"
+        }
+      ],
+      "only_in_this_proof": [],
+      "same_name_different_module": [
+        {
+          "name": "OAI.NumberTheory.ABC.Witt.Jet.congr_simp",
+          "full_module": "OAI.NumberTheory.ABC.Witt.JetBasic",
+          "this_module": "OAI.NumberTheory.ABC.Decoder.Transfer"
+        }
+      ]
+    },
+    "cubic_application": {
+      "only_in_full_abc": [
+        {
+          "source": "OAI.NumberTheory.ABC.Basic",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.Conjecture"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.abc.match_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_2"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc.variants.lt_constant_mul._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.of_forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reorder"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.exceptional_bound"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.one_le_radical"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reduction"
+        }
+      ],
+      "only_in_this_proof": [],
+      "same_name_different_module": [
+        {
+          "name": "OAI.NumberTheory.ABC.Witt.Jet.congr_simp",
+          "full_module": "OAI.NumberTheory.ABC.Witt.JetBasic",
+          "this_module": "OAI.NumberTheory.ABC.Decoder.Transfer"
+        }
+      ]
+    },
+    "pair_application": {
+      "only_in_full_abc": [
+        {
+          "source": "OAI.NumberTheory.ABC.Basic",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.Conjecture"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "definition",
+          "name": "OAI.NumberTheory.ABC.abc.match_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc._proof_1_2"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Main",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Main.0.OAI.NumberTheory.ABC.abc.variants.lt_constant_mul._proof_1_1"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.of_forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reorder"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.exceptional_bound"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Deduction",
+          "kind": "theorem",
+          "name": "_private.OAI.NumberTheory.ABC.Rational.Deduction.0.OAI.NumberTheory.ABC.Rational.one_le_radical"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.forbidden"
+        },
+        {
+          "source": "OAI.NumberTheory.ABC.Rational.Reduction",
+          "kind": "theorem",
+          "name": "OAI.NumberTheory.ABC.Rational.reduction"
+        }
+      ],
+      "only_in_this_proof": [],
+      "same_name_different_module": [
+        {
+          "name": "OAI.NumberTheory.ABC.Witt.Jet.congr_simp",
+          "full_module": "OAI.NumberTheory.ABC.Witt.JetBasic",
+          "this_module": "OAI.NumberTheory.ABC.Decoder.Transfer"
+        }
+      ]
+    }
+  }
+}

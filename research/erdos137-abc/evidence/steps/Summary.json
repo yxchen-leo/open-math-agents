@@ -1,0 +1,34 @@
+[
+  {
+    "module": "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2",
+    "roots": 1,
+    "lean_closure": 8031,
+    "lean4lean_additions": 7558,
+    "nanoda": 8316,
+    "export_sha256": "6646faed4d60f7248072decd16112cc734d03244a52cc054064cf3849dd7186b"
+  },
+  {
+    "module": "StepRaw433",
+    "roots": 1,
+    "lean_closure": 8183,
+    "lean4lean_additions": 7716,
+    "nanoda": 8464,
+    "export_sha256": "af5531edc5a3be2f91ac7b7830793df282648ce495530780569ed0b93bc263c9"
+  },
+  {
+    "module": "StepPilot433",
+    "roots": 1,
+    "lean_closure": 100113,
+    "lean4lean_additions": 97940,
+    "nanoda": 101276,
+    "export_sha256": "c470c52f3eea499bad2ee3e2b4cf84ee0c7a36e981e5fc2d04ed3fb4a1d24584"
+  },
+  {
+    "module": "StepClose433",
+    "roots": 1,
+    "lean_closure": 106645,
+    "lean4lean_additions": 104422,
+    "nanoda": 107824,
+    "export_sha256": "eec60a1819f1e1cade0c916106bd96253005d8bf562bbc16c19f99e7381212f0"
+  }
+]

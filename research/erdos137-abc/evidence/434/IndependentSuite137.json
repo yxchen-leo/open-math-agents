@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52",
+      "version": "4.34.1"
+    }
+  },
+  "sha256": "77a8bc2e76cb3fcb7d18a6bd151dadf19450318e28f7fb34aa326ac81213d14b",
+  "bytes": 1020073081,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "OAI.NumberTheory.ABC.abc": {
+      "type": 16189097,
+      "value": 16189962
+    },
+    "Erdos137.erdos_137.variants.multiple_powerful_factors": {
+      "type": 16189985,
+      "value": 17656224
+    },
+    "E137Proof.Elementary.many": {
+      "type": 17711130,
+      "value": 17711132
+    },
+    "E137Proof.Elementary.solution": {
+      "type": 16209009,
+      "value": 17711135
+    },
+    "E137Proof.Elementary.many_high": {
+      "type": 17689062,
+      "value": 17711136
+    },
+    "E137Proof.first_route_step": {
+      "type": 17712644,
+      "value": 17713020
+    },
+    "E137Proof.third_route_step": {
+      "type": 17713509,
+      "value": 17714805
+    },
+    "E137Proof.Sharp.expanded": {
+      "type": 17741004,
+      "value": 17741005
+    },
+    "E137Proof.Sharp.minimizing_offsets": {
+      "type": 17759062,
+      "value": 17760502
+    },
+    "E137Proof.Sharp.loss_bound": {
+      "type": 17762216,
+      "value": 17762718
+    },
+    "E137Proof.Sharp.ram_value": {
+      "type": 17775375,
+      "value": 17775816
+    },
+    "E137Proof.Sharp.ram_strict": {
+      "type": 17775821,
+      "value": 17775854
+    },
+    "E137Proof.Sharp.minima": {
+      "type": 17790303,
+      "value": 17790397
+    },
+    "E137Proof.Sharp.every_length": {
+      "type": 17791070,
+      "value": 17791504
+    },
+    "E137Proof.Sharp.least_lengths": {
+      "type": 17792042,
+      "value": 17792177
+    },
+    "E137Proof.Sharp.inclusive_solution": {
+      "type": 17794181,
+      "value": 17794365
+    },
+    "E137Proof.Sharp.inclusive_threshold": {
+      "type": 17794376,
+      "value": 17794436
+    },
+    "E137Proof.Sharp.sharp_obstruction": {
+      "type": 17799024,
+      "value": 17799186
+    },
+    "E137Proof.Sharp.from_lower": {
+      "type": 17807014,
+      "value": 17807104
+    },
+    "E137Proof.Sharp.all_cutoffs": {
+      "type": 17812059,
+      "value": 17812358
+    },
+    "E137Proof.Sharp.all_local": {
+      "type": 17827470,
+      "value": 17827793
+    },
+    "E137Proof.Sharp.exact_from": {
+      "type": 17829406,
+      "value": 17831073
+    },
+    "E137Proof.Sharp.all_minima": {
+      "type": 17831700,
+      "value": 17831803
+    },
+    "E137Proof.Sharp.separated_iff": {
+      "type": 17836970,
+      "value": 17837055
+    },
+    "E137Proof.Sharp.separated_many": {
+      "type": 17837322,
+      "value": 17837424
+    },
+    "E137Proof.Sharp.separated_from": {
+      "type": 17838331,
+      "value": 17838509
+    },
+    "E137Proof.Sharp.separated_thresholds": {
+      "type": 17839126,
+      "value": 17839344
+    },
+    "E137Proof.Sharp.zero_asymptotic": {
+      "type": 17839541,
+      "value": 17839964
+    },
+    "E137Proof.Sharp.separated_every_length": {
+      "type": 17840494,
+      "value": 17840749
+    },
+    "E137Proof.Sharp.positioned": {
+      "type": 17840908,
+      "value": 17841062
+    },
+    "E137Proof.Fold.cluster": {
+      "type": 17895540,
+      "value": 17895548
+    },
+    "E137Proof.Fold.fixed_mass": {
+      "type": 17898496,
+      "value": 17898504
+    },
+    "E137Proof.Fold.mass_lower": {
+      "type": 17905891,
+      "value": 17906274
+    },
+    "E137Proof.Fold.density": {
+      "type": 17908288,
+      "value": 17908525
+    },
+    "E137Proof.Fold.ratio": {
+      "type": 17908544,
+      "value": 17909479
+    },
+    "E137Proof.Fold.almost_all": {
+      "type": 17909744,
+      "value": 17910704
+    },
+    "E137Proof.Fold.at_least_half": {
+      "type": 17911591,
+      "value": 17913249
+    },
+    "E137Proof.Fold.uniform": {
+      "type": 17660241,
+      "value": 17914004
+    },
+    "E137Proof.Fold.solution": {
+      "type": 16209009,
+      "value": 17914006
+    },
+    "E137Proof.Fold.prescribed": {
+      "type": 17921884,
+      "value": 17922489
+    },
+    "E137Proof.Fold.eventually_full": {
+      "type": 17923765,
+      "value": 17923893
+    },
+    "E137Proof.Fold.exact_pair": {
+      "type": 17927633,
+      "value": 17928181
+    },
+    "E137Proof.Fold.fixed_separated": {
+      "type": 17928478,
+      "value": 17928862
+    },
+    "E137Proof.Fold.joint_finite": {
+      "type": 17929350,
+      "value": 17929687
+    },
+    "E137Proof.Fold.joint_iff": {
+      "type": 17930227,
+      "value": 17930707
+    },
+    "E137Proof.Fold.ordinary_finite": {
+      "type": 17930716,
+      "value": 17930765
+    },
+    "E137Proof.Fold.powerful_finite": {
+      "type": 17930886,
+      "value": 17931036
+    },
+    "E137Proof.Fold.sparse_scales": {
+      "type": 17934430,
+      "value": 17936098
+    },
+    "E137Proof.Fold.proposed_step": {
+      "type": 17937865,
+      "value": 17940696
+    },
+    "E137Proof.Demo.product_value": {
+      "type": 17943989,
+      "value": 17945030
+    },
+    "E137Proof.Demo.six_primes": {
+      "type": 17947474,
+      "value": 17950896
+    },
+    "E137Proof.Demo.example_862": {
+      "type": 17951826,
+      "value": 17953487
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+  "summary": "Checked 109218 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Suite137.ndjson",
+    "use_stdin": false,
+    "num_threads": 2,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "OAI.NumberTheory.ABC.abc",
+      "Erdos137.erdos_137.variants.multiple_powerful_factors",
+      "E137Proof.Elementary.solution",
+      "E137Proof.Elementary.many",
+      "E137Proof.Elementary.many_high",
+      "E137Proof.first_route_step",
+      "E137Proof.third_route_step",
+      "E137Proof.Sharp.expanded",
+      "E137Proof.Sharp.minimizing_offsets",
+      "E137Proof.Sharp.loss_bound",
+      "E137Proof.Sharp.ram_value",
+      "E137Proof.Sharp.ram_strict",
+      "E137Proof.Sharp.minima",
+      "E137Proof.Sharp.every_length",
+      "E137Proof.Sharp.least_lengths",
+      "E137Proof.Sharp.inclusive_solution",
+      "E137Proof.Sharp.inclusive_threshold",
+      "E137Proof.Sharp.sharp_obstruction",
+      "E137Proof.Sharp.from_lower",
+      "E137Proof.Sharp.all_cutoffs",
+      "E137Proof.Sharp.all_local",
+      "E137Proof.Sharp.exact_from",
+      "E137Proof.Sharp.all_minima",
+      "E137Proof.Sharp.separated_iff",
+      "E137Proof.Sharp.separated_many",
+      "E137Proof.Sharp.separated_from",
+      "E137Proof.Sharp.separated_thresholds",
+      "E137Proof.Sharp.zero_asymptotic",
+      "E137Proof.Sharp.separated_every_length",
+      "E137Proof.Sharp.positioned",
+      "E137Proof.Fold.cluster",
+      "E137Proof.Fold.fixed_mass",
+      "E137Proof.Fold.mass_lower",
+      "E137Proof.Fold.density",
+      "E137Proof.Fold.ratio",
+      "E137Proof.Fold.almost_all",
+      "E137Proof.Fold.at_least_half",
+      "E137Proof.Fold.uniform",
+      "E137Proof.Fold.solution",
+      "E137Proof.Fold.prescribed",
+      "E137Proof.Fold.eventually_full",
+      "E137Proof.Fold.exact_pair",
+      "E137Proof.Fold.fixed_separated",
+      "E137Proof.Fold.joint_finite",
+      "E137Proof.Fold.joint_iff",
+      "E137Proof.Fold.ordinary_finite",
+      "E137Proof.Fold.powerful_finite",
+      "E137Proof.Fold.sparse_scales",
+      "E137Proof.Fold.proposed_step",
+      "E137Proof.Demo.product_value",
+      "E137Proof.Demo.six_primes",
+      "E137Proof.Demo.example_862"
+    ],
+    "pp_output_path": "ReadbackSuite137.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

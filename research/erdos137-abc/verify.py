@@ -55,7 +55,7 @@ def put(file, raw):
         return
     file.write_bytes(raw)
 
-def upstream(base, archive):
+def upstream(base, archive, squares=False):
     """Extract only the expected files, checking every byte against the pins."""
     def take(name):
         if archive:
@@ -66,6 +66,7 @@ def upstream(base, archive):
     if build.graph_hash(g)!=build.GRAPH_HASH:
         raise ValueError('unexpected source manifest')
     put(base/'closure.json',manifest)
+    if squares:g=build.square_graph(g)
     for k,info in g['modules'].items():
         if not NAME.fullmatch(k):
             raise ValueError(k)
@@ -94,7 +95,9 @@ def audit_names(text):
 
 def check_axioms(names, out):
     for name in names:
-        if ("'"+name+"' depends on axioms: "+AX) not in out:
+        # The polynomial identity is proved by ring and has only propext.
+        expected='[propext]' if name=='E137Proof.Cubic.identity' else AX
+        if ("'"+name+"' depends on axioms: "+expected) not in out:
             raise ValueError('missing or unexpected axiom report for '+name)
     if 'sorryAx' in out or re.search(r'\b(declaration uses|declaration contains).*sorry',out):
         raise ValueError('unverified proof')
@@ -113,6 +116,8 @@ def command_args():
     a.add_argument('--threads',type=int,default=2)
     a.add_argument('--retry-abc',action='store_true',help='resume a trusted local build of the 507 modules')
     mode=a.add_mutually_exclusive_group()
+    mode.add_argument('--squares-only',action='store_true',
+                      help='use a separate work directory with 504 modules and no general ABC conclusion')
     mode.add_argument('--compact-only',action='store_true',help='check the short solution only')
     mode.add_argument('--threshold-only',action='store_true',
                       help='rebuild the moving-threshold extension after a full core verification')
@@ -133,9 +138,12 @@ def main():
     base.mkdir(parents=True,exist_ok=True)
     if a.archive.is_file():
         with zipfile.ZipFile(a.archive) as archive:
-            upstream(base,archive)
+            upstream(base,archive,a.squares_only)
     else:
-        upstream(base,None)
+        upstream(base,None,a.squares_only)
+    if a.squares_only:
+        build.clean_square_tree(base)
+        if a.sources_only:return
     if a.sources_only:
         from effective_inputs import supplement
         g,shared,extra=supplement(json.loads((base/'closure.json').read_bytes()),base)
@@ -161,6 +169,7 @@ def main():
     output.mkdir(exist_ok=True)
     cmd=[sys.executable,'-B','-X','utf8',str(HERE/'build_abc.py'),str(base),
           '--toolchain',str(tool),'--mathlib',str(ml),'--jobs',str(a.jobs),'--threads',str(a.threads)]
+    if a.squares_only:cmd+=['--squares-only']
     if a.retry_abc:
         cmd+=['--retry']
     if formal:
@@ -195,6 +204,11 @@ def main():
         if 'fresh closure replay OK' not in out or any('replayed '+r+'\n' not in out for r in roots):
             raise ValueError('missing replay result')
         print(out,flush=True)
+    def origins(name):
+        if a.replay:
+            result=run('Origins'+name,exe+['--run',str(HERE/'Origins137.lean'),name])
+            if 'dependency audit OK' not in result:
+                raise ValueError('target dependency audit failed '+name)
     def extension(extra,filename):
         # Separate audit roots and receipt to allow the extension to be rechecked
         # on its own after the main build. It is included in the default build.
@@ -240,6 +254,7 @@ def main():
         extension(EXACT+(['ExplicitThreshold433'] if formal else []),'exact.json')
         if a.replay:
             target='ExplicitThreshold433' if formal else 'ExplicitRam137'
+            origins(target)
             report=run('ExplicitRoutes',exe+['--run',str(HERE/'ExplicitRoutes.lean'),target])
             if 'explicit route audit OK' not in report:
                 raise ValueError('missing explicit route results')
@@ -250,6 +265,36 @@ def main():
             report=run('FiveRoutes',exe+['--run',str(HERE/'Routes.lean'),target])
             if 'quartic route audit OK' not in report:
                 raise ValueError('missing quartic route results')
+    if a.squares_only:
+        # This is a separate build. It never compiles the final ABC theorems.
+        if formal:
+            name='FormalConjectures/ErdosProblems/137.lean'
+            raw=subprocess.check_output(['git','-C',str(formal),'show',FORMAL+':'+name])
+            f=output/name
+            put(f,raw)
+            run('FC137',exe+['-R',str(output),'-o',str(f.with_suffix('.olean')),str(f)])
+            records.append(dict(module=name[:-5].replace('/','.'),sha256=sha(raw),types_only=True))
+            r2='OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2'
+            for label,key in [('R2',r2),('R2.H2.R1',r2+'_H2_R1'),('R2.H1','FormalR2H1')]:
+                compile_module(key,(base/'lts'/('pinned-factors.'+label+'.lean')).read_bytes())
+        else:
+            for key in ['Statement137','Reduction137','Fixed137','Polynomial137']:
+                compile_module(key,(HERE/(key+'.lean')).read_bytes())
+        target='SquareTarget433' if formal else 'SquareTarget137'
+        for key in ['SquareList137',target]:
+            compile_module(key,(HERE/(key+'.lean')).read_bytes())
+        replay(target,audit_names((HERE/(target+'.lean')).read_text(encoding='utf-8')))
+        result=run('Origins'+target,exe+['--run',str(HERE/'Origins137.lean'),target])
+        if 'dependency audit OK' not in result or 'OAI imports 504' not in result:
+            raise ValueError('square family dependency check failed')
+        build.clean_square_tree(base,True)
+        receipt=dict(lean=subprocess.check_output([str(lean),'--version'],env=env).decode().strip(),
+                     mathlib=subprocess.check_output(['git','-C',str(ml),'rev-parse','HEAD']).decode().strip(),
+                     formal=FORMAL if formal else None,abc=build.REV,sources=504,
+                     excluded=sorted(build.DROPPED),replay=bool(a.replay),modules=records)
+        put(output/'squares.json',(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n').encode())
+        print('verified square-family solution',target,'in separate work directory')
+        return
     if a.five_only:
         five()
         return
@@ -286,6 +331,7 @@ def main():
     code=['import '+small]+['#print axioms '+r for r in roots]
     compile_module('Audit'+small,('\n'.join(code)+'\n').encode())
     replay(small,roots)
+    origins(small)
     if not a.compact_only:
         for mod in MODS:
             compile_module(mod,(HERE/(mod+'.lean')).read_bytes())

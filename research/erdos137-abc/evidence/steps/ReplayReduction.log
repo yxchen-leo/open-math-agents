@@ -1,0 +1,6 @@
+8031 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.main
+fresh closure replay OK, 12338 ms

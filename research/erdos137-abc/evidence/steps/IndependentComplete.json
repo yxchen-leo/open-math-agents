@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "eec60a1819f1e1cade0c916106bd96253005d8bf562bbc16c19f99e7381212f0",
+  "bytes": 1001009827,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.TripleStep.solution": {
+      "type": 537596,
+      "value": 17638524
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 107824 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "StepClose433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.TripleStep.solution"
+    ],
+    "pp_output_path": "ReadbackStepClose433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

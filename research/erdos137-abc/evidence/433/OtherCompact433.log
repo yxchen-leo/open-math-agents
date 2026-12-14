@@ -2,11 +2,11 @@
 axiom Quot.sound
 axiom Classical.choice
 axiom propext
-Compact433:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 1963
-Compact433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 2019
-Compact433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 1764
+Compact433:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 3430
+Compact433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 3162
+Compact433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 2873
 Lean4Lean checked 98381 declarations
 replayed OMA.solution
 replayed E137Proof.Elementary.many
 replayed E137Proof.Elementary.many_high
-Lean4Lean fresh closure replay OK, 230112 ms
+Lean4Lean fresh closure replay OK, 394635 ms

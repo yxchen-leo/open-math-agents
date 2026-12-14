@@ -1,0 +1,13 @@
+107073 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.Squares.square_list
+replayed E137Proof.Squares.of_list
+replayed E137Proof.Squares.strong
+replayed E137Proof.Squares.window
+replayed E137Proof.Squares.even_center
+replayed E137Proof.Squares.odd_center
+replayed E137Proof.Squares.h2
+replayed E137Proof.Squares.solution
+fresh closure replay OK, 167796 ms

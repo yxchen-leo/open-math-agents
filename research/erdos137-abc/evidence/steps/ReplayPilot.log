@@ -1,0 +1,6 @@
+100113 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed OMA.solution
+fresh closure replay OK, 286564 ms

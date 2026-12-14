@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "1400316ceae3421a279bf8c7c91f0cc4542847e642c1483da77a8e68ba4f50a3",
+  "bytes": 1007540220,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Sharp.count_exact": {
+      "type": 404418,
+      "value": 404716
+    },
+    "E137Proof.Sharp.next_lower": {
+      "type": 408580,
+      "value": 408939
+    },
+    "E137Proof.Sharp.edge_tail": {
+      "type": 1553808,
+      "value": 1554096
+    },
+    "E137Proof.Sharp.edge_index": {
+      "type": 1555614,
+      "value": 1555872
+    },
+    "E137Proof.Sharp.edge_boundary": {
+      "type": 1558518,
+      "value": 1558972
+    },
+    "E137Proof.Sharp.edge_correct": {
+      "type": 1561250,
+      "value": 1561471
+    },
+    "E137Proof.Sharp.edge_low": {
+      "type": 1562713,
+      "value": 1562820
+    },
+    "E137Proof.Sharp.first_two": {
+      "type": 8386225,
+      "value": 8393255
+    },
+    "E137Proof.Sharp.beyond_diagonal": {
+      "type": 17635978,
+      "value": 17639531
+    },
+    "E137Proof.Sharp.away_diagonal": {
+      "type": 17639719,
+      "value": 17642241
+    },
+    "E137Proof.Sharp.separated_to_diagonal": {
+      "type": 17647213,
+      "value": 17647370
+    },
+    "E137Proof.Sharp.all_tails": {
+      "type": 17649163,
+      "value": 17649818
+    },
+    "E137Proof.Sharp.diagonal_law": {
+      "type": 17668998,
+      "value": 17670360
+    },
+    "E137Proof.Sharp.edge_profile": {
+      "type": 17679500,
+      "value": 17685860
+    },
+    "E137Proof.Sharp.edge_antitone": {
+      "type": 17685865,
+      "value": 17685924
+    },
+    "E137Proof.Sharp.edge_sum": {
+      "type": 17686714,
+      "value": 17687686
+    },
+    "E137Proof.Sharp.step_weight": {
+      "type": 17696053,
+      "value": 17700741
+    },
+    "E137Proof.Sharp.jump_average": {
+      "type": 17701929,
+      "value": 17709065
+    },
+    "E137Proof.Sharp.first_break": {
+      "type": 17710323,
+      "value": 17712292
+    },
+    "E137Proof.Sharp.drop_at_prime": {
+      "type": 17713406,
+      "value": 17716177
+    },
+    "E137Proof.Sharp.count_next": {
+      "type": 17725969,
+      "value": 17726289
+    },
+    "E137Proof.FiniteTest.tail_hundred": {
+      "type": 17736409,
+      "value": 17736490
+    },
+    "E137Proof.FiniteTest.pc16384": {
+      "type": 17745395,
+      "value": 17745431
+    },
+    "E137Proof.FiniteTest.ram_hundred": {
+      "type": 17750345,
+      "value": 17750479
+    },
+    "E137Proof.FiniteTest.edge_hundred": {
+      "type": 17761771,
+      "value": 17761981
+    },
+    "E137Proof.FiniteTest.first_failure": {
+      "type": 17761989,
+      "value": 17762426
+    },
+    "E137Proof.FiniteTest.later_failure": {
+      "type": 17762488,
+      "value": 17762888
+    },
+    "E137Proof.FiniteTest.small_failure": {
+      "type": 17763137,
+      "value": 17763278
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 108582 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Threshold137.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Sharp.count_exact",
+      "E137Proof.Sharp.next_lower",
+      "E137Proof.Sharp.edge_tail",
+      "E137Proof.Sharp.edge_index",
+      "E137Proof.Sharp.edge_boundary",
+      "E137Proof.Sharp.edge_correct",
+      "E137Proof.Sharp.edge_low",
+      "E137Proof.Sharp.first_two",
+      "E137Proof.Sharp.beyond_diagonal",
+      "E137Proof.Sharp.away_diagonal",
+      "E137Proof.Sharp.separated_to_diagonal",
+      "E137Proof.Sharp.all_tails",
+      "E137Proof.Sharp.diagonal_law",
+      "E137Proof.Sharp.edge_profile",
+      "E137Proof.Sharp.edge_antitone",
+      "E137Proof.Sharp.edge_sum",
+      "E137Proof.Sharp.step_weight",
+      "E137Proof.Sharp.jump_average",
+      "E137Proof.Sharp.first_break",
+      "E137Proof.Sharp.drop_at_prime",
+      "E137Proof.Sharp.count_next",
+      "E137Proof.FiniteTest.tail_hundred",
+      "E137Proof.FiniteTest.pc16384",
+      "E137Proof.FiniteTest.ram_hundred",
+      "E137Proof.FiniteTest.edge_hundred",
+      "E137Proof.FiniteTest.first_failure",
+      "E137Proof.FiniteTest.later_failure",
+      "E137Proof.FiniteTest.small_failure"
+    ],
+    "pp_output_path": "ReadbackThreshold137.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

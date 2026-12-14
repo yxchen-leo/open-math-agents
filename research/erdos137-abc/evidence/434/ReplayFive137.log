@@ -1,0 +1,11 @@
+101061 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.Quartic.primorial_six
+replayed E137Proof.Quartic.ratio_supply
+replayed E137Proof.Quartic.ratio_low
+replayed E137Proof.Quartic.high_rows
+replayed E137Proof.Quartic.many
+replayed E137Proof.Quartic.solution
+fresh closure replay OK, 308053 ms

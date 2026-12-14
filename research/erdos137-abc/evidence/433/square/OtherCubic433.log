@@ -1,0 +1,21 @@
+100698 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+Cubic433:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 1746
+Cubic433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 1547
+Cubic433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 1340
+Lean4Lean checked 98525 declarations
+replayed E137Proof.Cubic.quotient_count
+replayed E137Proof.Cubic.quotient_small
+replayed E137Proof.Cubic.low
+replayed E137Proof.Cubic.identity
+replayed E137Proof.Cubic.product_four
+replayed E137Proof.Cubic.high
+replayed E137Proof.Cubic.cubic_list
+replayed E137Proof.Cubic.of_list
+replayed E137Proof.Cubic.many_of_input
+replayed E137Proof.Cubic.many
+replayed E137Proof.Cubic.solution
+replayed OMA.solution
+Lean4Lean fresh closure replay OK, 197612 ms

@@ -1,0 +1,11 @@
+101025 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.Consequences.binomial_bound
+replayed E137Proof.Consequences.superexponential
+replayed E137Proof.Consequences.every_center
+replayed E137Proof.Consequences.no_run
+replayed E137Proof.Consequences.simple_window
+replayed E137Proof.Consequences.twelve
+fresh closure replay OK, 485056 ms

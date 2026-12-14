@@ -1,0 +1,566 @@
+theorem OAI.NumberTheory.ABC.abc (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Set.Finite
+    (Set.ofPred
+      (fun (x._@.OAI.NumberTheory.ABC.Main.1025338121._hygCtx._hyg.12 : Prod Nat (Prod Nat Nat)) =>
+      OAI.NumberTheory.ABC.abc.match_1
+        (fun (x._@.OAI.NumberTheory.ABC.Main.1025338121._hygCtx.12.OAI.NumberTheory.ABC.Main.1025338121._hygCtx._hyg.38 :
+            Prod Nat (Prod Nat Nat)) =>
+        Sort 0) x._@.OAI.NumberTheory.ABC.Main.1025338121._hygCtx._hyg.12
+        (fun (a b c : Nat) =>
+        And (LT.lt (OfNat.ofNat 0) a)
+          (And (LT.lt (OfNat.ofNat 0) b)
+            (And (LT.lt (OfNat.ofNat 0) c)
+              (And (Set.Pairwise (Insert.insert a (Insert.insert b (Singleton.singleton c))) Nat.Coprime)
+                (And (Eq (HAdd.hAdd a b) c)
+                  (LT.lt
+                    (HPow.hPow (Nat.cast (OAI.NumberTheory.ABC.radical (HMul.hMul (HMul.hMul a b) c)))
+                      (HAdd.hAdd (OfNat.ofNat 1) ε)) (Nat.cast c))))))))) :=
+  _
+
+theorem Erdos137.erdos_137.variants.multiple_powerful_factors (k : Nat) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Elementary.solution : E137Proof.Goal := _
+
+theorem E137Proof.Elementary.many :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → (forall (k : Nat),
+    LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 64) k)) (HPow.hPow (OfNat.ofNat 2) n) → Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a))))))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Elementary.many_high :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (HPow.hPow n (OfNat.ofNat 2)) (HAdd.hAdd m n) → LE.le n
+      (HMul.hMul (OfNat.ofNat 5) (Finset.card (E137Proof.Elementary.witnessRows m n)))) Filter.atTop :=
+  _
+
+theorem E137Proof.first_route_step : E137Proof.Short.HighShort := _
+
+theorem E137Proof.third_route_step (k : Nat) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → (let T : Nat :=
+      Max.max (HMul.hMul (OfNat.ofNat 4) n)
+        (HSub.hSub (Nat.nth Nat.Prime (HDiv.hDiv n (OfNat.ofNat 8))) (OfNat.ofNat 1));
+    LT.lt (HMul.hMul n (HPow.hPow T (OfNat.ofNat 2))) (HMul.hMul (OfNat.ofNat 16) (HAdd.hAdd m n)) →
+    Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a))))))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.expanded :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    HDiv.hDiv
+      (HMul.hMul
+        (Nat.cast
+          (InfSet.sInf
+            (Set.range
+              (fun (t : Nat) =>
+              let A : Nat :=
+                Finset.prod
+                  (Finset.Ioc (HAdd.hAdd t (OfNat.ofNat 1)) (HAdd.hAdd (HAdd.hAdd t (OfNat.ofNat 1)) n))
+                  (fun (a : Nat) => a);
+              Finset.card
+                (Finset.filter (fun (p : Nat) => Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) A))
+                  (Nat.primeFactors A)))))) (Real.log (Nat.cast n))) (Nat.cast n)) Filter.atTop
+    (nhds (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :=
+  _
+
+theorem E137Proof.Sharp.minimizing_offsets (B : Nat) :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → LE.le (E137Proof.Sharp.count m n)
+        (E137Proof.Sharp.count (OfNat.ofNat 1) n) →
+    LE.le (HMul.hMul (Nat.cast m) (HPow.hPow (Real.log (Nat.cast n)) B)) (HMul.hMul ε (Nat.cast n)))
+    Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.loss_bound (B : Nat) :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) =>
+    LE.le
+      (HMul.hMul
+        (HSub.hSub (Nat.cast (E137Proof.Sharp.count (OfNat.ofNat 1) n))
+          (Nat.cast (E137Proof.Sharp.worst n))) (HPow.hPow (Real.log (Nat.cast n)) B))
+      (HMul.hMul ε (Nat.cast n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.ram_value :
+  forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → And (Nat.Prime (E137Proof.Sharp.ram k))
+    (Eq (E137Proof.Sharp.halfCount (E137Proof.Sharp.ram k)) k) :=
+  _
+
+theorem E137Proof.Sharp.ram_strict :
+  forall {i j : Nat},
+  LT.lt (OfNat.ofNat 0) i → LT.lt i j → LT.lt (E137Proof.Sharp.ram i) (E137Proof.Sharp.ram j) :=
+  _
+
+theorem E137Proof.Sharp.minima :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    And (Eq (E137Proof.Sharp.worst n) (E137Proof.Sharp.ramCount (HAdd.hAdd n (OfNat.ofNat 1))))
+      (Eq (E137Proof.Sharp.minimumAll n) (E137Proof.Sharp.ramCount n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.every_length :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    forall (n : Nat),
+    And (Iff (E137Proof.Sharp.Covers n k) (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd n (OfNat.ofNat 1))))
+      (Iff (E137Proof.Sharp.AllOffsets n k) (LE.le (E137Proof.Sharp.ram k) n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.least_lengths :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    And
+      (IsLeast (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.Covers t k))
+        (HSub.hSub (E137Proof.Sharp.ram k) (OfNat.ofNat 1)))
+      (IsLeast
+        (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.AllOffsets t k))
+        (E137Proof.Sharp.ram k))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.inclusive_solution (k : Nat) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → (let N : Nat :=
+      Finset.prod (Finset.Icc m (HAdd.hAdd m n)) (fun (a : Nat) => a);
+    Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p N) (Not (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) N))))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.inclusive_threshold :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    forall (n : Nat),
+    And
+      (Iff (E137Proof.Sharp.Inclusive n k) (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd n (OfNat.ofNat 1))))
+      (Iff (E137Proof.Sharp.Inclusive n k) (E137Proof.Sharp.Covers n k))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.sharp_obstruction :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 3) k → And
+    (Eq (E137Proof.Sharp.count (OfNat.ofNat 1) (HSub.hSub (E137Proof.Sharp.ram k) (OfNat.ofNat 2)))
+      (HSub.hSub k (OfNat.ofNat 1)))
+    (Eq (E137Proof.Sharp.count (OfNat.ofNat 0) (HSub.hSub (E137Proof.Sharp.ram k) (OfNat.ofNat 1)))
+      (HSub.hSub k (OfNat.ofNat 1))) :=
+  _
+
+theorem E137Proof.Sharp.from_lower :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 2) a) n → (forall (k : Nat),
+    LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd a n) → E137Proof.Sharp.From a n k)) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.all_cutoffs :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    forall (a : Nat),
+    LT.lt (HMul.hMul (OfNat.ofNat 3) a) (E137Proof.Sharp.ram k) → And
+      (IsLeast (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k))
+        (HSub.hSub (E137Proof.Sharp.ram k) a))
+      (Eq (E137Proof.Sharp.count a (HSub.hSub (HSub.hSub (E137Proof.Sharp.ram k) a) (OfNat.ofNat 1)))
+        (HSub.hSub k (OfNat.ofNat 1)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.all_local (B : Nat) :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a m : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 2) a) n → LE.le a m → LE.le (E137Proof.Sharp.count m n)
+        (E137Proof.Sharp.count a n) →
+    LE.le (HMul.hMul (HSub.hSub (Nat.cast m) (Nat.cast a)) (HPow.hPow (Real.log (Nat.cast n)) B))
+      (HMul.hMul ε (Nat.cast n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.exact_from (B : Nat) :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 2) a) n → LE.le (HMul.hMul ε (Nat.cast n))
+        (HMul.hMul (HSub.hSub (Nat.cast n) (HMul.hMul (OfNat.ofNat 2) (Nat.cast a)))
+          (HPow.hPow (Real.log (Nat.cast n)) B)) →
+    (forall (k : Nat),
+    Iff (E137Proof.Sharp.From a n k) (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd a n)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.all_minima (B : Nat) :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 2) a) n → LE.le (HMul.hMul ε (Nat.cast n))
+        (HMul.hMul (HSub.hSub (Nat.cast n) (HMul.hMul (OfNat.ofNat 2) (Nat.cast a)))
+          (HPow.hPow (Real.log (Nat.cast n)) B)) →
+    Eq (E137Proof.Sharp.worstFrom a n) (E137Proof.Sharp.ramCount (HAdd.hAdd a n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.separated_iff :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m k : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 5) k) n → Iff (E137Proof.Sharp.Separated m n k)
+      (E137Proof.Elementary.HasPrimes m n k)) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.separated_many :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → (forall (k : Nat),
+    LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 64) k)) (HPow.hPow (OfNat.ofNat 2) n) →
+    E137Proof.Sharp.Separated m n k)) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.separated_from :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 2) a) n → (forall (k : Nat),
+    Iff (E137Proof.Sharp.SeparatedFrom a n k) (E137Proof.Sharp.From a n k))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.separated_thresholds :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    forall (a : Nat),
+    LT.lt (HMul.hMul (OfNat.ofNat 3) a) (E137Proof.Sharp.ram k) → IsLeast
+      (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k))
+      (HSub.hSub (E137Proof.Sharp.ram k) a)) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.zero_asymptotic :
+  Filter.Tendsto
+    (fun (n : Nat) =>
+    HDiv.hDiv (HMul.hMul (Nat.cast (E137Proof.Sharp.minimumAll n)) (Real.log (Nat.cast n))) (Nat.cast n))
+    Filter.atTop (nhds (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) :=
+  _
+
+theorem E137Proof.Sharp.separated_every_length :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    forall (n : Nat),
+    And
+      (Iff (E137Proof.Sharp.SeparatedFrom (OfNat.ofNat 1) n k)
+        (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd n (OfNat.ofNat 1))))
+      (Iff (E137Proof.Sharp.SeparatedFrom (OfNat.ofNat 0) n k) (LE.le (E137Proof.Sharp.ram k) n)))
+    Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.positioned (k : Nat) :
+  Filter.Eventually (fun (n : Nat) => forall (m : Nat), E137Proof.Sharp.Separated m n k) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.cluster (D k : Nat) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Filter.Eventually
+    (fun (m : Nat) =>
+    forall (s : Finset Nat),
+    (forall (x : Nat), Membership.mem s x → And (LE.le m x) (LE.le x (HAdd.hAdd m D))) → LE.le
+      (HPow.hPow (Finset.prod s (fun (x : Nat) => E137Proof.Fold.loss x)) k)
+      (HPow.hPow m (HAdd.hAdd k (OfNat.ofNat 1)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.fixed_mass (n r : Nat) (hr : LT.lt (OfNat.ofNat 2) r) :
+  Filter.Eventually
+    (fun (m : Nat) =>
+    forall (B H : Nat),
+    LT.lt (HPow.hPow (HMul.hMul (HPow.hPow (OfNat.ofNat 4) B) H) (HMul.hMul (OfNat.ofNat 3) r))
+        (HPow.hPow m (HSub.hSub r (OfNat.ofNat 2))) →
+    LE.le
+      (Finset.card
+        (Finset.filter (fun (x : Nat) => LE.le (E137Proof.Fold.mass B x) H)
+          (Finset.Ioc m (HAdd.hAdd m n)))) (OfNat.ofNat 2)) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.mass_lower (k : Nat) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    GE.ge m n → LE.le (HPow.hPow m (HMul.hMul k n))
+      (HMul.hMul (HMul.hMul (HPow.hPow m n) (HPow.hPow n (HMul.hMul k n)))
+        (HPow.hPow (E137Proof.Fold.weight m n) k))) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.density (k : Nat) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    GE.ge m n → LE.le
+      (HPow.hPow m (HMul.hMul k (HSub.hSub n (Finset.card (E137Proof.Elementary.witnessRows m n)))))
+      (HMul.hMul (HPow.hPow m n) (HPow.hPow n (HMul.hMul k n)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.ratio (k : Nat) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    GE.ge m n → (forall (a b : Nat),
+    LE.le (HPow.hPow n b) (HPow.hPow m a) → LE.le
+      (HMul.hMul (HMul.hMul b k) (HSub.hSub n (Finset.card (E137Proof.Elementary.witnessRows m n))))
+      (HMul.hMul (HAdd.hAdd (HMul.hMul a k) b) n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.almost_all (k : Nat) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 2) k)) m → LE.le
+      (HMul.hMul k (HSub.hSub n (Finset.card (E137Proof.Elementary.witnessRows m n)))) n) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.at_least_half (k : Nat) (hk : LT.lt (OfNat.ofNat 0) k) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (HPow.hPow n (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 4) (HAdd.hAdd m n)) → LE.le
+      (HMul.hMul k n)
+      (HAdd.hAdd
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) k) (Finset.card (E137Proof.Elementary.witnessRows m n)))
+        (HMul.hMul (OfNat.ofNat 2) n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.uniform : E137Proof.Elementary.Uniform := _
+
+theorem E137Proof.Fold.solution : E137Proof.Goal := _
+
+theorem E137Proof.Fold.prescribed :
+  forall {i j n : Nat},
+  LT.lt (OfNat.ofNat 0) i → LT.lt i j → LE.le j n → (forall (T : Nat),
+  Exists
+    (fun (m : Nat) =>
+    And (LE.le T m)
+      (And (Not (Membership.mem (E137Proof.Fold.occupied m n) (HAdd.hAdd m i)))
+        (Not (Membership.mem (E137Proof.Fold.occupied m n) (HAdd.hAdd m j)))))) :=
+  _
+
+theorem E137Proof.Fold.eventually_full (n : Nat) :
+  Filter.Eventually
+    (fun (m : Nat) =>
+    And (LE.le (HSub.hSub n (OfNat.ofNat 2)) (Finset.card (E137Proof.Elementary.witnessRows m n)))
+      (And (LE.le (HSub.hSub n (OfNat.ofNat 2)) (Finset.card (E137Proof.Fold.occupied m n)))
+        (E137Proof.Sharp.Separated m n (HSub.hSub n (OfNat.ofNat 2))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.exact_pair :
+  forall {i j n : Nat},
+  LT.lt (OfNat.ofNat 0) i → LT.lt i j → LE.le j n → (forall (T : Nat),
+  Exists
+    (fun (m : Nat) =>
+    And (LE.le T m)
+      (And (Not (Membership.mem (E137Proof.Fold.occupied m n) (HAdd.hAdd m i)))
+        (And (Not (Membership.mem (E137Proof.Fold.occupied m n) (HAdd.hAdd m j)))
+          (And (Eq (Finset.card (E137Proof.Fold.occupied m n)) (HSub.hSub n (OfNat.ofNat 2)))
+            (And (Eq (E137Proof.Elementary.witnessRows m n) (E137Proof.Fold.occupied m n))
+              (forall (k : Nat),
+              Iff (E137Proof.Sharp.Separated m n k) (LE.le (HAdd.hAdd k (OfNat.ofNat 2)) n)))))))) :=
+  _
+
+theorem E137Proof.Fold.fixed_separated :
+  forall {n k : Nat},
+  LE.le (OfNat.ofNat 2) n → Iff
+    (Filter.Eventually (fun (m : Nat) => E137Proof.Sharp.Separated m n k) Filter.atTop)
+    (LE.le (HAdd.hAdd k (OfNat.ofNat 2)) n) :=
+  _
+
+theorem E137Proof.Fold.joint_finite (k : Nat) :
+  Set.Finite
+    (Set.ofPred
+      (fun (p : Prod Nat Nat) =>
+      And (LE.le (HAdd.hAdd k (OfNat.ofNat 2)) (Prod.snd p))
+        (Not (E137Proof.Sharp.Separated (Prod.fst p) (Prod.snd p) k)))) :=
+  _
+
+theorem E137Proof.Fold.joint_iff :
+  forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → (forall (a : Nat),
+  Iff
+    (Set.Finite
+      (Set.ofPred
+        (fun (p : Prod Nat Nat) =>
+        And (LE.le a (Prod.snd p)) (Not (E137Proof.Sharp.Separated (Prod.fst p) (Prod.snd p) k)))))
+    (LE.le (HAdd.hAdd k (OfNat.ofNat 2)) a)) :=
+  _
+
+theorem E137Proof.Fold.ordinary_finite (k : Nat) :
+  Set.Finite
+    (Set.ofPred
+      (fun (p : Prod Nat Nat) =>
+      And (LE.le (HAdd.hAdd k (OfNat.ofNat 2)) (Prod.snd p))
+        (LT.lt (E137Proof.Sharp.count (Prod.fst p) (Prod.snd p)) k))) :=
+  _
+
+theorem E137Proof.Fold.powerful_finite :
+  Set.Finite
+    (Set.ofPred
+      (fun (p : Prod Nat Nat) =>
+      And (LE.le (OfNat.ofNat 3) (Prod.snd p))
+        (forall (q : Nat),
+        Membership.mem (Nat.primeFactors (E137Proof.Sharp.block (Prod.fst p) (Prod.snd p))) q → Dvd.dvd
+          (HPow.hPow q (OfNat.ofNat 2)) (E137Proof.Sharp.block (Prod.fst p) (Prod.snd p))))) :=
+  _
+
+theorem E137Proof.Fold.sparse_scales (C : Nat) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    GE.ge m n → (forall (d : Nat),
+    LT.lt (OfNat.ofNat 0) d → (forall (W : Finset Nat),
+    LE.le W (Finset.Ioc m (HAdd.hAdd m n)) → (forall (x : Nat),
+      Membership.mem W x → And (Dvd.dvd d x)
+        (And (LE.le (HAdd.hAdd x d) (HAdd.hAdd m n))
+          (Exists
+            (fun (D : Nat) =>
+            Exists
+              (fun (u : Nat) =>
+              And
+                (Eq (HMul.hMul (HDiv.hDiv x d) (HAdd.hAdd (HDiv.hDiv x d) (OfNat.ofNat 1)))
+                  (HMul.hMul D (HPow.hPow u (OfNat.ofNat 2)))) (LE.le D (HDiv.hDiv x d))))))) →
+    LE.le (HMul.hMul C (Finset.card W)) n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Fold.proposed_step :
+  Exists
+    (fun (K : Nat) =>
+    Exists
+      (fun (J : Nat) =>
+      And (LT.lt (OfNat.ofNat 0) K)
+        (And (LT.lt (OfNat.ofNat 0) J)
+          (forall (M C : Nat),
+          Exists
+            (fun (E : Nat) =>
+            Filter.Eventually
+              (fun (n : Nat) =>
+              forall (m : Nat),
+              LE.le (HPow.hPow n E) m → (forall (S : Finset Nat),
+              LE.le S (Finset.Icc (OfNat.ofNat 1) M) → Eq (Finset.card S) K → (forall (W :
+                  Finset Nat),
+              LE.le W (Finset.Ioc m (HAdd.hAdd m n)) → (forall (x : Nat),
+                Membership.mem W x → Exists
+                  (fun (p : Nat) =>
+                  forall (d : Nat),
+                  Membership.mem S d → (let z : Nat := HDiv.hDiv x d;
+                  And (Dvd.dvd d x)
+                    (And (LE.le (HAdd.hAdd x d) (HAdd.hAdd m n))
+                      (And (LT.lt n p)
+                        (And (Nat.Prime p)
+                          (And (Dvd.dvd (HPow.hPow p (OfNat.ofNat 3)) z)
+                            (Exists
+                              (fun (q : Nat) =>
+                              Exists
+                                (fun (D : Nat) =>
+                                Exists
+                                  (fun (h : Nat) =>
+                                  And (LT.lt n q)
+                                    (And (Nat.Prime q)
+                                      (And (Ne p q)
+                                        (And
+                                          (Dvd.dvd (HPow.hPow q (OfNat.ofNat 3))
+                                            (HAdd.hAdd z (OfNat.ofNat 1)))
+                                          (And (Squarefree D)
+                                            (And
+                                              (Eq (HMul.hMul z (HAdd.hAdd z (OfNat.ofNat 1)))
+                                                (HMul.hMul D (HPow.hPow h (OfNat.ofNat 2))))
+                                              (And
+                                                (LE.le (HPow.hPow D (HMul.hMul (OfNat.ofNat 3) J))
+                                                  (HPow.hPow z
+                                                    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) J)
+                                                      (OfNat.ofNat 1))))
+                                                (And (Dvd.dvd (HMul.hMul p q) D)
+                                                  (Exists
+                                                    (fun (f : Pell.Solution₁ (Nat.cast D)) =>
+                                                    And (Pell.IsFundamental f)
+                                                      (And
+                                                        (Dvd.dvd (Nat.cast (HMul.hMul p q))
+                                                          (Pell.Solution₁.y f))
+                                                        (And
+                                                          (Exists
+                                                            (fun (r : Nat) =>
+                                                            And (LT.lt (OfNat.ofNat 0) r)
+                                                              (And (LE.le (HPow.hPow r J) z)
+                                                                (Dvd.dvd (Nat.cast D)
+                                                                  (HMul.hMul (Nat.cast r)
+                                                                    (Pell.Solution₁.y f))))))
+                                                          (Exists
+                                                            (fun (i : Nat) =>
+                                                            And (LT.lt (OfNat.ofNat 0) i)
+                                                              (And
+                                                                (Eq (Pell.Solution₁.x (HPow.hPow f i))
+                                                                  (HAdd.hAdd
+                                                                    (HMul.hMul (OfNat.ofNat 2)
+                                                                      (Nat.cast z)) (OfNat.ofNat 1)))
+                                                                (Eq (Pell.Solution₁.y (HPow.hPow f i))
+                                                                  (HMul.hMul (OfNat.ofNat 2)
+                                                                    (Nat.cast
+                                                                      h)))))))))))))))))))))))))))) →
+              LE.le (HMul.hMul C (Finset.card W)) n))) Filter.atTop))))) :=
+  _
+
+theorem E137Proof.Demo.product_value :
+  Eq (E137Proof.Sharp.block (OfNat.ofNat 862) (OfNat.ofNat 6)) (OfNat.ofNat 420336748393793280) :=
+  _
+
+theorem E137Proof.Demo.six_primes :
+  Eq (E137Proof.Sharp.simples (OfNat.ofNat 862) (OfNat.ofNat 6)) E137Proof.Demo.six :=
+  _
+
+theorem E137Proof.Demo.example_862 :
+  And (Eq (E137Proof.Sharp.count (OfNat.ofNat 862) (OfNat.ofNat 6)) (OfNat.ofNat 6))
+    (And (Eq (Finset.card (E137Proof.Fold.occupied (OfNat.ofNat 862) (OfNat.ofNat 6))) (OfNat.ofNat 4))
+      (And (E137Proof.Sharp.Separated (OfNat.ofNat 862) (OfNat.ofNat 6) (OfNat.ofNat 4))
+        (Not (E137Proof.Sharp.Separated (OfNat.ofNat 862) (OfNat.ofNat 6) (OfNat.ofNat 5))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

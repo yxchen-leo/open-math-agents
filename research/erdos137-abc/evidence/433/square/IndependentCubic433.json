@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "7d952ceaf3881e1240830802e046e6e32f157700fa0286cfe03143b59eda5bdf",
+  "bytes": 924163002,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Cubic.quotient_count": {
+      "type": 349575,
+      "value": 350220
+    },
+    "E137Proof.Cubic.quotient_small": {
+      "type": 363980,
+      "value": 365276
+    },
+    "E137Proof.Cubic.low": {
+      "type": 4411670,
+      "value": 4413326
+    },
+    "E137Proof.Cubic.identity": {
+      "type": 4413675,
+      "value": 4414552
+    },
+    "E137Proof.Cubic.product_four": {
+      "type": 4424721,
+      "value": 4424834
+    },
+    "E137Proof.Cubic.high": {
+      "type": 4484877,
+      "value": 4485897
+    },
+    "E137Proof.Cubic.cubic_list": {
+      "type": 16284980,
+      "value": 16285272
+    },
+    "E137Proof.Cubic.of_list": {
+      "type": 16287987,
+      "value": 16288562
+    },
+    "E137Proof.Cubic.many_of_input": {
+      "type": 16289513,
+      "value": 16289684
+    },
+    "E137Proof.Cubic.many": {
+      "type": 16289512,
+      "value": 16289689
+    },
+    "E137Proof.Cubic.solution": {
+      "type": 16290482,
+      "value": 16290600
+    },
+    "OMA.solution": {
+      "type": 16289709,
+      "value": 16290601
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 101861 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Cubic433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Cubic.quotient_count",
+      "E137Proof.Cubic.quotient_small",
+      "E137Proof.Cubic.low",
+      "E137Proof.Cubic.identity",
+      "E137Proof.Cubic.product_four",
+      "E137Proof.Cubic.high",
+      "E137Proof.Cubic.cubic_list",
+      "E137Proof.Cubic.of_list",
+      "E137Proof.Cubic.many_of_input",
+      "E137Proof.Cubic.many",
+      "E137Proof.Cubic.solution",
+      "OMA.solution"
+    ],
+    "pp_output_path": "ReadbackCubic433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

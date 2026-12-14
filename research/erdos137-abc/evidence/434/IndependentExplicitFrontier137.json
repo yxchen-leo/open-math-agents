@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52",
+      "version": "4.34.1"
+    }
+  },
+  "sha256": "25bc18bad2418a90331275fcdb0f6f637d9d2d960c110be905e63a1946772b5f",
+  "bytes": 959806046,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Explicit.root_bound": {
+      "type": 104724,
+      "value": 106029
+    },
+    "E137Proof.Explicit.low_at": {
+      "type": 629679,
+      "value": 632506
+    },
+    "E137Proof.Explicit.power_at": {
+      "type": 640901,
+      "value": 640987
+    },
+    "E137Proof.Explicit.cutoff_value": {
+      "type": 851612,
+      "value": 851619
+    },
+    "E137Proof.Explicit.explicit_control": {
+      "type": 16754431,
+      "value": 16755498
+    },
+    "E137Proof.Explicit.at_high": {
+      "type": 16794573,
+      "value": 16794590
+    },
+    "E137Proof.Explicit.sufficient": {
+      "type": 16795560,
+      "value": 16795681
+    },
+    "E137Proof.Explicit.all_lengths": {
+      "type": 16795696,
+      "value": 16795729
+    },
+    "E137Proof.Explicit.allow_zero": {
+      "type": 16796740,
+      "value": 16797086
+    },
+    "E137Proof.Explicit.inclusive": {
+      "type": 16797971,
+      "value": 16798115
+    },
+    "E137Proof.Explicit.solution": {
+      "type": 16798134,
+      "value": 16798215
+    },
+    "E137Proof.Explicit.level_value": {
+      "type": 16798226,
+      "value": 16798365
+    },
+    "E137Proof.Explicit.power_abc": {
+      "type": 16798378,
+      "value": 16799386
+    },
+    "E137Proof.Explicit.triple_at": {
+      "type": 16862147,
+      "value": 16862920
+    },
+    "E137Proof.Explicit.two_small": {
+      "type": 16864617,
+      "value": 16865090
+    },
+    "E137Proof.Explicit.long": {
+      "type": 16870210,
+      "value": 16870435
+    },
+    "E137Proof.Explicit.frontier": {
+      "type": 16872272,
+      "value": 16872453
+    },
+    "E137Proof.Explicit.sharp_height": {
+      "type": 16884250,
+      "value": 16884442
+    },
+    "E137Proof.Explicit.separated_all": {
+      "type": 16884466,
+      "value": 16884496
+    },
+    "E137Proof.Explicit.separated_zero": {
+      "type": 16885291,
+      "value": 16885425
+    },
+    "E137Proof.Explicit.bad_box": {
+      "type": 16885435,
+      "value": 16885466
+    },
+    "E137Proof.Explicit.ordinary_box": {
+      "type": 16885603,
+      "value": 16885629
+    },
+    "E137Proof.Explicit.one_in_three": {
+      "type": 16887983,
+      "value": 16892849
+    },
+    "E137Proof.Explicit.disjoint_triples": {
+      "type": 16894714,
+      "value": 16895274
+    },
+    "E137Proof.Explicit.short_endpoint": {
+      "type": 16895820,
+      "value": 16895898
+    },
+    "E137Proof.Explicit.one_endpoint": {
+      "type": 16898340,
+      "value": 16898805
+    },
+    "E137Proof.Explicit.powerful_endpoint": {
+      "type": 16898814,
+      "value": 16898901
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+  "summary": "Checked 103838 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "ExplicitFrontier137.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Explicit.root_bound",
+      "E137Proof.Explicit.low_at",
+      "E137Proof.Explicit.power_at",
+      "E137Proof.Explicit.cutoff_value",
+      "E137Proof.Explicit.explicit_control",
+      "E137Proof.Explicit.at_high",
+      "E137Proof.Explicit.sufficient",
+      "E137Proof.Explicit.all_lengths",
+      "E137Proof.Explicit.allow_zero",
+      "E137Proof.Explicit.inclusive",
+      "E137Proof.Explicit.solution",
+      "E137Proof.Explicit.level_value",
+      "E137Proof.Explicit.power_abc",
+      "E137Proof.Explicit.triple_at",
+      "E137Proof.Explicit.two_small",
+      "E137Proof.Explicit.long",
+      "E137Proof.Explicit.frontier",
+      "E137Proof.Explicit.sharp_height",
+      "E137Proof.Explicit.separated_all",
+      "E137Proof.Explicit.separated_zero",
+      "E137Proof.Explicit.bad_box",
+      "E137Proof.Explicit.ordinary_box",
+      "E137Proof.Explicit.one_in_three",
+      "E137Proof.Explicit.disjoint_triples",
+      "E137Proof.Explicit.short_endpoint",
+      "E137Proof.Explicit.one_endpoint",
+      "E137Proof.Explicit.powerful_endpoint"
+    ],
+    "pp_output_path": "ReadbackExplicitFrontier137.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

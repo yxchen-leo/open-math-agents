@@ -1,0 +1,19 @@
+100719 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.Pairs.gap_drop
+replayed E137Proof.Pairs.bounded
+replayed E137Proof.Pairs.count
+replayed E137Proof.Pairs.slack
+replayed E137Proof.Pairs.low
+replayed E137Proof.Pairs.three_product
+replayed E137Proof.Pairs.high
+replayed E137Proof.Square64.square_list
+replayed E137Proof.Square64.of_list
+replayed E137Proof.Square64.strong
+replayed E137Proof.Pairs.many_of_input
+replayed E137Proof.Pairs.many
+replayed E137Proof.Pairs.solution
+replayed OMA.solution
+fresh closure replay OK, 139209 ms

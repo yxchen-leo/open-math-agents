@@ -1,0 +1,291 @@
+theorem E137Proof.Sharp.count_exact :
+  forall {m n : Nat},
+  LE.le m n → LE.le (OfNat.ofNat 6) (HAdd.hAdd m n) → Eq (E137Proof.Sharp.count m n)
+    (HAdd.hAdd (E137Proof.Sharp.halfCount (HAdd.hAdd m n)) (E137Proof.Sharp.excess m (HAdd.hAdd m n))) :=
+  _
+
+theorem E137Proof.Sharp.next_lower :
+  forall {m n : Nat},
+  LE.le n m → LE.le (OfNat.ofNat 6) n → LE.le
+    (HAdd.hAdd (Finset.card (E137Proof.Sharp.strip m (HAdd.hAdd m n)))
+      (Finset.card
+        (E137Proof.Sharp.strip
+          (Max.max (HDiv.hDiv m (OfNat.ofNat 2)) (HDiv.hDiv (HAdd.hAdd m n) (OfNat.ofNat 3)))
+          (HDiv.hDiv (HAdd.hAdd m n) (OfNat.ofNat 2))))) (E137Proof.Sharp.count m n) :=
+  _
+
+theorem E137Proof.Sharp.edge_tail :
+  forall {a k u : Nat},
+  Iff (LE.le (E137Proof.Sharp.edge a k) u)
+    (forall (y : Nat),
+    GE.ge y u → LE.le k (HAdd.hAdd (E137Proof.Sharp.halfCount y) (E137Proof.Sharp.excess a y))) :=
+  _
+
+theorem E137Proof.Sharp.edge_index :
+  forall {a k : Nat},
+  LT.lt (OfNat.ofNat 0) (E137Proof.Sharp.edge a k) → Exists
+    (fun (j : Nat) =>
+    And (GT.gt j (OfNat.ofNat 0))
+      (And (Eq (E137Proof.Sharp.edge a k) (E137Proof.Sharp.ram j))
+        (Eq (HAdd.hAdd j (E137Proof.Sharp.excess a (HSub.hSub (E137Proof.Sharp.ram j) (OfNat.ofNat 1))))
+          k))) :=
+  _
+
+theorem E137Proof.Sharp.edge_boundary :
+  forall {a k : Nat},
+  LT.lt (OfNat.ofNat 0) k → Iff (Eq (E137Proof.Sharp.edge a k) (E137Proof.Sharp.ram k))
+    (forall (p : Nat),
+    Nat.Prime p → LE.le p a → LT.lt (HMul.hMul (OfNat.ofNat 3) p) (E137Proof.Sharp.ram k)) :=
+  _
+
+theorem E137Proof.Sharp.edge_correct :
+  forall {a k n : Nat},
+  LE.le a n → LE.le (OfNat.ofNat 6) n → Iff (LE.le (E137Proof.Sharp.edge a k) (HAdd.hAdd a n))
+    (forall (t : Nat), GE.ge t n → LE.le k (E137Proof.Sharp.count a t)) :=
+  _
+
+theorem E137Proof.Sharp.edge_low :
+  forall {a k n : Nat},
+  LE.le (OfNat.ofNat 6) n → LE.le (E137Proof.Sharp.edge a k) (HAdd.hAdd a n) → (forall (t : Nat),
+  GE.ge t n → (forall (m : Nat),
+  LE.le a m → LE.le m t → LE.le k (E137Proof.Sharp.count m t))) :=
+  _
+
+theorem E137Proof.Sharp.first_two :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LE.le m n → LE.le
+      (abs
+        (HSub.hSub
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (Nat.cast (E137Proof.Sharp.count m n)))
+            (Real.log (Nat.cast n)))
+          (Max.max (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd (Nat.cast n) (Nat.cast m)))
+            (HAdd.hAdd (Nat.cast n) (HMul.hMul (OfNat.ofNat 7) (Nat.cast m))))))
+      (HMul.hMul ε (Nat.cast n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.beyond_diagonal :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LE.le n m → LE.le (HMul.hMul (HSub.hSub (OfNat.ofNat 8) ε) (Nat.cast n))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (Nat.cast (E137Proof.Sharp.count m n)))
+        (Real.log (Nat.cast n)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.away_diagonal :
+  forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a : Nat),
+    LE.le (HAdd.hAdd (Nat.cast a) (HMul.hMul δ (Nat.cast n))) (Nat.cast n) → (forall (m : Nat),
+    LE.le n m → LT.lt (E137Proof.Sharp.count a n) (E137Proof.Sharp.count m n))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.separated_to_diagonal :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a : Nat),
+    LE.le a n → (forall (k : Nat),
+    Iff (E137Proof.Sharp.SeparatedFrom a n k) (E137Proof.Sharp.From a n k))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.all_tails :
+  forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → Filter.Eventually
+    (fun (n : Nat) =>
+    forall (a : Nat),
+    LE.le (HAdd.hAdd (Nat.cast a) (HMul.hMul δ (Nat.cast n))) (Nat.cast n) → (forall (k : Nat),
+    And
+      (Iff (forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k)
+        (LE.le (E137Proof.Sharp.edge a k) (HAdd.hAdd a n)))
+      (Iff (forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k)
+        (LE.le (E137Proof.Sharp.edge a k) (HAdd.hAdd a n))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.diagonal_law :
+  forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → Filter.Eventually
+    (fun (k : Nat) =>
+    forall (a : Nat),
+    LE.le
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 8) (Nat.cast a))
+          (HMul.hMul δ (Nat.cast (E137Proof.Sharp.ram k))))
+        (HMul.hMul (OfNat.ofNat 3) (Nat.cast (E137Proof.Sharp.ram k))) →
+    And
+      (IsLeast (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k))
+        (HSub.hSub (E137Proof.Sharp.edge a k) a))
+      (And
+        (IsLeast
+          (Set.ofPred
+            (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k))
+          (HSub.hSub (E137Proof.Sharp.edge a k) a))
+        (And
+          (Eq
+            (HAdd.hAdd
+              (E137Proof.Sharp.count a
+                (HSub.hSub (HSub.hSub (E137Proof.Sharp.edge a k) a) (OfNat.ofNat 1))) (OfNat.ofNat 1)) k)
+          (Iff (Eq (HSub.hSub (E137Proof.Sharp.edge a k) a) (HSub.hSub (E137Proof.Sharp.ram k) a))
+            (forall (p : Nat),
+            Nat.Prime p → LE.le p a → LT.lt (HMul.hMul (OfNat.ofNat 3) p)
+              (E137Proof.Sharp.ram k)))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.edge_profile :
+  forall {δ ε : Real},
+  LT.lt (OfNat.ofNat 0) δ → LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (k : Nat) =>
+    forall (a : Nat),
+    LE.le (E137Proof.Sharp.ram k) (HMul.hMul (OfNat.ofNat 3) a) → LE.le
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 8) (Nat.cast a))
+          (HMul.hMul δ (Nat.cast (E137Proof.Sharp.ram k))))
+        (HMul.hMul (OfNat.ofNat 3) (Nat.cast (E137Proof.Sharp.ram k))) →
+    LE.le
+      (abs
+        (HSub.hSub
+          (HAdd.hAdd (Nat.cast (E137Proof.Sharp.edge a k)) (HMul.hMul (OfNat.ofNat 6) (Nat.cast a)))
+          (HMul.hMul (OfNat.ofNat 3) (Nat.cast (E137Proof.Sharp.ram k)))))
+      (HMul.hMul ε (Nat.cast (E137Proof.Sharp.ram k)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.edge_antitone (k : Nat) : Antitone (fun (a : Nat) => E137Proof.Sharp.edge a k) :=
+  _
+
+theorem E137Proof.Sharp.edge_sum :
+  forall {a b : Nat},
+  LE.le a b → (forall (k : Nat),
+  Eq
+    (Finset.sum (E137Proof.Sharp.strip a b)
+      (fun (p : Nat) =>
+      HSub.hSub (Nat.cast (E137Proof.Sharp.edge (HSub.hSub p (OfNat.ofNat 1)) k))
+        (Nat.cast (E137Proof.Sharp.edge p k))))
+    (HSub.hSub (Nat.cast (E137Proof.Sharp.edge a k)) (Nat.cast (E137Proof.Sharp.edge b k)))) :=
+  _
+
+theorem E137Proof.Sharp.step_weight :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (k : Nat) =>
+    LE.le
+      (abs
+        (HSub.hSub
+          (HMul.hMul (Nat.cast (Finset.card (E137Proof.Sharp.steps k)))
+            (Real.log (Nat.cast (E137Proof.Sharp.ram k))))
+          (HSub.hSub (Nat.cast (E137Proof.Sharp.lastCut k)) (Nat.cast (E137Proof.Sharp.startCut k)))))
+      (HMul.hMul ε (Nat.cast (E137Proof.Sharp.ram k)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.jump_average :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (k : Nat) =>
+    And (Finset.Nonempty (E137Proof.Sharp.steps k))
+      (LE.le
+        (abs
+          (HSub.hSub
+            (Finset.sum (E137Proof.Sharp.steps k)
+              (fun (p : Nat) =>
+              HSub.hSub (Nat.cast (E137Proof.Sharp.edge (HSub.hSub p (OfNat.ofNat 1)) k))
+                (Nat.cast (E137Proof.Sharp.edge p k))))
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (Nat.cast (Finset.card (E137Proof.Sharp.steps k))))
+              (Real.log (Nat.cast (E137Proof.Sharp.ram k))))))
+        (HMul.hMul (HMul.hMul ε (Nat.cast (Finset.card (E137Proof.Sharp.steps k))))
+          (Real.log (Nat.cast (E137Proof.Sharp.ram k)))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.first_break :
+  Filter.Eventually
+    (fun (k : Nat) =>
+    And (LE.le (E137Proof.Sharp.cutPrime k) (E137Proof.Sharp.lastCut k))
+      (forall (a : Nat),
+      LE.le a (E137Proof.Sharp.lastCut k) → And (LT.lt a (E137Proof.Sharp.edge a k))
+        (And (Eq (E137Proof.Sharp.leastWidth a k) (HSub.hSub (E137Proof.Sharp.edge a k) a))
+          (And
+            (Iff (Eq (E137Proof.Sharp.leastWidth a k) (HSub.hSub (E137Proof.Sharp.ram k) a))
+              (LT.lt a (E137Proof.Sharp.cutPrime k)))
+            (And
+              (IsLeast
+                (Set.ofPred
+                  (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k))
+                (E137Proof.Sharp.leastWidth a k))
+              (Eq
+                (HAdd.hAdd
+                  (E137Proof.Sharp.count a (HSub.hSub (E137Proof.Sharp.leastWidth a k) (OfNat.ofNat 1)))
+                  (OfNat.ofNat 1)) k)))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.drop_at_prime :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+    (fun (k : Nat) =>
+    Exists
+      (fun (p : Nat) =>
+      And (Nat.Prime p)
+        (And (LE.le (E137Proof.Sharp.ram k) (HMul.hMul (OfNat.ofNat 3) p))
+          (And (LE.le (HMul.hMul (OfNat.ofNat 20) p) (HMul.hMul (OfNat.ofNat 7) (E137Proof.Sharp.ram k)))
+            (LE.le
+              (HAdd.hAdd (OfNat.ofNat 1)
+                (HMul.hMul (HSub.hSub (OfNat.ofNat 6) ε) (Real.log (Nat.cast (E137Proof.Sharp.ram k)))))
+              (HSub.hSub (Nat.cast (E137Proof.Sharp.leastWidth (HSub.hSub p (OfNat.ofNat 1)) k))
+                (Nat.cast (E137Proof.Sharp.leastWidth p k)))))))) Filter.atTop :=
+  _
+
+theorem E137Proof.Sharp.count_next :
+  forall {m n : Nat},
+  LE.le n m → LE.le (HMul.hMul (OfNat.ofNat 2) m) (HMul.hMul (OfNat.ofNat 3) n) → LE.le
+      (OfNat.ofNat 6) n →
+  Eq (E137Proof.Sharp.count m n)
+    (HAdd.hAdd
+      (HAdd.hAdd (HSub.hSub (Nat.primeCounting (HAdd.hAdd m n)) (Nat.primeCounting m))
+        (HSub.hSub (Nat.primeCounting (HDiv.hDiv (HAdd.hAdd m n) (OfNat.ofNat 2)))
+          (Nat.primeCounting (HDiv.hDiv (HAdd.hAdd m n) (OfNat.ofNat 3)))))
+      (HSub.hSub (Nat.primeCounting (HDiv.hDiv m (OfNat.ofNat 2)))
+        (Nat.primeCounting (HDiv.hDiv (HAdd.hAdd m n) (OfNat.ofNat 4))))) :=
+  _
+
+theorem E137Proof.FiniteTest.tail_hundred :
+  forall {y : Nat},
+  LE.le (OfNat.ofNat 16384) y → LE.le (OfNat.ofNat 100) (E137Proof.Sharp.halfCount y) :=
+  _
+
+theorem E137Proof.FiniteTest.pc16384 : Eq (Nat.primeCounting (OfNat.ofNat 16384)) (OfNat.ofNat 1900) := _
+
+theorem E137Proof.FiniteTest.ram_hundred :
+  Eq (E137Proof.Sharp.ram (OfNat.ofNat 100)) (OfNat.ofNat 1439) :=
+  _
+
+theorem E137Proof.FiniteTest.edge_hundred :
+  Eq (E137Proof.Sharp.edge (OfNat.ofNat 503) (OfNat.ofNat 100)) (OfNat.ofNat 941) :=
+  _
+
+theorem E137Proof.FiniteTest.first_failure :
+  Eq (E137Proof.Sharp.count (OfNat.ofNat 503) (OfNat.ofNat 438)) (OfNat.ofNat 93) :=
+  _
+
+theorem E137Proof.FiniteTest.later_failure :
+  Eq (E137Proof.Sharp.count (OfNat.ofNat 503) (OfNat.ofNat 493)) (OfNat.ofNat 99) :=
+  _
+
+theorem E137Proof.FiniteTest.small_failure :
+  And
+    (LE.le (HMul.hMul (OfNat.ofNat 20) (OfNat.ofNat 503))
+      (HMul.hMul (OfNat.ofNat 7) (E137Proof.Sharp.ram (OfNat.ofNat 100))))
+    (And
+      (Eq (HSub.hSub (E137Proof.Sharp.edge (OfNat.ofNat 503) (OfNat.ofNat 100)) (OfNat.ofNat 503))
+        (OfNat.ofNat 438))
+      (And (Not (E137Proof.Sharp.From (OfNat.ofNat 503) (OfNat.ofNat 438) (OfNat.ofNat 100)))
+        (forall (N : Nat),
+        (forall (t : Nat), GE.ge t N → E137Proof.Sharp.From (OfNat.ofNat 503) t (OfNat.ofNat 100)) →
+        LE.le (OfNat.ofNat 494) N))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

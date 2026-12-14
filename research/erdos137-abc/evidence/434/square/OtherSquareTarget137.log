@@ -1,0 +1,17 @@
+107073 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+SquareTarget137:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 1717
+SquareTarget137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 1988
+SquareTarget137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 5898
+Lean4Lean checked 104842 declarations
+replayed E137Proof.Squares.square_list
+replayed E137Proof.Squares.of_list
+replayed E137Proof.Squares.strong
+replayed E137Proof.Squares.window
+replayed E137Proof.Squares.even_center
+replayed E137Proof.Squares.odd_center
+replayed E137Proof.Squares.h2
+replayed E137Proof.Squares.solution
+Lean4Lean fresh closure replay OK, 199601 ms

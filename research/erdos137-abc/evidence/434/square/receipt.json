@@ -1,0 +1,59 @@
+{
+  "lean": "Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "formal": null,
+  "abc": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "sources": 504,
+  "excluded": [
+    "OAI.NumberTheory.ABC.Main",
+    "OAI.NumberTheory.ABC.Rational.Deduction",
+    "OAI.NumberTheory.ABC.Rational.Reduction"
+  ],
+  "replay": true,
+  "modules": [
+    {
+      "module": "Statement137",
+      "sha256": "556404ddf62f612480ed189a41b38e2facaaa9891d27a7f5c2e9109b6cfd7cb1",
+      "axioms_checked": []
+    },
+    {
+      "module": "Reduction137",
+      "sha256": "c4cdeba9547c9bff4c3df04f82bfca84deec8832aabd99b8b91acc10f8d4e09a",
+      "axioms_checked": []
+    },
+    {
+      "module": "Fixed137",
+      "sha256": "c1cc90a316575e3e5be4d878b37635a98639fd550a081b2f1d436b9bd0c442c3",
+      "axioms_checked": []
+    },
+    {
+      "module": "Polynomial137",
+      "sha256": "08d16ef888d7b4c5e0c767b503ae67839b8b197f91a159a3fb2990a36f225e8f",
+      "axioms_checked": []
+    },
+    {
+      "module": "SquareList137",
+      "sha256": "2b234c85c6d23847419435f6b3d06a4b3efabb020b47d3d169d8beb9e2d12349",
+      "axioms_checked": [
+        "E137Proof.Squares.square_list",
+        "E137Proof.Squares.of_list",
+        "E137Proof.Squares.strong",
+        "E137Proof.Squares.window"
+      ]
+    },
+    {
+      "module": "SquareTarget137",
+      "sha256": "5450874192ae9b8da916bc486c2905b89bc6d9ba955402098f7215a3b03bf55e",
+      "axioms_checked": [
+        "E137Proof.Squares.square_list",
+        "E137Proof.Squares.of_list",
+        "E137Proof.Squares.strong",
+        "E137Proof.Squares.window",
+        "E137Proof.Squares.even_center",
+        "E137Proof.Squares.odd_center",
+        "E137Proof.Squares.h2",
+        "E137Proof.Squares.solution"
+      ]
+    }
+  ]
+}

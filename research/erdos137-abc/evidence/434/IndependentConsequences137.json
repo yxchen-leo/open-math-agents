@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52",
+      "version": "4.34.1"
+    }
+  },
+  "sha256": "97dfe443be292072aaed650219fbed9fce800c296a3a032f759688a7a309c7e8",
+  "bytes": 927178027,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Consequences.binomial_bound": {
+      "type": 16249982,
+      "value": 16251629
+    },
+    "E137Proof.Consequences.superexponential": {
+      "type": 16251875,
+      "value": 16252344
+    },
+    "E137Proof.Consequences.every_center": {
+      "type": 16254234,
+      "value": 16255729
+    },
+    "E137Proof.Consequences.no_run": {
+      "type": 16255825,
+      "value": 16255906
+    },
+    "E137Proof.Consequences.simple_window": {
+      "type": 16321022,
+      "value": 16321561
+    },
+    "E137Proof.Consequences.twelve": {
+      "type": 16321892,
+      "value": 16322263
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+  "summary": "Checked 102188 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Consequences137.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Consequences.binomial_bound",
+      "E137Proof.Consequences.superexponential",
+      "E137Proof.Consequences.every_center",
+      "E137Proof.Consequences.no_run",
+      "E137Proof.Consequences.simple_window",
+      "E137Proof.Consequences.twelve"
+    ],
+    "pp_output_path": "ReadbackConsequences137.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

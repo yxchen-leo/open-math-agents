@@ -1,0 +1,19 @@
+root OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.main
+reachable declarations 8031
+OAI imports 0
+OAI contributing modules 0
+OAI reachable declarations 0
+uses OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.seven_upper
+uses OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.lower
+excludes OAI.NumberTheory.ABC.abc
+excludes OAI.NumberTheory.ABC.abc.variants.lt_constant_mul
+excludes OAI.NumberTheory.ABC.Rational.reduction
+excludes OAI.NumberTheory.ABC.Rational.forbidden
+excludes OAI.NumberTheory.ABC.Rational.assemble
+excludes OAI.NumberTheory.ABC.finite_obstruction
+excludes OAI.NumberTheory.ABC.Effective.log_radical_bound
+excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+excludes sorryAx
+excludes ABC.abc
+excludes OAI.NumberTheory.ABC.Effective.effective_abc
+dependency audit OK

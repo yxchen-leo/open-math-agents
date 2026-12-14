@@ -1,0 +1,59 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "abc": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "sources": 504,
+  "excluded": [
+    "OAI.NumberTheory.ABC.Main",
+    "OAI.NumberTheory.ABC.Rational.Deduction",
+    "OAI.NumberTheory.ABC.Rational.Reduction"
+  ],
+  "replay": true,
+  "modules": [
+    {
+      "module": "FormalConjectures.ErdosProblems.137",
+      "sha256": "aec701ac8a19a3959478c27efc22b135b5ba4d073f7cde4000973f1bb3d0576c",
+      "types_only": true
+    },
+    {
+      "module": "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2",
+      "sha256": "fa515b25f83095f04cff2c59973d232f17098e728bd333d3818d2d773ef9793a",
+      "axioms_checked": []
+    },
+    {
+      "module": "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R1",
+      "sha256": "22651104ecb638033244bb82b26c5fae55c1c70ec21af58b506b3367180a085e",
+      "axioms_checked": []
+    },
+    {
+      "module": "FormalR2H1",
+      "sha256": "94e85a50b5ce98edf7e2c45685e8dc72a87cf81b5b83561de78bdfbd9f38f0f4",
+      "axioms_checked": []
+    },
+    {
+      "module": "SquareList137",
+      "sha256": "2b234c85c6d23847419435f6b3d06a4b3efabb020b47d3d169d8beb9e2d12349",
+      "axioms_checked": [
+        "E137Proof.Squares.square_list",
+        "E137Proof.Squares.of_list",
+        "E137Proof.Squares.strong",
+        "E137Proof.Squares.window"
+      ]
+    },
+    {
+      "module": "SquareTarget433",
+      "sha256": "13cd57752cd1db99f0f75185f9bdbd22dda97acc530026be3072bad3144f4dba",
+      "axioms_checked": [
+        "E137Proof.Squares.square_list",
+        "E137Proof.Squares.of_list",
+        "E137Proof.Squares.strong",
+        "E137Proof.Squares.window",
+        "E137Proof.Squares.even_center",
+        "E137Proof.Squares.odd_center",
+        "E137Proof.Squares.h2",
+        "E137Proof.Squares.solution"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+100113 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+StepPilot433:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 2631
+StepPilot433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 2375
+StepPilot433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 2053
+Lean4Lean checked 97940 declarations
+replayed OMA.solution
+Lean4Lean fresh closure replay OK, 290204 ms

@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52",
+      "version": "4.34.1"
+    }
+  },
+  "sha256": "30f54e5516de757947abcb59fde9494758da67ee89b40187ffb3c1bb6c4ebac8",
+  "bytes": 925050794,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.OneScale.one_scale": {
+      "type": 16184527,
+      "value": 16184796
+    },
+    "E137Proof.OneScale.bounded": {
+      "type": 16186088,
+      "value": 16186543
+    },
+    "E137Proof.OneScale.one_power": {
+      "type": 16188297,
+      "value": 16189730
+    },
+    "E137Proof.OneScale.many": {
+      "type": 16278501,
+      "value": 16278672
+    },
+    "E137Proof.OneScale.solution": {
+      "type": 16279474,
+      "value": 16279592
+    },
+    "OMA.solution": {
+      "type": 16279474,
+      "value": 16279593
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+  "summary": "Checked 102073 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "OneScale137.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.OneScale.one_scale",
+      "E137Proof.OneScale.bounded",
+      "E137Proof.OneScale.one_power",
+      "E137Proof.OneScale.many",
+      "E137Proof.OneScale.solution",
+      "OMA.solution"
+    ],
+    "pp_output_path": "ReadbackOneScale137.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

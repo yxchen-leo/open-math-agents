@@ -1,0 +1,294 @@
+{
+  "object_sha256": "21eff3227150324326bec1a8a2b1762d9bc6097842ea2a019fe56ea5d25de949",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "applications": {
+    "OMA.solution": {
+      "kind": "thm",
+      "type": 168986,
+      "value": 16258973,
+      "term": "E137Proof.Elementary.solution"
+    },
+    "E137Proof.Elementary.solution": {
+      "kind": "thm",
+      "type": 1305755,
+      "value": 16258972,
+      "term": [
+        "E137Proof.Elementary.fixed_of_uniform",
+        "E137Proof.Elementary.many"
+      ]
+    },
+    "E137Proof.Elementary.many": {
+      "kind": "thm",
+      "type": 16258966,
+      "value": 16258969,
+      "term": [
+        "E137Proof.Elementary.uniform_of_abc",
+        "OAI.NumberTheory.ABC.abc"
+      ]
+    },
+    "E137Proof.Elementary.many_high": {
+      "kind": "thm",
+      "type": 1517758,
+      "value": 16258974,
+      "term": [
+        "E137Proof.Elementary.high",
+        "OAI.NumberTheory.ABC.abc"
+      ]
+    }
+  },
+  "abc_theorem": {
+    "kind": "thm",
+    "type": 16258110,
+    "value": 16258947
+  },
+  "selected_paths": {
+    "OAI.NumberTheory.ABC.abc": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258971,
+        "to": "E137Proof.Elementary.many"
+      },
+      {
+        "from": "E137Proof.Elementary.many",
+        "body": 16258969,
+        "const_expr": 16258968,
+        "to": "OAI.NumberTheory.ABC.abc"
+      }
+    ],
+    "E137Proof.Elementary.fixed_of_uniform": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258970,
+        "to": "E137Proof.Elementary.fixed_of_uniform"
+      }
+    ],
+    "E137Proof.Elementary.supply": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258971,
+        "to": "E137Proof.Elementary.many"
+      },
+      {
+        "from": "E137Proof.Elementary.many",
+        "body": 16258969,
+        "const_expr": 16258967,
+        "to": "E137Proof.Elementary.uniform_of_abc"
+      },
+      {
+        "from": "E137Proof.Elementary.uniform_of_abc",
+        "body": 1565153,
+        "const_expr": 1565039,
+        "to": "E137Proof.Elementary.low"
+      },
+      {
+        "from": "E137Proof.Elementary.low",
+        "body": 1563979,
+        "const_expr": 1561460,
+        "to": "E137Proof.Elementary.supply"
+      }
+    ],
+    "E137Proof.Elementary.low": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258971,
+        "to": "E137Proof.Elementary.many"
+      },
+      {
+        "from": "E137Proof.Elementary.many",
+        "body": 16258969,
+        "const_expr": 16258967,
+        "to": "E137Proof.Elementary.uniform_of_abc"
+      },
+      {
+        "from": "E137Proof.Elementary.uniform_of_abc",
+        "body": 1565153,
+        "const_expr": 1565039,
+        "to": "E137Proof.Elementary.low"
+      }
+    ],
+    "E137Proof.Elementary.high": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258971,
+        "to": "E137Proof.Elementary.many"
+      },
+      {
+        "from": "E137Proof.Elementary.many",
+        "body": 16258969,
+        "const_expr": 16258967,
+        "to": "E137Proof.Elementary.uniform_of_abc"
+      },
+      {
+        "from": "E137Proof.Elementary.uniform_of_abc",
+        "body": 1565153,
+        "const_expr": 1565028,
+        "to": "E137Proof.Elementary.high"
+      }
+    ],
+    "E137Proof.Elementary.Sextic.lower": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258971,
+        "to": "E137Proof.Elementary.many"
+      },
+      {
+        "from": "E137Proof.Elementary.many",
+        "body": 16258969,
+        "const_expr": 16258967,
+        "to": "E137Proof.Elementary.uniform_of_abc"
+      },
+      {
+        "from": "E137Proof.Elementary.uniform_of_abc",
+        "body": 1565153,
+        "const_expr": 1565028,
+        "to": "E137Proof.Elementary.high"
+      },
+      {
+        "from": "E137Proof.Elementary.high",
+        "body": 1517962,
+        "const_expr": 1517776,
+        "to": "E137Proof.Elementary.seven_lower"
+      },
+      {
+        "from": "E137Proof.Elementary.seven_lower",
+        "body": 1410361,
+        "const_expr": 1410067,
+        "to": "E137Proof.Elementary.Sextic.lower"
+      }
+    ],
+    "E137Proof.Elementary.Sextic.identity": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258971,
+        "to": "E137Proof.Elementary.many"
+      },
+      {
+        "from": "E137Proof.Elementary.many",
+        "body": 16258969,
+        "const_expr": 16258967,
+        "to": "E137Proof.Elementary.uniform_of_abc"
+      },
+      {
+        "from": "E137Proof.Elementary.uniform_of_abc",
+        "body": 1565153,
+        "const_expr": 1565028,
+        "to": "E137Proof.Elementary.high"
+      },
+      {
+        "from": "E137Proof.Elementary.high",
+        "body": 1517962,
+        "const_expr": 1517776,
+        "to": "E137Proof.Elementary.seven_lower"
+      },
+      {
+        "from": "E137Proof.Elementary.seven_lower",
+        "body": 1410361,
+        "const_expr": 1410067,
+        "to": "E137Proof.Elementary.Sextic.lower"
+      },
+      {
+        "from": "E137Proof.Elementary.Sextic.lower",
+        "body": 1406453,
+        "const_expr": 1405354,
+        "to": "E137Proof.Elementary.Sextic.identity"
+      }
+    ],
+    "E137Proof.Elementary.Sextic.gcd_bound": [
+      {
+        "from": "OMA.solution",
+        "body": 16258973,
+        "const_expr": 16258973,
+        "to": "E137Proof.Elementary.solution"
+      },
+      {
+        "from": "E137Proof.Elementary.solution",
+        "body": 16258972,
+        "const_expr": 16258971,
+        "to": "E137Proof.Elementary.many"
+      },
+      {
+        "from": "E137Proof.Elementary.many",
+        "body": 16258969,
+        "const_expr": 16258967,
+        "to": "E137Proof.Elementary.uniform_of_abc"
+      },
+      {
+        "from": "E137Proof.Elementary.uniform_of_abc",
+        "body": 1565153,
+        "const_expr": 1565028,
+        "to": "E137Proof.Elementary.high"
+      },
+      {
+        "from": "E137Proof.Elementary.high",
+        "body": 1517962,
+        "const_expr": 1517776,
+        "to": "E137Proof.Elementary.seven_lower"
+      },
+      {
+        "from": "E137Proof.Elementary.seven_lower",
+        "body": 1410361,
+        "const_expr": 1410067,
+        "to": "E137Proof.Elementary.Sextic.lower"
+      },
+      {
+        "from": "E137Proof.Elementary.Sextic.lower",
+        "body": 1406453,
+        "const_expr": 1405757,
+        "to": "E137Proof.Elementary.Sextic.gcd_bound"
+      }
+    ]
+  }
+}

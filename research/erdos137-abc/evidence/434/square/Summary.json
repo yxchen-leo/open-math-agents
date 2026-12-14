@@ -1,0 +1,34 @@
+[
+  {
+    "module": "SquareTarget137",
+    "roots": 8,
+    "lean_closure": 107073,
+    "lean4lean_additions": 104842,
+    "nanoda": 108252,
+    "export_sha256": "d5d1a56395efa19efbc388ebffd4501462f28a6da19f5232998307a2e59b3d0f"
+  },
+  {
+    "module": "OneScale137",
+    "roots": 6,
+    "lean_closure": 100911,
+    "lean4lean_additions": 98731,
+    "nanoda": 102073,
+    "export_sha256": "30f54e5516de757947abcb59fde9494758da67ee89b40187ffb3c1bb6c4ebac8"
+  },
+  {
+    "module": "Cubic137",
+    "roots": 12,
+    "lean_closure": 101064,
+    "lean4lean_additions": 98884,
+    "nanoda": 102226,
+    "export_sha256": "17fb6dc3ef53f6b11c925607de3cd26ef48bfef1384dc4d1859a70fb858b36f2"
+  },
+  {
+    "module": "Pair137",
+    "roots": 14,
+    "lean_closure": 101085,
+    "lean4lean_additions": 98905,
+    "nanoda": 102247,
+    "export_sha256": "2ca1c7698c317914049162ccce50e68a96c0a4c78d6463c6d62eef289c56e341"
+  }
+]

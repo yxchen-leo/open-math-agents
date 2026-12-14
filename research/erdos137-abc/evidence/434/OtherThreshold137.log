@@ -1,0 +1,41 @@
+107851 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+Threshold137:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 3615
+Threshold137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 8672
+Threshold137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 25848
+Threshold137:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry.0.OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.range_three._proof_1_1: lean4lean took 2457
+Threshold137:thmDecl E137Proof.FiniteTest.pc128._proof_1_1: lean4lean took 1989
+Threshold137:thmDecl Field.finSepDegree_eq_finrank_of_isSeparable: lean4lean took 1006
+Threshold137:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Dual.Separation.0.OAI.NumberTheory.Transcendence.Tensor.Dual.annihilate_atom: lean4lean took 1209
+Lean4Lean checked 105620 declarations
+replayed E137Proof.Sharp.count_exact
+replayed E137Proof.Sharp.next_lower
+replayed E137Proof.Sharp.edge_tail
+replayed E137Proof.Sharp.edge_index
+replayed E137Proof.Sharp.edge_boundary
+replayed E137Proof.Sharp.edge_correct
+replayed E137Proof.Sharp.edge_low
+replayed E137Proof.Sharp.first_two
+replayed E137Proof.Sharp.beyond_diagonal
+replayed E137Proof.Sharp.away_diagonal
+replayed E137Proof.Sharp.separated_to_diagonal
+replayed E137Proof.Sharp.all_tails
+replayed E137Proof.Sharp.diagonal_law
+replayed E137Proof.Sharp.edge_profile
+replayed E137Proof.Sharp.edge_antitone
+replayed E137Proof.Sharp.edge_sum
+replayed E137Proof.Sharp.step_weight
+replayed E137Proof.Sharp.jump_average
+replayed E137Proof.Sharp.first_break
+replayed E137Proof.Sharp.drop_at_prime
+replayed E137Proof.Sharp.count_next
+replayed E137Proof.FiniteTest.tail_hundred
+replayed E137Proof.FiniteTest.pc16384
+replayed E137Proof.FiniteTest.ram_hundred
+replayed E137Proof.FiniteTest.edge_hundred
+replayed E137Proof.FiniteTest.first_failure
+replayed E137Proof.FiniteTest.later_failure
+replayed E137Proof.FiniteTest.small_failure
+Lean4Lean fresh closure replay OK, 781668 ms

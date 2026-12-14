@@ -1,0 +1,196 @@
+theorem E137Proof.Explicit.root_bound (y : Nat)
+  (hy : LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 34)) y) :
+  Exists
+    (fun (j : Nat) =>
+    And (LE.le (OfNat.ofNat 6) j)
+      (And (LT.lt y (HPow.hPow (OfNat.ofNat 2) j))
+        (LE.le
+          (HMul.hMul j
+            (HMul.hMul (OfNat.ofNat 32) (HAdd.hAdd (E137Proof.Elementary.small y) (OfNat.ofNat 1))))
+          y))) :=
+  _
+
+theorem E137Proof.Explicit.low_at :
+  forall {n : Nat},
+  LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 35)) n → (forall (m : Nat),
+  LT.lt (OfNat.ofNat 0) m → LE.le (HAdd.hAdd m n) (HPow.hPow n (OfNat.ofNat 2)) → (forall (k : Nat),
+  LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 64) k)) (HPow.hPow (OfNat.ofNat 2) n) →
+  E137Proof.Elementary.HasPrimes m n k)) :=
+  _
+
+theorem E137Proof.Explicit.power_at :
+  forall {n k : Nat},
+  LE.le (E137Proof.Explicit.lengthPart k) n → LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 64) k))
+    (HPow.hPow (OfNat.ofNat 2) n) :=
+  _
+
+theorem E137Proof.Explicit.cutoff_value :
+  Eq E137Proof.Explicit.cutoffBase (E137Proof.Explicit.tower (OfNat.ofNat 576000)) :=
+  _
+
+theorem E137Proof.Explicit.explicit_control :
+  E137Proof.Explicit.Control E137Proof.Explicit.cutoffBase :=
+  _
+
+theorem E137Proof.Explicit.at_high :
+  forall {n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → (forall (m : Nat),
+  LT.lt (HPow.hPow n (OfNat.ofNat 2)) (HAdd.hAdd m n) → LE.le n
+    (HMul.hMul (OfNat.ofNat 64) (Finset.card (E137Proof.Elementary.witnessRows m n)))) :=
+  _
+
+theorem E137Proof.Explicit.sufficient :
+  forall {n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → (forall (m : Nat),
+  LT.lt (OfNat.ofNat 0) m → (forall (k : Nat),
+  LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 64) k)) (HPow.hPow (OfNat.ofNat 2) n) →
+  E137Proof.Elementary.HasPrimes m n k)) :=
+  _
+
+theorem E137Proof.Explicit.all_lengths :
+  forall {n k : Nat},
+  LE.le (E137Proof.Explicit.cutoff k) n → (forall (m : Nat),
+  LT.lt (OfNat.ofNat 0) m → E137Proof.Elementary.HasPrimes m n k) :=
+  _
+
+theorem E137Proof.Explicit.allow_zero :
+  forall {n k : Nat},
+  LE.le (E137Proof.Explicit.cutoff k) n → (forall (m : Nat),
+  E137Proof.Elementary.HasPrimes m (HAdd.hAdd n (OfNat.ofNat 1)) k) :=
+  _
+
+theorem E137Proof.Explicit.inclusive :
+  forall {n k : Nat},
+  LE.le (E137Proof.Explicit.cutoff k) n → (forall (m : Nat),
+  LT.lt (OfNat.ofNat 0) m → Exists
+    (fun (P : Finset Nat) =>
+    And (Eq (Finset.card P) k)
+      (forall (p : Nat),
+      Membership.mem P p → And (Nat.Prime p)
+        (And (Dvd.dvd p (Finset.prod (Finset.Icc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))
+          (Not
+            (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+              (Finset.prod (Finset.Icc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))))))) :=
+  _
+
+theorem E137Proof.Explicit.solution : E137Proof.Goal := _
+
+theorem E137Proof.Explicit.level_value (r : Nat) :
+  Eq (E137Proof.Explicit.level r)
+    (E137Proof.Explicit.tower (HMul.hMul (OfNat.ofNat 64000) (HAdd.hAdd r (OfNat.ofNat 1)))) :=
+  _
+
+theorem E137Proof.Explicit.power_abc :
+  forall {r : Nat},
+  LE.le (OfNat.ofNat 2) r → (forall (a b c : Nat),
+  E137Proof.Elementary.Primitive a b c → LT.lt (E137Proof.Explicit.level r) c → LE.le (HPow.hPow c r)
+    (HPow.hPow (UniqueFactorizationMonoid.radical (HMul.hMul (HMul.hMul a b) c))
+      (HAdd.hAdd r (OfNat.ofNat 1)))) :=
+  _
+
+theorem E137Proof.Explicit.triple_at :
+  forall {m D : Nat},
+  LE.le (E137Proof.Explicit.tripleLimit D) m → (forall {s : Finset Nat},
+  Eq (Finset.card s) (OfNat.ofNat 3) → E137Proof.Fold.Cluster m D s → LE.le
+    (HPow.hPow (Finset.prod s (fun (w : Nat) => E137Proof.Fold.loss w)) (OfNat.ofNat 3))
+    (HPow.hPow m (OfNat.ofNat 4))) :=
+  _
+
+theorem E137Proof.Explicit.two_small :
+  forall {D m B H : Nat},
+  LE.le (E137Proof.Explicit.tripleLimit D) m → LT.lt
+      (HPow.hPow (HMul.hMul (HPow.hPow (OfNat.ofNat 4) B) H) (OfNat.ofNat 9)) m →
+  LE.le (Finset.card (E137Proof.Fold.weak m D B H)) (OfNat.ofNat 2) :=
+  _
+
+theorem E137Proof.Explicit.long :
+  forall {m n k : Nat},
+  LT.lt (OfNat.ofNat 0) m → LE.le (E137Proof.Explicit.modest k) n → LE.le
+      E137Proof.Explicit.cutoffBase (HAdd.hAdd m n) →
+  E137Proof.Sharp.Separated m n k :=
+  _
+
+theorem E137Proof.Explicit.frontier :
+  forall {k m n : Nat},
+  LE.le (E137Proof.Explicit.height k) m → LE.le (HAdd.hAdd k (OfNat.ofNat 2)) n →
+  E137Proof.Sharp.Separated m n k :=
+  _
+
+theorem E137Proof.Explicit.sharp_height :
+  forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → (forall (a : Nat),
+  Iff
+    (forall (m : Nat),
+    GE.ge m (E137Proof.Explicit.height k) → (forall (n : Nat),
+    GE.ge n a → E137Proof.Sharp.Separated m n k)) (LE.le (HAdd.hAdd k (OfNat.ofNat 2)) a)) :=
+  _
+
+theorem E137Proof.Explicit.separated_all :
+  forall {k m n : Nat},
+  LT.lt (OfNat.ofNat 0) m → LE.le (E137Proof.Explicit.cutoff k) n → E137Proof.Sharp.Separated m n
+    k :=
+  _
+
+theorem E137Proof.Explicit.separated_zero :
+  forall {k m n : Nat}, LT.lt (E137Proof.Explicit.cutoff k) n → E137Proof.Sharp.Separated m n k :=
+  _
+
+theorem E137Proof.Explicit.bad_box :
+  forall {k m n : Nat},
+  LE.le (HAdd.hAdd k (OfNat.ofNat 2)) n → Not (E137Proof.Sharp.Separated m n k) → And
+    (LT.lt m (E137Proof.Explicit.height k)) (LE.le n (E137Proof.Explicit.cutoff k)) :=
+  _
+
+theorem E137Proof.Explicit.ordinary_box :
+  forall {k m n : Nat},
+  LE.le (HAdd.hAdd k (OfNat.ofNat 2)) n → LT.lt (E137Proof.Sharp.count m n) k → And
+    (LT.lt m (E137Proof.Explicit.height k)) (LE.le n (E137Proof.Explicit.cutoff k)) :=
+  _
+
+theorem E137Proof.Explicit.one_in_three :
+  forall {t n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase (HMul.hMul (OfNat.ofNat 2) t) → LE.le
+      (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 12) n)) t →
+  Exists
+    (fun (x : Nat) =>
+    And (Membership.mem (Finset.Ioc t (HAdd.hAdd t (OfNat.ofNat 3))) x)
+      (E137Proof.Elementary.Witness n x)) :=
+  _
+
+theorem E137Proof.Explicit.disjoint_triples :
+  forall {m n j : Nat},
+  LE.le E137Proof.Explicit.cutoffBase (HMul.hMul (OfNat.ofNat 2) m) → LE.le
+      (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 12) n)) m →
+  LE.le (HMul.hMul (OfNat.ofNat 3) j) n → LE.le j
+    (Finset.card (E137Proof.Elementary.witnessRows m n)) :=
+  _
+
+theorem E137Proof.Explicit.short_endpoint :
+  forall {m n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase (HAdd.hAdd m n) → LE.le n
+      (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 35)) →
+  (forall {j : Nat},
+  LE.le (HMul.hMul (OfNat.ofNat 3) j) n → E137Proof.Sharp.Separated m n j) :=
+  _
+
+theorem E137Proof.Explicit.one_endpoint :
+  forall {m n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase (HAdd.hAdd m n) → LE.le (OfNat.ofNat 3) n →
+  E137Proof.Sharp.Separated m n (OfNat.ofNat 1) :=
+  _
+
+theorem E137Proof.Explicit.powerful_endpoint :
+  forall {m n : Nat},
+  LE.le (OfNat.ofNat 3) n → (forall (p : Nat),
+    Membership.mem (Nat.primeFactors (E137Proof.Sharp.block m n)) p → Dvd.dvd
+      (HPow.hPow p (OfNat.ofNat 2)) (E137Proof.Sharp.block m n)) →
+  LT.lt (HAdd.hAdd m n) E137Proof.Explicit.cutoffBase :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

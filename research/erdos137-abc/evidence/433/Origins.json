@@ -1,0 +1,50 @@
+[
+  {
+    "module": "Compact433",
+    "root": "OMA.solution",
+    "reachable declarations": 100553,
+    "OAI imports": 507,
+    "OAI contributing modules": 477,
+    "OAI reachable declarations": 12846
+  },
+  {
+    "module": "ExplicitThreshold433",
+    "root": "OMA.solution",
+    "reachable declarations": 102322,
+    "OAI imports": 585,
+    "OAI contributing modules": 522,
+    "OAI reachable declarations": 13453
+  },
+  {
+    "module": "SquareTarget433",
+    "root": "E137Proof.Squares.solution",
+    "reachable declarations": 106622,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12833
+  },
+  {
+    "module": "OneScale433",
+    "root": "OMA.solution",
+    "reachable declarations": 100545,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12833
+  },
+  {
+    "module": "Cubic433",
+    "root": "OMA.solution",
+    "reachable declarations": 100698,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12833
+  },
+  {
+    "module": "Pair433",
+    "root": "OMA.solution",
+    "reachable declarations": 100719,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12833
+  }
+]

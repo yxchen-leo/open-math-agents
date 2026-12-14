@@ -1,0 +1,39 @@
+102603 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+ExplicitThreshold433:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 2394
+ExplicitThreshold433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 2518
+ExplicitThreshold433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 2262
+ExplicitThreshold433:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry.0.OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.range_three._proof_1_1: lean4lean took 1292
+ExplicitThreshold433:thmDecl E137Proof.Periodic.residues._proof_1_1: lean4lean took 4482
+ExplicitThreshold433:thmDecl E137Proof.Periodic.full_residues._proof_1_1: lean4lean took 3243
+Lean4Lean checked 100400 declarations
+replayed E137Proof.Periodic.lower_comparison
+replayed E137Proof.Periodic.coefficients
+replayed E137Proof.Periodic.theta_limits
+replayed E137Proof.Periodic.far_half
+replayed E137Proof.Periodic.many_factors
+replayed E137Proof.Periodic.rival
+replayed E137Proof.Explicit.exact_necessity
+replayed E137Proof.Explicit.exact_sufficiency
+replayed E137Proof.Explicit.exact_all
+replayed E137Proof.Explicit.moving_minimum
+replayed E137Proof.Explicit.exact_minima
+replayed E137Proof.Explicit.endpoint_minimum
+replayed E137Proof.Explicit.moving_threshold
+replayed E137Proof.Explicit.exact_thresholds
+replayed E137Proof.Periodic.ram_log
+replayed E137Proof.Periodic.ram_bound
+replayed E137Proof.Explicit.weighted_rule
+replayed E137Proof.Explicit.short_rule
+replayed E137Proof.Explicit.short_solution
+replayed E137Proof.Periodic.full_limits
+replayed E137Proof.Periodic.outer_effective
+replayed E137Proof.Explicit.outer_rows
+replayed E137Proof.Explicit.last_failure_test
+replayed E137Proof.Explicit.three_radius
+replayed E137Proof.Explicit.shift_rule
+replayed E137Proof.Explicit.first_change
+replayed OMA.solution
+Lean4Lean fresh closure replay OK, 340979 ms

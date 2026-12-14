@@ -1,0 +1,50 @@
+[
+  {
+    "module": "CompactNative",
+    "root": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+    "reachable declarations": 100919,
+    "OAI imports": 507,
+    "OAI contributing modules": 477,
+    "OAI reachable declarations": 12848
+  },
+  {
+    "module": "ExplicitRam137",
+    "root": "E137Proof.Explicit.short_solution",
+    "reachable declarations": 102667,
+    "OAI imports": 585,
+    "OAI contributing modules": 522,
+    "OAI reachable declarations": 13455
+  },
+  {
+    "module": "SquareTarget137",
+    "root": "E137Proof.Squares.solution",
+    "reachable declarations": 107073,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12835
+  },
+  {
+    "module": "OneScale137",
+    "root": "OMA.solution",
+    "reachable declarations": 100911,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12835
+  },
+  {
+    "module": "Cubic137",
+    "root": "OMA.solution",
+    "reachable declarations": 101064,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12835
+  },
+  {
+    "module": "Pair137",
+    "root": "OMA.solution",
+    "reachable declarations": 101085,
+    "OAI imports": 504,
+    "OAI contributing modules": 474,
+    "OAI reachable declarations": 12835
+  }
+]

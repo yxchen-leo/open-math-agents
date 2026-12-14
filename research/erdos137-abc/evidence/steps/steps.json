@@ -1,0 +1,53 @@
+{
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "prerequisite": {
+    "FormalR2H1": "94e85a50b5ce98edf7e2c45685e8dc72a87cf81b5b83561de78bdfbd9f38f0f4",
+    "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2": "fa515b25f83095f04cff2c59973d232f17098e728bd333d3818d2d773ef9793a",
+    "FormalConjectures.ErdosProblems.137": "aec701ac8a19a3959478c27efc22b135b5ba4d073f7cde4000973f1bb3d0576c"
+  },
+  "sha256": {
+    "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2": "e445b30ababf0404377181de1d9d891c98fb97e226109db19206143bd0dde889",
+    "StepRaw433": "3efc2a3609004fd3d6f5a170052cfcea6c0f6ac26d8c01f571b1302734d85a80",
+    "StepPilot433": "95db051332aeec65b2933fcb772f718cec1773f20a391a9022a587c0130d3823",
+    "StepArithmetic433": "2f41f15dc5796e72f31e1904801233c7964cb4971ca80517ec102080accfbff3",
+    "StepList433": "8ecc4766d4e6bc951bfe92625bc439b7c8eb1ce25949115cd87469b0827dc1f5",
+    "StepClose433": "8a94b6187449abc0e32c3cbcde893fcb9a7219476b5831472a155fe2145657d5"
+  },
+  "inspector": "0ad27ae9bd44b27e4abcacccbf997c305756c60ef6a58f46c0772a878b0c8ee7",
+  "results": {
+    "Reduction": {
+      "root": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.main",
+      "module": "OMAReductions.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2",
+      "reachable": 8031,
+      "oai_imports": 0,
+      "oai_modules": 0,
+      "oai_declarations": 0
+    },
+    "Arithmetic": {
+      "root": "OMA.solution",
+      "module": "StepRaw433",
+      "reachable": 8183,
+      "oai_imports": 0,
+      "oai_modules": 0,
+      "oai_declarations": 0
+    },
+    "Pilot": {
+      "root": "OMA.solution",
+      "module": "StepPilot433",
+      "reachable": 100113,
+      "oai_imports": 507,
+      "oai_modules": 477,
+      "oai_declarations": 12846
+    },
+    "Complete": {
+      "root": "E137Proof.TripleStep.solution",
+      "module": "StepClose433",
+      "reachable": 106645,
+      "oai_imports": 504,
+      "oai_modules": 474,
+      "oai_declarations": 12833
+    }
+  }
+}

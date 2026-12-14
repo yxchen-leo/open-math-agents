@@ -1,0 +1,36 @@
+{
+  "core_sha256": "8c301198b495bd4d461e950c3cf301ebf2b098196b6c4a5525e842c9a9435eb2",
+  "replay": true,
+  "modules": [
+    {
+      "module": "SixRatio137",
+      "sha256": "7740612a5b5353e42a448b37a8c898d5eecde651f73bc52a7fd57852df611469",
+      "axioms_checked": []
+    },
+    {
+      "module": "Five137",
+      "sha256": "2e5113b982543839ad350a831af583a41345318f44a439b7192f255f9a7520ea",
+      "axioms_checked": [
+        "E137Proof.Quartic.primorial_six",
+        "E137Proof.Quartic.ratio_supply",
+        "E137Proof.Quartic.ratio_low",
+        "E137Proof.Quartic.high_rows",
+        "E137Proof.Quartic.many",
+        "E137Proof.Quartic.solution"
+      ]
+    },
+    {
+      "module": "Five433",
+      "sha256": "d4ac3d26b70e247716c100cb36b4ca34d005c7d5dca95f83c80c75d008109921",
+      "axioms_checked": [
+        "E137Proof.Quartic.primorial_six",
+        "E137Proof.Quartic.ratio_supply",
+        "E137Proof.Quartic.ratio_low",
+        "E137Proof.Quartic.high_rows",
+        "E137Proof.Quartic.many",
+        "E137Proof.Quartic.solution",
+        "OMA.solution"
+      ]
+    }
+  ]
+}

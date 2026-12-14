@@ -1,0 +1,58 @@
+[
+  {
+    "module": "CompactNative",
+    "roots": 3,
+    "lean_closure": 100920,
+    "lean4lean_additions": 98740,
+    "nanoda": 102082,
+    "export_sha256": "36dd5cc114777c0ee64030a08e34f9d78a970fafcd37659ac5737115c783fa96"
+  },
+  {
+    "module": "Suite137",
+    "roots": 52,
+    "lean_closure": 108039,
+    "lean4lean_additions": 105808,
+    "nanoda": 109218,
+    "export_sha256": "77a8bc2e76cb3fcb7d18a6bd151dadf19450318e28f7fb34aa326ac81213d14b"
+  },
+  {
+    "module": "Threshold137",
+    "roots": 28,
+    "lean_closure": 107851,
+    "lean4lean_additions": 105620,
+    "nanoda": 109030,
+    "export_sha256": "a04ba2e7287926931243ed81ef269e47b9dfc67003f5fec93166217a1a13dc19"
+  },
+  {
+    "module": "Consequences137",
+    "roots": 6,
+    "lean_closure": 101025,
+    "lean4lean_additions": 98832,
+    "nanoda": 102188,
+    "export_sha256": "97dfe443be292072aaed650219fbed9fce800c296a3a032f759688a7a309c7e8"
+  },
+  {
+    "module": "ExplicitFrontier137",
+    "roots": 27,
+    "lean_closure": 102669,
+    "lean4lean_additions": 100446,
+    "nanoda": 103838,
+    "export_sha256": "25bc18bad2418a90331275fcdb0f6f637d9d2d960c110be905e63a1946772b5f"
+  },
+  {
+    "module": "ExplicitRam137",
+    "roots": 26,
+    "lean_closure": 102948,
+    "lean4lean_additions": 100738,
+    "nanoda": 104116,
+    "export_sha256": "26373221852db854a5d26355a67db578391226b3a691f39b103b306b03a8cd2d"
+  },
+  {
+    "module": "Five137",
+    "roots": 6,
+    "lean_closure": 101061,
+    "lean4lean_additions": 98881,
+    "nanoda": 102223,
+    "export_sha256": "79b6743a91a93b38e2c3f2af8c19589e51da264665fa53bf4f9a2bcdc80a4612"
+  }
+]

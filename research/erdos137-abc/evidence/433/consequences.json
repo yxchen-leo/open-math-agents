@@ -1,0 +1,23 @@
+{
+  "core_sha256": "8c301198b495bd4d461e950c3cf301ebf2b098196b6c4a5525e842c9a9435eb2",
+  "replay": true,
+  "modules": [
+    {
+      "module": "Center137",
+      "sha256": "ed4ca07bdb15f90cc71f0971f34f626366e7115292e0fffe3100baad124eb9ad",
+      "axioms_checked": []
+    },
+    {
+      "module": "Consequences137",
+      "sha256": "fc431ffff1c67661c6be8519e5ef78ba1e1a94fd686e9f5e1101b465a0f38eb6",
+      "axioms_checked": [
+        "E137Proof.Consequences.binomial_bound",
+        "E137Proof.Consequences.superexponential",
+        "E137Proof.Consequences.every_center",
+        "E137Proof.Consequences.no_run",
+        "E137Proof.Consequences.simple_window",
+        "E137Proof.Consequences.twelve"
+      ]
+    }
+  ]
+}

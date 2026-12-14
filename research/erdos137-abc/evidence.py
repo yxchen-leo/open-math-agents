@@ -8,6 +8,7 @@ import re
 import zipfile
 import verify, compact, build_abc, port433, sources, other, independent
 import compare_exports as exported
+import trace_compact, origin_records
 import check_proposal as proposal
 import check_children as children
 import effective_inputs as eff
@@ -50,6 +51,9 @@ def compact_info(formal):
     return ('Compact433','OMA.solution') if formal else ('CompactNative',compact.PID)
 
 def root_names(name,formal):
+    if formal:
+        import check_steps
+        if name in check_steps.ROOTS:return [check_steps.ROOTS[name]]
     if name.startswith('Compact'):
         return [compact_info(formal)[1],*SMALL]
     return verify.audit_names((HERE/(name+'.lean')).read_text(encoding='utf-8'))
@@ -73,6 +77,13 @@ def verify_inputs():
     ensure(file_sha(HERE/'upstream.zip')==ABC_HASH,'upstream archive changed')
     ensure((HERE/'proofs'/(compact.PID+'.lean')).read_bytes()==compact.make().encode(),'compact source')
     ensure(sha(compact.make().encode())==PROOF_HASH,'wrong compact source digest')
+    import one_scale,cubic_app,pair_app
+    for flag,name in [(True,'OneScale433'),(False,'OneScale137')]:
+        ensure(one_scale.make(flag).encode()==(HERE/(name+'.lean')).read_bytes(),'one-scale generation')
+        extra='Cubic433' if flag else 'Cubic137'
+        ensure(cubic_app.make(flag).encode()==(HERE/(extra+'.lean')).read_bytes(),'cubic generation')
+        extra='Pair433' if flag else 'Pair137'
+        ensure(pair_app.make(flag).encode()==(HERE/(extra+'.lean')).read_bytes(),'gap generation')
     graph={}
     with zipfile.ZipFile(HERE/'upstream.zip') as z:
         ensure(z.testzip() is None,'upstream archive error')
@@ -106,6 +117,9 @@ def gather(base,formal,dest):
     dest.mkdir(parents=True,exist_ok=True)
     for filename in ('receipt.json','threshold.json','consequences.json','effective.json','exact.json','five.json','Routes.log','ExplicitRoutes.log','FiveRoutes.log'):
         put(dest/filename,portable((src/filename).read_bytes()))
+    for mod in origin_records.module_names(formal)[:2]:
+        file='Origins'+mod+'.log'
+        put(dest/file,portable((src/file).read_bytes()))
     put(dest/'AbcAudit.log',portable((abc/'AbcAudit.log').read_bytes()))
     put(dest/'EffectiveAudit.log',portable((abc/'EffectiveAudit.log').read_bytes()))
     events={}
@@ -140,12 +154,81 @@ def gather(base,formal,dest):
         obj=json.loads((src/('Independent'+n+'.json')).read_bytes())
         ensure(file_sha(src/(n+'.ndjson'))==obj['sha256'],'changed object '+n)
     if formal:
+        trace=trace_compact.trace(src/'Compact433.ndjson')
+        put(dest/'TermTrace.json',json_data(trace))
         for f in ['controls.json','TypeComparison.json','PellBridge433.json','LocalTypeCheck.json',
                   'LinkR1.json','LinkR2.json','LinkR3.json']:
             put(dest/f,portable((src/f).read_bytes()))
         ensure(file_sha(src/'Reference433.ndjson')==json.loads((src/'TypeComparison.json').read_bytes())
                ['reference_with_placeholder']['sha256'],'changed original export')
     print('Copied records for',src.name)
+
+def checker_rows(dest,formal,registered,labels=None):
+    def log(filename):
+        return (dest/filename).read_text(encoding='utf-8').strip()
+    def data(filename):
+        return json.loads((dest/filename).read_bytes())
+    tool=port433.OLDLEAN if formal else build_abc.COMPILER
+    summary=[]
+    for n in registered:
+        roots=root_names(n,formal)
+        ensure(roots and len(roots)==len(set(roots)),'empty or duplicate roots')
+        k=labels[n] if labels else n
+        replay=log('Replay'+k+'.log')
+        alt=log('Other'+k+'.log')
+        counts=[]
+        for report in (replay,alt):
+            ensure('fresh closure replay OK' in report and re.findall(
+                r'^replayed (.+)$',report,re.M)==roots,'replay '+n)
+            ensure(sorted(re.findall(r'^axiom (.+)$',report,re.M))==sorted(independent.ALLOWED),
+                   'axioms '+n)
+            counts.append(int(re.search(r'(\d+) declarations in the proof closure',report)[1]))
+        ensure(counts[0]==counts[1],'different closures')
+        additions=int(re.search(r'Lean4Lean checked (\d+) declarations',alt)[1])
+        nr=data('Independent'+k+'.json')
+        config=nr['config']
+        ok=log('Nanoda'+k+'.log')
+        ensure(nr['meta']['lean']['githash']==tool and nr['nanoda']==independent.NANO and
+               nr['lean4export']==(independent.EXP33 if formal else independent.EXP34) and
+               nr['exit_code']==0 and ok==nr['summary'] and
+               config['permitted_axioms']==independent.ALLOWED and
+               config['unpermitted_axiom_hard_error'] and config['pp_declars']==roots and
+               set(nr['proofs'])==set(roots) and sorted(nr['axioms'])==sorted(independent.ALLOWED),
+               'independent checker settings '+n)
+        cnt=int(re.fullmatch(r'Checked ([1-9]\d*) declarations with no errors',ok)[1])
+        readback=log('Readback'+k+'.txt')
+        for axiom in independent.ALLOWED:
+            ensure('axiom '+axiom in readback,'missing '+axiom)
+        for decl in roots:
+            ensure('theorem '+decl in readback and set(nr['proofs'][decl])=={'type','value'},
+                   'missing readback or proof body '+decl)
+        summary.append(dict(module=n,roots=len(roots),lean_closure=counts[0],
+                            lean4lean_additions=additions,nanoda=cnt,export_sha256=nr['sha256']))
+    return summary
+
+def step_records(dest,work=None):
+    """Reconcile the root of each step across the three local checkers."""
+    import check_steps
+    path=dest/'steps'
+    steps=check_steps.inspect(path)['results']
+    if work:
+        build=work.resolve()/'proof433'
+        for mod,s in check_steps.sources().items():
+            src=build/(mod.replace('.','/')+'.lean')
+            ensure(src.read_bytes()==s and src.with_suffix('.olean').is_file(),'step source '+mod)
+        for mod,key in check_steps.LABEL.items():
+            for prefix,ext in [('Other','.log'),('Independent','.json'),('Nanoda','.log'),('Readback','.txt')]:
+                put(path/(prefix+key+ext),portable((build/(prefix+mod+ext)).read_bytes()))
+            data=json.loads((path/('Independent'+key+'.json')).read_bytes())
+            ensure(data['sha256']==file_sha(build/(mod+'.ndjson')),'step export '+mod)
+    rows=checker_rows(path,True,list(check_steps.ROOTS),check_steps.LABEL)
+    for row in rows:
+        key=check_steps.LABEL[row['module']]
+        ensure(row['lean_closure']==steps[key]['reachable'] and row['roots']==1,'step closure '+key)
+    file=path/'Summary.json'
+    if work:put(file,json_data(rows))
+    ensure(rows==json.loads(file.read_bytes()),'different step summary')
+    return rows
 
 def record_checks(dest,formal,graph):
     def log(filename):
@@ -216,41 +299,15 @@ def record_checks(dest,formal,graph):
     ensure(detail.count('root ')==6 and detail.count('uses OAI.NumberTheory.ABC.Effective.log_radical_bound')==5
            and detail.count('excludes sorryAx')==6 and detail.count('excludes OAI.NumberTheory.ABC.abc')==6
            and detail.endswith('explicit route audit OK'),'explicit dependency audit')
-    summary=[]
-    for n in selected(formal):
-        roots=root_names(n,formal)
-        ensure(roots and len(roots)==len(set(roots)),'empty or duplicate roots')
-        replay=log('Replay'+n+'.log')
-        alt=log('Other'+n+'.log')
-        counts=[]
-        for report in (replay,alt):
-            ensure('fresh closure replay OK' in report and re.findall(
-                r'^replayed (.+)$',report,re.M)==roots,'replay '+n)
-            ensure(sorted(re.findall(r'^axiom (.+)$',report,re.M))==sorted(independent.ALLOWED),
-                   'axioms '+n)
-            counts.append(int(re.search(r'(\d+) declarations in the proof closure',report)[1]))
-        ensure(counts[0]==counts[1],'different closures')
-        additions=int(re.search(r'Lean4Lean checked (\d+) declarations',alt)[1])
-        nr=data('Independent'+n+'.json')
-        config=nr['config']
-        ok=log('Nanoda'+n+'.log')
-        ensure(nr['meta']['lean']['githash']==tool and nr['nanoda']==independent.NANO and
-               nr['lean4export']==(independent.EXP33 if formal else independent.EXP34) and
-               nr['exit_code']==0 and ok==nr['summary'] and
-               config['permitted_axioms']==independent.ALLOWED and
-               config['unpermitted_axiom_hard_error'] and config['pp_declars']==roots and
-               set(nr['proofs'])==set(roots) and sorted(nr['axioms'])==sorted(independent.ALLOWED),
-               'independent checker settings '+n)
-        cnt=int(re.fullmatch(r'Checked ([1-9]\d*) declarations with no errors',ok)[1])
-        readback=log('Readback'+n+'.txt')
-        for axiom in independent.ALLOWED:
-            ensure('axiom '+axiom in readback,'missing '+axiom)
-        for decl in roots:
-            ensure('theorem '+decl in readback and set(nr['proofs'][decl])=={'type','value'},
-                   'missing readback or proof body '+decl)
-        summary.append(dict(module=n,roots=len(roots),lean_closure=counts[0],
-                            lean4lean_additions=additions,nanoda=cnt,export_sha256=nr['sha256']))
+    origin_records.origin_report(dest,formal,graph,False)
+    summary=checker_rows(dest,formal,selected(formal))
     if formal:
+        trace=data('TermTrace.json')
+        ensure(file_sha(dest/'TermTrace.json')=='c7f99206fc2f450f0f137c63857470096486df792e5ae9caed29d4bef4f70d8b' and
+               trace['object_sha256']==trace_compact.OBJ and
+               {k:r['term'] for k,r in trace['applications'].items()}==trace_compact.PLAN and
+               trace['abc_theorem']['kind']=='thm' and len(trace['selected_paths'])==8,
+               'compact proof terms')
         ref=data('TypeComparison.json')
         obj=data('IndependentCompact433.json')
         ensure(ref['proved']['sha256']==obj['sha256'] and ref['proved']['root']=='OMA.solution'
@@ -284,10 +341,59 @@ def record_checks(dest,formal,graph):
             verify.check_axioms(verify.audit_names(expected['source']),'\n'.join(ref['axiom_report']))
     return summary
 
+def cross_checks(dest,required=False):
+    """Compare saved name inventories and local checker fields against the checked sources."""
+    import compare_closures as cmp,check_steps as st
+    ns=dest/'433/NameSets.json'
+    if required or ns.is_file():
+        report=json.loads(ns.read_bytes())
+        ensure(report['lean']==port433.OLDLEAN and report['abc']==build_abc.REV and
+               report['query_sha256']==sha(cmp.inspector()),'name inspector inputs')
+        groups=report['groups']
+        diff=report['differences']
+        full=groups['full_abc']
+        reduced=groups['square_list']
+        ensure(full['names']==12846 and full['contributing_modules']==477 and
+               full['names_sha256']=='c051e7f25b278489887cb277d5cfc1f738590f5c611ff761d29c973b9403ef6a',
+               'general ABC inventory')
+        ensure(reduced['names']==12833 and reduced['contributing_modules']==474 and
+               reduced['names_sha256']=='a0e7b54726760db21c6652eabcfa2690f6b13cb2d994ff0587d9c66810c0f832',
+               'restricted inventory')
+        ensure(groups['compact_application']==full and not any(diff['compact_application'].values()),
+               'general ABC comparison')
+        for k in ['small_list','square_application','square_list','linked_application',
+                  'one_scale_application','cubic_application','pair_application']:
+            ensure(groups[k]==reduced and diff[k]==diff['square_list'],'list inventory '+k)
+            d=diff[k]
+            ensure(not d['only_in_this_proof'] and len(d['only_in_full_abc'])==13
+                   and cmp.ABC in [e['name'] for e in d['only_in_full_abc']]
+                   and [v['name'] for v in d['same_name_different_module']]==
+                       ['OAI.NumberTheory.ABC.Witt.Jet.congr_simp'],'name comparison '+k)
+    local=dest/'steps/LocalChecks.json'
+    if required or local.is_file():
+        d=json.loads(local.read_bytes())
+        ensure(d['tool_git_blobs']['lint.py']=='eb668c302dfb3e2f68fd1913f303c6e759f6bbd5','unexpected lint')
+        for index,(tag,f) in enumerate(zip(['Reduction','Arithmetic','Pilot','Root'],
+                                            [*st.SUB,'proofs/'+compact.PID+'.lean'])):
+            v=d['results'][tag]
+            ok=index<2
+            ensure(v['file']==f and v['sha256']==file_sha(HERE/f) and v['ok']==ok
+                   and v['guard_ok']==ok and v['verdict']==('accepted' if ok else 'rejected'),
+                   'local status '+tag)
+            if ok:
+                ensure(v['axioms']==["'"+[st.NS+'.main','OMA.solution'][index]+
+                                     "' depends on axioms: "+verify.AX] and not v['errors'],'local audit '+tag)
+            else:
+                ensure(v['errors']==["only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'"],
+                       'different local rejection '+tag)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--build433',type=Path,help='collect results from a completed 4.33.1 audit')
     p.add_argument('--build434',type=Path,help='collect results from a completed 4.34.1 audit')
+    p.add_argument('--isolated433',type=Path,help='separate directory with the 504-module 4.33.1 build')
+    p.add_argument('--isolated434',type=Path,help='separate directory with the 504-module 4.34.1 build')
+    p.add_argument('--steps433',type=Path,help='4.33.1 build with all four step kernel checks')
     p.add_argument('--dest',type=Path,default=HERE/'evidence')
     p.add_argument('--inputs-only',action='store_true')
     p.add_argument('--version',choices=['433','434','both'],default='both')
@@ -295,6 +401,7 @@ def main():
     graph=verify_inputs()
     if a.inputs_only:
         return
+    cross_checks(a.dest,required=a.dest.resolve()==(HERE/'evidence').resolve())
     for ver,base in [('433',a.build433),('434',a.build434)]:
         if a.version not in (ver,'both'):
             continue
@@ -307,9 +414,30 @@ def main():
             put(dest/'Summary.json',json_data(summary))
         else:
             ensure(json.loads((dest/'Summary.json').read_bytes())==summary,'summary mismatch')
+        isolated=a.isolated433 if formal else a.isolated434
+        if isolated:
+            origin_records.collect_squares(isolated.resolve(),dest,formal)
+        if isolated or (dest/'square').is_dir():
+            sr=origin_records.check_squares(dest,formal,graph)
+            origins=origin_records.origin_report(dest,formal,graph,True)
+            if isolated:
+                put(dest/'square'/'Summary.json',json_data(sr))
+                put(dest/'Origins.json',json_data(origins))
+            else:
+                ensure(json.loads((dest/'square'/'Summary.json').read_bytes())==sr and
+                       json.loads((dest/'Origins.json').read_bytes())==origins,'separate record mismatch')
+            summary.extend(sr)
         for row in summary:
             print(ver,row['module'],row['roots'],'roots,',row['lean_closure'],'Lean declarations,',
                   row['lean4lean_additions'],'Lean4Lean additions,',row['nanoda'],'nanoda declarations')
+    if (a.dest/'steps/steps.json').is_file() and a.version in ('433','both'):
+        import check_steps
+        keys=check_steps.inspect(a.dest/'steps')['results']
+        print('4.33.1 step replays verified against source and inspector',list(keys))
+        if a.steps433 or (a.dest/'steps'/'Summary.json').is_file():
+            for row in step_records(a.dest,a.steps433):
+                print('433 step',check_steps.LABEL[row['module']],row['lean_closure'],
+                      'in closure,',row['lean4lean_additions'],'Lean4Lean,',row['nanoda'],'nanoda')
     print('Stored evidence agrees with the inputs. This command did not rerun the provers.')
 
 if __name__=='__main__':

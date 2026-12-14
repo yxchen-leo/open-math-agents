@@ -1,0 +1,9 @@
+{
+  "commit": "e9cea6a290ac6053e4795fb1e0c374050a72cef9",
+  "normalized_sha256": "f5f9be4cbd258bec7a09a420460e1f5fedfab0d08b346bc78b42f850c2e81953",
+  "proposition": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R3_H2_R1.H2",
+  "proof": "E137Proof.Fold.proposed_step",
+  "type_checked_by_rfl": true,
+  "bridge": "import Proposal276861\nimport FoldMain137\n\n/-! The type of the proved sparsity assertion agrees with the proposed step. -/\n\nexample : (type_of% @E137Proof.Fold.proposed_step) = OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R3_H2_R1.H2 := rfl\n\ntheorem E137Audit.pell_proposal : OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R3_H2_R1.H2 :=\n  E137Proof.Fold.proposed_step\n\n#print axioms E137Audit.pell_proposal\n",
+  "expected_axioms": "[propext, Classical.choice, Quot.sound]"
+}

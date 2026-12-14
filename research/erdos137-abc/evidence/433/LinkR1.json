@@ -1,0 +1,18 @@
+{
+  "commit": "d4ae474b699520df752e589579825b515eba0fa9",
+  "parent_sha256": "f1a7b6f93dfda2032585c4dfd3d11c40db0b37b57da1933ca01ecfab10f72f2d",
+  "archive_sha256": "f6a0915f543d50d758117310f0d3b34e4a0c777e2843f12934f0f81fa173ae28",
+  "source": "import PeerR1\nimport Consequences137\n\nexample : (type_of% @OMA.solution) = OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R1_H2_R1.H1 := rfl\nexample : (type_of% @E137Proof.Consequences.superexponential) = OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R1_H2_R1.H2 := rfl\n\ntheorem E137Audit.R1_additional : OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R1_H2_R1.H2 :=\n  E137Proof.Consequences.superexponential\n\ntheorem E137Audit.R1_via_proposal : OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R1.H2 :=\n  OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R1_H2_R1.main OMA.solution E137Audit.R1_additional\n\n#print axioms OMA.solution\n#print axioms E137Audit.R1_additional\n#print axioms E137Audit.R1_via_proposal\n",
+  "proof": "E137Proof.Consequences.superexponential",
+  "peer": "OMA.solution",
+  "proposal": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R1_H2_R1.H2",
+  "target": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R1.H2",
+  "assembled": "E137Audit.R1_via_proposal",
+  "expected_axioms": "[propext, Classical.choice, Quot.sound]",
+  "type_checked_by_rfl": true,
+  "axiom_report": [
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Audit.R1_additional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Audit.R1_via_proposal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

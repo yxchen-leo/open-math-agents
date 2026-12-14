@@ -70,8 +70,9 @@ def main():
     p.add_argument('--no-cargo',action='store_true',help='nanoda_bin was already built with cargo')
     p.add_argument('--offline',action='store_true',help='cargo --offline')
     p.add_argument('--check-existing',action='store_true',help='recheck local .ndjson exports')
+    import check_steps
     p.add_argument('--module',action='append',choices=['CompactNative','Compact433','Audit433','Verbatim433',
-                   'Suite137','Threshold137','Consequences137','Five137','Five433','Effective137','Effective433','EffectiveSet433','ExplicitFrontier137','ExplicitRam137','ExplicitThreshold433','FoldMain137','AuditPlus433','Conclusions137','Inclusive137','Extensions137','All137','Positions137'])
+                   'Suite137','Threshold137','Consequences137','Five137','Five433','SquareTarget433','SquareTarget137','OneScale433','OneScale137','Cubic433','Cubic137','Pair433','Pair137','Effective137','Effective433','EffectiveSet433','ExplicitFrontier137','ExplicitRam137','ExplicitThreshold433','FoldMain137','AuditPlus433','Conclusions137','Inclusive137','Extensions137','All137','Positions137',*check_steps.ROOTS])
     a=p.parse_args()
     if a.jobs<1:
         raise ValueError('jobs must be positive')
@@ -127,9 +128,25 @@ def main():
             mods.append('ExplicitThreshold433' if fc else 'ExplicitRam137')
         if (output/'five.json').is_file():
             mods.append('Five433' if fc else 'Five137')
+    if not a.module and (output/'squares.json').is_file():
+        mods=['SquareTarget433' if fc else 'SquareTarget137']
+        if (output/'scale.json').is_file():
+            mods.append('OneScale433' if fc else 'OneScale137')
+        if (output/'cubic.json').is_file():
+            mods.append('Cubic433' if fc else 'Cubic137')
+        if (output/'pair.json').is_file():
+            mods.append('Pair433' if fc else 'Pair137')
     for name in mods:
         audit='Audit'+name if name.startswith('Compact') else name
-        roots=verify.audit_names((output/(audit+'.lean')).read_text(encoding='utf-8'))
+        if name in check_steps.ROOTS:
+            if not a.formal:
+                raise ValueError('the platform steps need the formal-conjectures checkout')
+            path=output/(name.replace('.','/')+'.lean')
+            if path.read_bytes()!=check_steps.sources()[name]:
+                raise ValueError('different step input '+name)
+            roots=[check_steps.ROOTS[name]]
+        else:
+            roots=verify.audit_names((output/(audit+'.lean')).read_text(encoding='utf-8'))
         if not roots:
             raise ValueError('no theorems selected for '+name)
         outfile=output/(name+'.ndjson')

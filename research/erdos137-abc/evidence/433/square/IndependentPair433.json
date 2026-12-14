@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "90a597a8ee1d825f9e26081de4a57c2bf85635a769f93ae92d32985b05208c9f",
+  "bytes": 925472146,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Pairs.gap_drop": {
+      "type": 266319,
+      "value": 270271
+    },
+    "E137Proof.Pairs.bounded": {
+      "type": 412309,
+      "value": 414153
+    },
+    "E137Proof.Pairs.count": {
+      "type": 437195,
+      "value": 441170
+    },
+    "E137Proof.Pairs.slack": {
+      "type": 1349535,
+      "value": 1350530
+    },
+    "E137Proof.Pairs.low": {
+      "type": 4443163,
+      "value": 4444876
+    },
+    "E137Proof.Pairs.three_product": {
+      "type": 4453251,
+      "value": 4453636
+    },
+    "E137Proof.Pairs.high": {
+      "type": 4507823,
+      "value": 4509058
+    },
+    "E137Proof.Square64.square_list": {
+      "type": 16308340,
+      "value": 16308614
+    },
+    "E137Proof.Square64.of_list": {
+      "type": 16312408,
+      "value": 16312961
+    },
+    "E137Proof.Square64.strong": {
+      "type": 16312407,
+      "value": 16312964
+    },
+    "E137Proof.Pairs.many_of_input": {
+      "type": 16314049,
+      "value": 16314255
+    },
+    "E137Proof.Pairs.many": {
+      "type": 16314048,
+      "value": 16314258
+    },
+    "E137Proof.Pairs.solution": {
+      "type": 16314279,
+      "value": 16314396
+    },
+    "OMA.solution": {
+      "type": 16314278,
+      "value": 16314397
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 101882 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Pair433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Pairs.gap_drop",
+      "E137Proof.Pairs.bounded",
+      "E137Proof.Pairs.count",
+      "E137Proof.Pairs.slack",
+      "E137Proof.Pairs.low",
+      "E137Proof.Pairs.three_product",
+      "E137Proof.Pairs.high",
+      "E137Proof.Square64.square_list",
+      "E137Proof.Square64.of_list",
+      "E137Proof.Square64.strong",
+      "E137Proof.Pairs.many_of_input",
+      "E137Proof.Pairs.many",
+      "E137Proof.Pairs.solution",
+      "OMA.solution"
+    ],
+    "pp_output_path": "ReadbackPair433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

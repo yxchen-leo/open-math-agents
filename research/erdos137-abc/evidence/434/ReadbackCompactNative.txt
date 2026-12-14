@@ -1,0 +1,48 @@
+theorem Erdos137.erdos_137.variants.multiple_powerful_factors (k : Nat) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (acc : Nat) => acc)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (acc : Nat) => acc))))))))
+    Filter.atTop :=
+  _
+
+theorem E137Proof.Elementary.many :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → (forall (k : Nat),
+    LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 64) k)) (HPow.hPow (OfNat.ofNat 2) n) → Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (acc : Nat) => acc)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (acc : Nat) => acc)))))))))
+    Filter.atTop :=
+  _
+
+theorem E137Proof.Elementary.many_high :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (HPow.hPow n (OfNat.ofNat 2)) (HAdd.hAdd m n) → LE.le n
+      (HMul.hMul (OfNat.ofNat 5) (Finset.card (E137Proof.Elementary.witnessRows m n)))) Filter.atTop :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

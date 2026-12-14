@@ -1,0 +1,61 @@
+107581 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+Suite137:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 2787
+Suite137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 2814
+Suite137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 2582
+Lean4Lean checked 105358 declarations
+replayed OAI.NumberTheory.ABC.abc
+replayed Erdos137.erdos_137.variants.multiple_powerful_factors
+replayed E137Proof.Elementary.solution
+replayed E137Proof.Elementary.many
+replayed E137Proof.Elementary.many_high
+replayed E137Proof.first_route_step
+replayed E137Proof.third_route_step
+replayed E137Proof.Sharp.expanded
+replayed E137Proof.Sharp.minimizing_offsets
+replayed E137Proof.Sharp.loss_bound
+replayed E137Proof.Sharp.ram_value
+replayed E137Proof.Sharp.ram_strict
+replayed E137Proof.Sharp.minima
+replayed E137Proof.Sharp.every_length
+replayed E137Proof.Sharp.least_lengths
+replayed E137Proof.Sharp.inclusive_solution
+replayed E137Proof.Sharp.inclusive_threshold
+replayed E137Proof.Sharp.sharp_obstruction
+replayed E137Proof.Sharp.from_lower
+replayed E137Proof.Sharp.all_cutoffs
+replayed E137Proof.Sharp.all_local
+replayed E137Proof.Sharp.exact_from
+replayed E137Proof.Sharp.all_minima
+replayed E137Proof.Sharp.separated_iff
+replayed E137Proof.Sharp.separated_many
+replayed E137Proof.Sharp.separated_from
+replayed E137Proof.Sharp.separated_thresholds
+replayed E137Proof.Sharp.zero_asymptotic
+replayed E137Proof.Sharp.separated_every_length
+replayed E137Proof.Sharp.positioned
+replayed E137Proof.Fold.cluster
+replayed E137Proof.Fold.fixed_mass
+replayed E137Proof.Fold.mass_lower
+replayed E137Proof.Fold.density
+replayed E137Proof.Fold.ratio
+replayed E137Proof.Fold.almost_all
+replayed E137Proof.Fold.at_least_half
+replayed E137Proof.Fold.uniform
+replayed E137Proof.Fold.solution
+replayed E137Proof.Fold.prescribed
+replayed E137Proof.Fold.eventually_full
+replayed E137Proof.Fold.exact_pair
+replayed E137Proof.Fold.fixed_separated
+replayed E137Proof.Fold.joint_finite
+replayed E137Proof.Fold.joint_iff
+replayed E137Proof.Fold.ordinary_finite
+replayed E137Proof.Fold.powerful_finite
+replayed E137Proof.Fold.sparse_scales
+replayed E137Proof.Fold.proposed_step
+replayed E137Proof.Demo.product_value
+replayed E137Proof.Demo.six_primes
+replayed E137Proof.Demo.example_862
+Lean4Lean fresh closure replay OK, 405304 ms

@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "4bdd3f542574cf643c3ee1cc3128eab2b154dabde1738595a0c2ec4e36e6d9d1",
+  "bytes": 1000774605,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "OMA.solution": {
+      "type": 8391729,
+      "value": 8392899
+    },
+    "Verbatim137.both_centers": {
+      "type": 8396882,
+      "value": 17598619
+    },
+    "Verbatim137.even_center": {
+      "type": 17598625,
+      "value": 17598635
+    },
+    "Verbatim137.odd_center": {
+      "type": 17598641,
+      "value": 17598649
+    },
+    "Verbatim137.window": {
+      "type": 17605165,
+      "value": 17606464
+    },
+    "Verbatim137.solution": {
+      "type": 17622665,
+      "value": 17625353
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 107813 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Verbatim433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "OMA.solution",
+      "Verbatim137.both_centers",
+      "Verbatim137.even_center",
+      "Verbatim137.odd_center",
+      "Verbatim137.window",
+      "Verbatim137.solution"
+    ],
+    "pp_output_path": "ReadbackVerbatim433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

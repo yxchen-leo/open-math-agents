@@ -1,0 +1,18 @@
+{
+  "commit": "d4ae474b699520df752e589579825b515eba0fa9",
+  "parent_sha256": "fa515b25f83095f04cff2c59973d232f17098e728bd333d3818d2d773ef9793a",
+  "archive_sha256": "f6a0915f543d50d758117310f0d3b34e4a0c777e2843f12934f0f81fa173ae28",
+  "source": "import PeerR2\nimport Center137\n\nexample : (type_of% @OMA.solution) = OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.H1 := rfl\nexample : (type_of% @E137Proof.Consequences.no_run) = OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.H2 := rfl\n\ntheorem E137Audit.R2_additional : OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.H2 :=\n  E137Proof.Consequences.no_run\n\ntheorem E137Audit.R2_via_proposal : OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2.H2 :=\n  OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.main OMA.solution E137Audit.R2_additional\n\n#print axioms OMA.solution\n#print axioms E137Audit.R2_additional\n#print axioms E137Audit.R2_via_proposal\n",
+  "proof": "E137Proof.Consequences.no_run",
+  "peer": "OMA.solution",
+  "proposal": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.H2",
+  "target": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2.H2",
+  "assembled": "E137Audit.R2_via_proposal",
+  "expected_axioms": "[propext, Classical.choice, Quot.sound]",
+  "type_checked_by_rfl": true,
+  "axiom_report": [
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Audit.R2_additional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Audit.R2_via_proposal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

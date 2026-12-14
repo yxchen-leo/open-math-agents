@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52",
+      "version": "4.34.1"
+    }
+  },
+  "sha256": "79b6743a91a93b38e2c3f2af8c19589e51da264665fa53bf4f9a2bcdc80a4612",
+  "bytes": 927227583,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Quartic.primorial_six": {
+      "type": 554368,
+      "value": 554767
+    },
+    "E137Proof.Quartic.ratio_supply": {
+      "type": 4391209,
+      "value": 4391417
+    },
+    "E137Proof.Quartic.ratio_low": {
+      "type": 4405016,
+      "value": 4407661
+    },
+    "E137Proof.Quartic.high_rows": {
+      "type": 4483054,
+      "value": 16303616
+    },
+    "E137Proof.Quartic.many": {
+      "type": 16304479,
+      "value": 16304611
+    },
+    "E137Proof.Quartic.solution": {
+      "type": 16308624,
+      "value": 16308742
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+  "summary": "Checked 102223 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "Five137.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Quartic.primorial_six",
+      "E137Proof.Quartic.ratio_supply",
+      "E137Proof.Quartic.ratio_low",
+      "E137Proof.Quartic.high_rows",
+      "E137Proof.Quartic.many",
+      "E137Proof.Quartic.solution"
+    ],
+    "pp_output_path": "ReadbackFive137.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

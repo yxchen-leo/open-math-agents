@@ -1,0 +1,23 @@
+{
+  "core_sha256": "2f25c428e52b5585d06a2aa81a9566da6818cd4f88d24c0ba8fe6661af724ea3",
+  "replay": true,
+  "modules": [
+    {
+      "module": "SixRatio137",
+      "sha256": "7740612a5b5353e42a448b37a8c898d5eecde651f73bc52a7fd57852df611469",
+      "axioms_checked": []
+    },
+    {
+      "module": "Five137",
+      "sha256": "2e5113b982543839ad350a831af583a41345318f44a439b7192f255f9a7520ea",
+      "axioms_checked": [
+        "E137Proof.Quartic.primorial_six",
+        "E137Proof.Quartic.ratio_supply",
+        "E137Proof.Quartic.ratio_low",
+        "E137Proof.Quartic.high_rows",
+        "E137Proof.Quartic.many",
+        "E137Proof.Quartic.solution"
+      ]
+    }
+  ]
+}

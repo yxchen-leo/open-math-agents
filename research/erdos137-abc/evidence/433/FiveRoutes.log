@@ -1,0 +1,20 @@
+root OMA.solution
+  uses OAI.NumberTheory.ABC.abc
+  uses E137Proof.Quartic.identity
+  uses E137Proof.Quartic.gcd_bound
+  uses E137Proof.Quartic.lower
+  uses E137Proof.Quartic.five_product
+  uses E137Proof.Quartic.ratio_low
+  uses E137Proof.Quartic.primorial_six
+  uses E137Proof.Quartic.pi_eventual
+  excludes sorryAx
+  excludes ABC.abc
+  excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+  excludes E137Proof.Elementary.Sextic.identity
+  excludes E137Proof.Elementary.Sextic.lower
+  excludes E137Proof.Elementary.low
+  excludes E137Proof.Elementary.upper
+  excludes H1Finish.polynomial
+  excludes E137Proof.radical_window
+  excludes E137Proof.Fold.cluster_bound
+quartic route audit OK

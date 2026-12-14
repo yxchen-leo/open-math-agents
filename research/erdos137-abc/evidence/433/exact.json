@@ -1,0 +1,133 @@
+{
+  "core_sha256": "8c301198b495bd4d461e950c3cf301ebf2b098196b6c4a5525e842c9a9435eb2",
+  "replay": true,
+  "modules": [
+    {
+      "module": "Quotient137",
+      "sha256": "3588c080daecf19d6a003154dab1fde721f8acbcde3b845b3eacc9912cf991e4",
+      "axioms_checked": []
+    },
+    {
+      "module": "Weights137",
+      "sha256": "b67845a3fbcaea425dbe67860a7049f0eea5a68323198761f92a66be5b2ee9f5",
+      "axioms_checked": []
+    },
+    {
+      "module": "Table420",
+      "sha256": "bce24c585954a954dc5c8486cee5b699b149375fa4e2844366d43a17da987c82",
+      "axioms_checked": []
+    },
+    {
+      "module": "Bands420",
+      "sha256": "a114c507f199f6f655508416d7e093346f38b65aef368864639835b9d86f7ce0",
+      "axioms_checked": []
+    },
+    {
+      "module": "Burn420",
+      "sha256": "b2605757cbbd2dd2eac1d96fd1982ab339ca40644b1180128205a7b372769c60",
+      "axioms_checked": []
+    },
+    {
+      "module": "PrimeRange137",
+      "sha256": "fe46904a55eb7bf4c69dcd25469e00c3308b8c24bb6a1ad1eb386891b9ff1e1e",
+      "axioms_checked": []
+    },
+    {
+      "module": "Refined137",
+      "sha256": "76cc6aef870520f36bd1d3b0093b4a537ed49444f2e497a437cb89ad196f34d8",
+      "axioms_checked": []
+    },
+    {
+      "module": "ExplicitTail137",
+      "sha256": "9b6d480ee8c934c510473df7e78af490f925c9eca470be90606f09f11cad6d5f",
+      "axioms_checked": []
+    },
+    {
+      "module": "ExplicitMinimum137",
+      "sha256": "18bd014acb2a9bf0fa4894dced1c3e4f885b8a5f040cbcee1b63e467c4da3c53",
+      "axioms_checked": []
+    },
+    {
+      "module": "Theta420",
+      "sha256": "a127e80bb0b5acc3559f61f29372190bb06b336ca825932deb3cc8c1e881240d",
+      "axioms_checked": []
+    },
+    {
+      "module": "Outer420",
+      "sha256": "1a83160a1fb6ced32eadfd27d96308bb7c4aa4db38561b43298199d73d060c41",
+      "axioms_checked": []
+    },
+    {
+      "module": "Edge420",
+      "sha256": "c8ad6da2703d25b86967d68dd406d42790f3bd7782188a2d97be32dcd27977ba",
+      "axioms_checked": []
+    },
+    {
+      "module": "ExplicitRam137",
+      "sha256": "5d139af904ac33086becf7ab708c8e7dc7cf9e141b366b1aea65c06cd4b44746",
+      "axioms_checked": [
+        "E137Proof.Periodic.lower_comparison",
+        "E137Proof.Periodic.coefficients",
+        "E137Proof.Periodic.theta_limits",
+        "E137Proof.Periodic.far_half",
+        "E137Proof.Periodic.many_factors",
+        "E137Proof.Periodic.rival",
+        "E137Proof.Explicit.exact_necessity",
+        "E137Proof.Explicit.exact_sufficiency",
+        "E137Proof.Explicit.exact_all",
+        "E137Proof.Explicit.moving_minimum",
+        "E137Proof.Explicit.exact_minima",
+        "E137Proof.Explicit.endpoint_minimum",
+        "E137Proof.Explicit.moving_threshold",
+        "E137Proof.Explicit.exact_thresholds",
+        "E137Proof.Periodic.ram_log",
+        "E137Proof.Periodic.ram_bound",
+        "E137Proof.Explicit.weighted_rule",
+        "E137Proof.Explicit.short_rule",
+        "E137Proof.Explicit.short_solution",
+        "E137Proof.Periodic.full_limits",
+        "E137Proof.Periodic.outer_effective",
+        "E137Proof.Explicit.outer_rows",
+        "E137Proof.Explicit.last_failure_test",
+        "E137Proof.Explicit.three_radius",
+        "E137Proof.Explicit.shift_rule",
+        "E137Proof.Explicit.first_change"
+      ]
+    },
+    {
+      "module": "ExplicitThreshold433",
+      "sha256": "fb1ff656dc01bff18242b82bd8180b1e84ff655460ddb716c1888e523588c697",
+      "axioms_checked": [
+        "E137Proof.Periodic.lower_comparison",
+        "E137Proof.Periodic.coefficients",
+        "E137Proof.Periodic.theta_limits",
+        "E137Proof.Periodic.far_half",
+        "E137Proof.Periodic.many_factors",
+        "E137Proof.Periodic.rival",
+        "E137Proof.Explicit.exact_necessity",
+        "E137Proof.Explicit.exact_sufficiency",
+        "E137Proof.Explicit.exact_all",
+        "E137Proof.Explicit.moving_minimum",
+        "E137Proof.Explicit.exact_minima",
+        "E137Proof.Explicit.endpoint_minimum",
+        "E137Proof.Explicit.moving_threshold",
+        "E137Proof.Explicit.exact_thresholds",
+        "E137Proof.Periodic.ram_log",
+        "E137Proof.Periodic.ram_bound",
+        "E137Proof.Explicit.weighted_rule",
+        "E137Proof.Explicit.short_rule",
+        "E137Proof.Explicit.short_solution",
+        "E137Proof.Periodic.full_limits",
+        "E137Proof.Periodic.outer_effective",
+        "E137Proof.Explicit.outer_rows",
+        "E137Proof.Explicit.last_failure_test",
+        "E137Proof.Explicit.three_radius",
+        "E137Proof.Explicit.shift_rule",
+        "E137Proof.Explicit.first_change",
+        "OMA.solution"
+      ]
+    }
+  ],
+  "effective_sha256": "23cc5fad11bd02dd69f5bd7289397e84c28d78aef7538dec04085b3c553dd89a",
+  "threshold_sha256": "eaa70bd3018b76144efca6d343aa6c74a8afb9929491e2b6d70c30b2c4343991"
+}

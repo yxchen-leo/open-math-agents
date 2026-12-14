@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "0634b6af4297cd47dd9521024b68a804d22fcb90ea14f11ea8fe0b5d8dec744d",
+  "bytes": 1000943122,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Squares.square_list": {
+      "type": 16163286,
+      "value": 16163530
+    },
+    "E137Proof.Squares.of_list": {
+      "type": 16168909,
+      "value": 16169460
+    },
+    "E137Proof.Squares.strong": {
+      "type": 16168908,
+      "value": 16169463
+    },
+    "E137Proof.Squares.window": {
+      "type": 16169567,
+      "value": 16169593
+    },
+    "E137Proof.Squares.even_center": {
+      "type": 16169602,
+      "value": 16169612
+    },
+    "E137Proof.Squares.odd_center": {
+      "type": 16169618,
+      "value": 16169626
+    },
+    "E137Proof.Squares.h2": {
+      "type": 16180280,
+      "value": 16181623
+    },
+    "E137Proof.Squares.solution": {
+      "type": 16200536,
+      "value": 17621186
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 107801 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "SquareTarget433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Squares.square_list",
+      "E137Proof.Squares.of_list",
+      "E137Proof.Squares.strong",
+      "E137Proof.Squares.window",
+      "E137Proof.Squares.even_center",
+      "E137Proof.Squares.odd_center",
+      "E137Proof.Squares.h2",
+      "E137Proof.Squares.solution"
+    ],
+    "pp_output_path": "ReadbackSquareTarget433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

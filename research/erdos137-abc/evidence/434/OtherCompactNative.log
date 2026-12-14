@@ -1,0 +1,16 @@
+100920 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+CompactNative:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 3298
+CompactNative:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 3229
+CompactNative:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 6032
+CompactNative:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry.0.OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.range_three._proof_1_1: lean4lean took 2423
+CompactNative:thmDecl _private.Init.Data.Nat.Bitwise.Lemmas.0.Nat.two_pow_succ_sub_succ_div_two._proof_1_1: lean4lean took 1167
+CompactNative:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork.0.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host.Shift.borrow._proof_1_5: lean4lean took 2281
+CompactNative:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Dual.Separation.0.OAI.NumberTheory.Transcendence.Tensor.Dual.annihilate_atom: lean4lean took 1153
+Lean4Lean checked 98740 declarations
+replayed Erdos137.erdos_137.variants.multiple_powerful_factors
+replayed E137Proof.Elementary.many
+replayed E137Proof.Elementary.many_high
+Lean4Lean fresh closure replay OK, 627653 ms

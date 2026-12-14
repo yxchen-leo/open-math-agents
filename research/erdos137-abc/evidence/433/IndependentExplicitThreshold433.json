@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "version": "4.33.1"
+    }
+  },
+  "sha256": "5fb6674d517b326c32b43d681ab6bacea5be13a48d2592d8560cf4f94cc29abf",
+  "bytes": 967417738,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Periodic.lower_comparison": {
+      "type": 1274705,
+      "value": 1277116
+    },
+    "E137Proof.Periodic.coefficients": {
+      "type": 2629842,
+      "value": 2649833
+    },
+    "E137Proof.Periodic.theta_limits": {
+      "type": 2759213,
+      "value": 2769486
+    },
+    "E137Proof.Periodic.far_half": {
+      "type": 2777681,
+      "value": 2783095
+    },
+    "E137Proof.Periodic.many_factors": {
+      "type": 2840252,
+      "value": 2844251
+    },
+    "E137Proof.Periodic.rival": {
+      "type": 2844518,
+      "value": 2845714
+    },
+    "E137Proof.Explicit.exact_necessity": {
+      "type": 2897170,
+      "value": 2897408
+    },
+    "E137Proof.Explicit.exact_sufficiency": {
+      "type": 16929890,
+      "value": 16930274
+    },
+    "E137Proof.Explicit.exact_all": {
+      "type": 16930431,
+      "value": 16930500
+    },
+    "E137Proof.Explicit.moving_minimum": {
+      "type": 16931966,
+      "value": 16932002
+    },
+    "E137Proof.Explicit.exact_minima": {
+      "type": 16932924,
+      "value": 16932978
+    },
+    "E137Proof.Explicit.endpoint_minimum": {
+      "type": 16934806,
+      "value": 16934839
+    },
+    "E137Proof.Explicit.moving_threshold": {
+      "type": 16946429,
+      "value": 16946743
+    },
+    "E137Proof.Explicit.exact_thresholds": {
+      "type": 16948127,
+      "value": 16948497
+    },
+    "E137Proof.Periodic.ram_log": {
+      "type": 16949076,
+      "value": 16951176
+    },
+    "E137Proof.Periodic.ram_bound": {
+      "type": 16956449,
+      "value": 16956467
+    },
+    "E137Proof.Explicit.weighted_rule": {
+      "type": 16956731,
+      "value": 16956787
+    },
+    "E137Proof.Explicit.short_rule": {
+      "type": 16956800,
+      "value": 16956833
+    },
+    "E137Proof.Explicit.short_solution": {
+      "type": 16956852,
+      "value": 16956941
+    },
+    "E137Proof.Periodic.full_limits": {
+      "type": 16964869,
+      "value": 16969883
+    },
+    "E137Proof.Periodic.outer_effective": {
+      "type": 17011181,
+      "value": 17011315
+    },
+    "E137Proof.Explicit.outer_rows": {
+      "type": 17012161,
+      "value": 17013297
+    },
+    "E137Proof.Explicit.last_failure_test": {
+      "type": 17029452,
+      "value": 17029676
+    },
+    "E137Proof.Explicit.three_radius": {
+      "type": 17035536,
+      "value": 17035805
+    },
+    "E137Proof.Explicit.shift_rule": {
+      "type": 17039758,
+      "value": 17040066
+    },
+    "E137Proof.Explicit.first_change": {
+      "type": 17052585,
+      "value": 17053005
+    },
+    "OMA.solution": {
+      "type": 16956851,
+      "value": 17053006
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+  "summary": "Checked 103772 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "ExplicitThreshold433.ndjson",
+    "use_stdin": false,
+    "num_threads": 1,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "E137Proof.Periodic.lower_comparison",
+      "E137Proof.Periodic.coefficients",
+      "E137Proof.Periodic.theta_limits",
+      "E137Proof.Periodic.far_half",
+      "E137Proof.Periodic.many_factors",
+      "E137Proof.Periodic.rival",
+      "E137Proof.Explicit.exact_necessity",
+      "E137Proof.Explicit.exact_sufficiency",
+      "E137Proof.Explicit.exact_all",
+      "E137Proof.Explicit.moving_minimum",
+      "E137Proof.Explicit.exact_minima",
+      "E137Proof.Explicit.endpoint_minimum",
+      "E137Proof.Explicit.moving_threshold",
+      "E137Proof.Explicit.exact_thresholds",
+      "E137Proof.Periodic.ram_log",
+      "E137Proof.Periodic.ram_bound",
+      "E137Proof.Explicit.weighted_rule",
+      "E137Proof.Explicit.short_rule",
+      "E137Proof.Explicit.short_solution",
+      "E137Proof.Periodic.full_limits",
+      "E137Proof.Periodic.outer_effective",
+      "E137Proof.Explicit.outer_rows",
+      "E137Proof.Explicit.last_failure_test",
+      "E137Proof.Explicit.three_radius",
+      "E137Proof.Explicit.shift_rule",
+      "E137Proof.Explicit.first_change",
+      "OMA.solution"
+    ],
+    "pp_output_path": "ReadbackExplicitThreshold433.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

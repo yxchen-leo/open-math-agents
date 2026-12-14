@@ -1,0 +1,15 @@
+100911 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+OneScale137:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 1553
+OneScale137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 1602
+OneScale137:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 1911
+Lean4Lean checked 98731 declarations
+replayed E137Proof.OneScale.one_scale
+replayed E137Proof.OneScale.bounded
+replayed E137Proof.OneScale.one_power
+replayed E137Proof.OneScale.many
+replayed E137Proof.OneScale.solution
+replayed OMA.solution
+Lean4Lean fresh closure replay OK, 175989 ms

@@ -35,8 +35,9 @@ def main():
     p.add_argument('--jobs',type=int,default=2)
     p.add_argument('--build-only',action='store_true')
     p.add_argument('--no-build',action='store_true',help='reuse the locally built audit program')
+    import check_steps
     p.add_argument('--module',action='append',choices=['CompactNative','Compact433','Audit433','Verbatim433',
-                   'Suite137','Threshold137','Consequences137','Five137','Five433','Effective137','Effective433','EffectiveSet433','ExplicitFrontier137','ExplicitRam137','ExplicitThreshold433','FoldMain137','AuditPlus433','Conclusions137','Inclusive137','Extensions137','Positions137','All137'])
+                   'Suite137','Threshold137','Consequences137','Five137','Five433','SquareTarget433','SquareTarget137','OneScale433','OneScale137','Cubic433','Cubic137','Pair433','Pair137','Effective137','Effective433','EffectiveSet433','ExplicitFrontier137','ExplicitRam137','ExplicitThreshold433','FoldMain137','AuditPlus433','Conclusions137','Inclusive137','Extensions137','Positions137','All137',*check_steps.ROOTS])
     args=p.parse_args()
     formal=args.formal.resolve() if args.formal else None
     tool=args.toolchain.resolve()
@@ -106,9 +107,25 @@ supportInterpreter = true
             mods.append('ExplicitThreshold433' if formal else 'ExplicitRam137')
         if (output/'five.json').is_file():
             mods.append('Five433' if formal else 'Five137')
+    if not args.module and (output/'squares.json').is_file():
+        mods=['SquareTarget433' if formal else 'SquareTarget137']
+        if (output/'scale.json').is_file():
+            mods.append('OneScale433' if formal else 'OneScale137')
+        if (output/'cubic.json').is_file():
+            mods.append('Cubic433' if formal else 'Cubic137')
+        if (output/'pair.json').is_file():
+            mods.append('Pair433' if formal else 'Pair137')
     for name in mods:
         audit='Audit'+name if name.startswith('Compact') else name
-        roots=verify.audit_names((output/(audit+'.lean')).read_text(encoding='utf-8'))
+        if name in check_steps.ROOTS:
+            if not args.formal:
+                raise ValueError('the platform steps need the formal-conjectures checkout')
+            path=output/(name.replace('.','/')+'.lean')
+            if path.read_bytes()!=check_steps.sources()[name]:
+                raise ValueError('different step input '+name)
+            roots=[check_steps.ROOTS[name]]
+        else:
+            roots=verify.audit_names((output/(audit+'.lean')).read_text(encoding='utf-8'))
         if not roots:
             raise ValueError('no theorems selected for '+name)
         print('Lean4Lean',pin,version,name,flush=True)

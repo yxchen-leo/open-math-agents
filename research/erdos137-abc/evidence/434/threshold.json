@@ -1,0 +1,147 @@
+{
+  "core_sha256": "2f25c428e52b5585d06a2aa81a9566da6818cd4f88d24c0ba8fe6661af724ea3",
+  "replay": true,
+  "modules": [
+    {
+      "module": "Range137",
+      "sha256": "cdd002e3b806530dd16b94dd25e5d08099283a2aeafbbc6f32073ef70bce7b81",
+      "axioms_checked": [
+        "E137Proof.Sharp.count_exact",
+        "E137Proof.Sharp.next_lower"
+      ]
+    },
+    {
+      "module": "Transition137",
+      "sha256": "d793ef9b3e57d8b23aa41de609d6f5d04bf9e472de36f75c07025783fa8cc623",
+      "axioms_checked": [
+        "E137Proof.Sharp.edge_tail",
+        "E137Proof.Sharp.edge_index",
+        "E137Proof.Sharp.edge_boundary",
+        "E137Proof.Sharp.edge_correct",
+        "E137Proof.Sharp.edge_low"
+      ]
+    },
+    {
+      "module": "Linear137",
+      "sha256": "b8408b56c1a7676f28e2e711c6d73d4dc757762bb64a0740c3a2e8b8f2abc0ed",
+      "axioms_checked": [
+        "E137Proof.Sharp.first_two"
+      ]
+    },
+    {
+      "module": "Outer137",
+      "sha256": "f9047ce23723cdcee31883a1127210b01fc65fcf4b963b974069797288f51472",
+      "axioms_checked": [
+        "E137Proof.Sharp.beyond_diagonal",
+        "E137Proof.Sharp.away_diagonal"
+      ]
+    },
+    {
+      "module": "Moving137",
+      "sha256": "80f21c1b5e88f2204fc2d2f4ec32b0ab5a9787e348ccf64b03255a96c89d0570",
+      "axioms_checked": [
+        "E137Proof.Sharp.separated_to_diagonal",
+        "E137Proof.Sharp.all_tails",
+        "E137Proof.Sharp.diagonal_law"
+      ]
+    },
+    {
+      "module": "Jumps137",
+      "sha256": "10703d486b4059840af71b06cd53ae195c324f0d5f00d546c6621b429c2cff55",
+      "axioms_checked": [
+        "E137Proof.Sharp.edge_profile",
+        "E137Proof.Sharp.edge_antitone",
+        "E137Proof.Sharp.edge_sum"
+      ]
+    },
+    {
+      "module": "Average137",
+      "sha256": "94a090d4455b7a5bb455c99b2763dd93fcf75265793d023ba5b79e8abf02928a",
+      "axioms_checked": [
+        "E137Proof.Sharp.step_weight",
+        "E137Proof.Sharp.jump_average"
+      ]
+    },
+    {
+      "module": "Break137",
+      "sha256": "deb8c9ce3d08c384962b7da883d1579c01d1ad837129b1a7b0fe0eb73b9c518e",
+      "axioms_checked": [
+        "E137Proof.Sharp.first_break",
+        "E137Proof.Sharp.drop_at_prime"
+      ]
+    },
+    {
+      "module": "PrimeBase137",
+      "sha256": "dc804fbde9938ade6935076239a045f27bb7fb747ffa110ce2731bc5dfff6ac2",
+      "axioms_checked": [
+        "E137Proof.FiniteTest.pc503"
+      ]
+    },
+    {
+      "module": "PrimeTable137",
+      "sha256": "2198e4cb94c8d09c2f15f4a944226744cb195b1f80d3c7f0eb5b3f13152d9a4c",
+      "axioms_checked": [
+        "E137Proof.FiniteTest.pc16384"
+      ]
+    },
+    {
+      "module": "Tail137",
+      "sha256": "8126f162088c6382214d7a46af4b00596c3778ce6f2abfc5c95b83742b678d50",
+      "axioms_checked": [
+        "E137Proof.FiniteTest.tail_hundred"
+      ]
+    },
+    {
+      "module": "ThreeBands137",
+      "sha256": "20733741290e9243f2cfa593fab8dd654648a4a10f89cd648727f7b184868a97",
+      "axioms_checked": [
+        "E137Proof.Sharp.count_next"
+      ]
+    },
+    {
+      "module": "Hundred137",
+      "sha256": "d5592b44ddd10f4971de3b0440687cf8e09797f15627935605f222b76916d85d",
+      "axioms_checked": [
+        "E137Proof.FiniteTest.ram_hundred",
+        "E137Proof.FiniteTest.edge_hundred",
+        "E137Proof.FiniteTest.first_failure",
+        "E137Proof.FiniteTest.later_failure",
+        "E137Proof.FiniteTest.small_failure"
+      ]
+    },
+    {
+      "module": "Threshold137",
+      "sha256": "4df18d8f355529b865fb6cc8704f28f348c8626c10c388f9eaf3b2614506cad8",
+      "axioms_checked": [
+        "E137Proof.Sharp.count_exact",
+        "E137Proof.Sharp.next_lower",
+        "E137Proof.Sharp.edge_tail",
+        "E137Proof.Sharp.edge_index",
+        "E137Proof.Sharp.edge_boundary",
+        "E137Proof.Sharp.edge_correct",
+        "E137Proof.Sharp.edge_low",
+        "E137Proof.Sharp.first_two",
+        "E137Proof.Sharp.beyond_diagonal",
+        "E137Proof.Sharp.away_diagonal",
+        "E137Proof.Sharp.separated_to_diagonal",
+        "E137Proof.Sharp.all_tails",
+        "E137Proof.Sharp.diagonal_law",
+        "E137Proof.Sharp.edge_profile",
+        "E137Proof.Sharp.edge_antitone",
+        "E137Proof.Sharp.edge_sum",
+        "E137Proof.Sharp.step_weight",
+        "E137Proof.Sharp.jump_average",
+        "E137Proof.Sharp.first_break",
+        "E137Proof.Sharp.drop_at_prime",
+        "E137Proof.Sharp.count_next",
+        "E137Proof.FiniteTest.tail_hundred",
+        "E137Proof.FiniteTest.pc16384",
+        "E137Proof.FiniteTest.ram_hundred",
+        "E137Proof.FiniteTest.edge_hundred",
+        "E137Proof.FiniteTest.first_failure",
+        "E137Proof.FiniteTest.later_failure",
+        "E137Proof.FiniteTest.small_failure"
+      ]
+    }
+  ]
+}

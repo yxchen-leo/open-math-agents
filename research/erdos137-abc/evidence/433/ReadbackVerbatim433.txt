@@ -1,0 +1,45 @@
+theorem OMA.solution : OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2.H1 := _
+
+theorem Verbatim137.both_centers :
+  Filter.Eventually
+    (fun (t : Nat) =>
+    LT.lt (HPow.hPow t (OfNat.ofNat 7))
+      (HPow.hPow
+        (UniqueFactorizationMonoid.radical
+          (HMul.hMul (HMul.hMul (HAdd.hAdd t (OfNat.ofNat 1)) (HAdd.hAdd t (OfNat.ofNat 2)))
+            (HAdd.hAdd t (OfNat.ofNat 3)))) (OfNat.ofNat 4))) Filter.atTop :=
+  _
+
+theorem Verbatim137.even_center :
+  OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R1.H1 :=
+  _
+
+theorem Verbatim137.odd_center :
+  OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R1.H2 :=
+  _
+
+theorem Verbatim137.window : OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2.H2 := _
+
+theorem Verbatim137.solution :
+  forall (k : Nat),
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))))))) Filter.atTop :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

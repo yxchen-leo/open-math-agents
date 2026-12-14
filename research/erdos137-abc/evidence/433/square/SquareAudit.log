@@ -1,0 +1,2 @@
+'OAI.NumberTheory.ABC.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ABC.Rational.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]

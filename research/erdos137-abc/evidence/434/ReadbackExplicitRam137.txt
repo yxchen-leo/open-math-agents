@@ -1,0 +1,244 @@
+theorem E137Proof.Periodic.lower_comparison (n : Nat) :
+  LE.le (E137Proof.Periodic.value E137Proof.Periodic.L n)
+    (HAdd.hAdd
+      (HMul.hMul (OfNat.ofNat 2)
+        (HSub.hSub (Chebyshev.psi (Nat.cast n))
+          (Chebyshev.psi (Nat.cast (HDiv.hDiv n (OfNat.ofNat 2))))))
+      (HMul.hMul (OfNat.ofNat 2) (Chebyshev.psi (Nat.cast (HDiv.hDiv n (OfNat.ofNat 421)))))) :=
+  _
+
+theorem E137Proof.Periodic.coefficients :
+  And (LE.le (OfScientific.ofScientific 804 Bool.true 3) (E137Proof.Periodic.coeff E137Proof.Periodic.L))
+    (And
+      (LE.le (E137Proof.Periodic.coeff E137Proof.Periodic.U) (OfScientific.ofScientific 589 Bool.true 3))
+      (LE.le (E137Proof.Periodic.coeff E137Proof.Periodic.G)
+        (OfScientific.ofScientific 922 Bool.true 3))) :=
+  _
+
+theorem E137Proof.Periodic.theta_limits :
+  forall {n : Nat},
+  E137Proof.Periodic.mature n → And
+    (LE.le (HMul.hMul (OfScientific.ofScientific 398 Bool.true 3) (Nat.cast n))
+      (HSub.hSub (Chebyshev.theta (Nat.cast n))
+        (Chebyshev.theta (Nat.cast (HDiv.hDiv n (OfNat.ofNat 2))))))
+    (And
+      (LE.le
+        (HSub.hSub (Chebyshev.theta (Nat.cast n))
+          (Chebyshev.theta (Nat.cast (HDiv.hDiv n (OfNat.ofNat 2)))))
+        (HMul.hMul (OfScientific.ofScientific 590 Bool.true 3) (Nat.cast n)))
+      (LE.le (Chebyshev.theta (Nat.cast n))
+        (HMul.hMul (OfScientific.ofScientific 116 Bool.true 2) (Nat.cast n)))) :=
+  _
+
+theorem E137Proof.Periodic.far_half :
+  forall {n u y : Nat},
+  E137Proof.Periodic.large n → LE.le n y → LE.le (HMul.hMul (OfNat.ofNat 100) y)
+      (HMul.hMul (OfNat.ofNat 101) n) →
+  LE.le (HMul.hMul (OfNat.ofNat 3) n) (HMul.hMul (OfNat.ofNat 2) u) → LT.lt
+    (E137Proof.Sharp.halfCount y) (E137Proof.Sharp.halfCount u) :=
+  _
+
+theorem E137Proof.Periodic.many_factors :
+  forall {n N : Nat},
+  E137Proof.Periodic.large n → LE.le (HMul.hMul (OfNat.ofNat 2) n) N → LE.le N
+      (HPow.hPow n (OfNat.ofNat 2)) →
+  LE.le (HMul.hMul (OfScientific.ofScientific 60 Bool.true 2) (Nat.cast n))
+    (HMul.hMul (Nat.cast (Finset.card (E137Proof.Elementary.tailFactors N n)))
+      (Real.log (Nat.cast n))) :=
+  _
+
+theorem E137Proof.Periodic.rival :
+  forall {n m y : Nat},
+  E137Proof.Periodic.large n → LE.le n y → LE.le (HMul.hMul (OfNat.ofNat 100) y)
+      (HMul.hMul (OfNat.ofNat 101) n) →
+  LE.le n m → LE.le (HAdd.hAdd m n) (HPow.hPow n (OfNat.ofNat 2)) → LT.lt
+    (E137Proof.Sharp.halfCount y) (Finset.card (E137Proof.Elementary.tailFactors (HAdd.hAdd m n) n)) :=
+  _
+
+theorem E137Proof.Explicit.exact_necessity :
+  forall {n a k : Nat},
+  E137Proof.Periodic.large n → LE.le (HMul.hMul (OfNat.ofNat 100) a) n → E137Proof.Sharp.From a n
+      k →
+  LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd a n) :=
+  _
+
+theorem E137Proof.Explicit.exact_sufficiency :
+  forall {n a k : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → LE.le (HMul.hMul (OfNat.ofNat 100) a) n → LE.le
+      (E137Proof.Sharp.ram k) (HAdd.hAdd a n) →
+  E137Proof.Sharp.SeparatedFrom a n k :=
+  _
+
+theorem E137Proof.Explicit.exact_all :
+  forall {n a : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → LE.le (HMul.hMul (OfNat.ofNat 100) a) n → (forall (k :
+      Nat),
+  And (Iff (E137Proof.Sharp.From a n k) (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd a n)))
+    (Iff (E137Proof.Sharp.SeparatedFrom a n k) (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd a n)))) :=
+  _
+
+theorem E137Proof.Explicit.moving_minimum :
+  forall {n a : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → LE.le (HMul.hMul (OfNat.ofNat 100) a) n → Eq
+    (E137Proof.Sharp.worstFrom a n) (E137Proof.Sharp.ramCount (HAdd.hAdd a n)) :=
+  _
+
+theorem E137Proof.Explicit.exact_minima :
+  forall {n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → And
+    (Eq (E137Proof.Sharp.worst n) (E137Proof.Sharp.ramCount (HAdd.hAdd n (OfNat.ofNat 1))))
+    (Eq (E137Proof.Sharp.minimumAll n) (E137Proof.Sharp.ramCount n)) :=
+  _
+
+theorem E137Proof.Explicit.endpoint_minimum :
+  forall {n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → (forall (k : Nat),
+  Iff (E137Proof.Sharp.Inclusive n k) (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd n (OfNat.ofNat 1)))) :=
+  _
+
+theorem E137Proof.Explicit.moving_threshold :
+  forall {a k : Nat},
+  LT.lt (OfNat.ofNat 0) k → LE.le (HMul.hMul (OfNat.ofNat 101) a) (E137Proof.Sharp.ram k) → LE.le
+      (HAdd.hAdd E137Proof.Explicit.cutoffBase a) (E137Proof.Sharp.ram k) →
+  And
+    (IsLeast (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k))
+      (HSub.hSub (E137Proof.Sharp.ram k) a))
+    (And
+      (IsLeast
+        (Set.ofPred
+          (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k))
+        (HSub.hSub (E137Proof.Sharp.ram k) a))
+      (Eq (E137Proof.Sharp.count a (HSub.hSub (HSub.hSub (E137Proof.Sharp.ram k) a) (OfNat.ofNat 1)))
+        (HSub.hSub k (OfNat.ofNat 1)))) :=
+  _
+
+theorem E137Proof.Explicit.exact_thresholds :
+  forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → LT.lt E137Proof.Explicit.cutoffBase (E137Proof.Sharp.ram k) → And
+    (IsLeast (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.Covers t k))
+      (HSub.hSub (E137Proof.Sharp.ram k) (OfNat.ofNat 1)))
+    (And
+      (IsLeast
+        (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.AllOffsets t k))
+        (E137Proof.Sharp.ram k))
+      (IsLeast
+        (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.Inclusive t k))
+        (HSub.hSub (E137Proof.Sharp.ram k) (OfNat.ofNat 1)))) :=
+  _
+
+theorem E137Proof.Periodic.ram_log :
+  forall {n k : Nat},
+  E137Proof.Periodic.mature n → LE.le (HMul.hMul (Nat.cast k) (Real.log (Nat.cast n)))
+      (HMul.hMul (OfScientific.ofScientific 398 Bool.true 3) (Nat.cast n)) →
+  LE.le (E137Proof.Sharp.ram k) n :=
+  _
+
+theorem E137Proof.Periodic.ram_bound (k : Nat) :
+  LE.le (E137Proof.Sharp.ram k)
+    (Max.max (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 40)) (E137Proof.Periodic.twice_clog k)) :=
+  _
+
+theorem E137Proof.Explicit.weighted_rule :
+  forall {k n : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → LE.le (HMul.hMul (Nat.cast k) (Real.log (Nat.cast n)))
+      (HMul.hMul (OfScientific.ofScientific 398 Bool.true 3) (Nat.cast n)) →
+  (forall (m : Nat),
+  E137Proof.Sharp.Separated m n k) :=
+  _
+
+theorem E137Proof.Explicit.short_rule :
+  forall {k n : Nat},
+  LE.le (E137Proof.Explicit.shortLength k) n → (forall (m : Nat),
+  E137Proof.Sharp.Separated m n k) :=
+  _
+
+theorem E137Proof.Explicit.short_solution : E137Proof.Goal := _
+
+theorem E137Proof.Periodic.full_limits :
+  forall {x : Nat},
+  E137Proof.Periodic.mature x → And
+    (LE.le (HMul.hMul (OfScientific.ofScientific 921 Bool.true 3) (Nat.cast x))
+      (Chebyshev.theta (Nat.cast x)))
+    (LE.le (Chebyshev.theta (Nat.cast x))
+      (HMul.hMul (OfScientific.ofScientific 1075 Bool.true 3) (Nat.cast x))) :=
+  _
+
+theorem E137Proof.Periodic.outer_effective :
+  forall {n m : Nat},
+  E137Proof.Periodic.large n → LE.le n m → LE.le (HAdd.hAdd m n) (HPow.hPow n (OfNat.ofNat 2)) →
+  LE.le (HMul.hMul (OfScientific.ofScientific 89 Bool.true 2) (Nat.cast n))
+    (HMul.hMul (Nat.cast (E137Proof.Sharp.count m n)) (Real.log (Nat.cast n))) :=
+  _
+
+theorem E137Proof.Explicit.outer_rows :
+  forall {n m k : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → LE.le n m → LE.le
+      (HMul.hMul (Nat.cast k) (Real.log (Nat.cast n)))
+      (HMul.hMul (OfScientific.ofScientific 89 Bool.true 2) (Nat.cast n)) →
+  E137Proof.Sharp.Separated m n k :=
+  _
+
+theorem E137Proof.Explicit.last_failure_test :
+  forall {n a k : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → LE.le a n → LE.le
+      (HMul.hMul (Nat.cast k) (Real.log (Nat.cast n)))
+      (HMul.hMul (OfScientific.ofScientific 89 Bool.true 2) (Nat.cast n)) →
+  And
+    (Iff (forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k)
+      (LE.le (E137Proof.Sharp.edge a k) (HAdd.hAdd a n)))
+    (Iff (forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k)
+      (LE.le (E137Proof.Sharp.edge a k) (HAdd.hAdd a n))) :=
+  _
+
+theorem E137Proof.Explicit.three_radius :
+  forall {n a : Nat},
+  LE.le E137Proof.Explicit.cutoffBase n → LE.le (HMul.hMul (OfNat.ofNat 2) a) n → (forall (k : Nat),
+  And
+    (Iff (forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k)
+      (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd a n)))
+    (Iff (forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k)
+      (LE.le (E137Proof.Sharp.ram k) (HAdd.hAdd a n)))) :=
+  _
+
+theorem E137Proof.Explicit.shift_rule :
+  forall {k a : Nat},
+  LT.lt (OfNat.ofNat 0) k → LT.lt (HMul.hMul (OfNat.ofNat 3) a) (E137Proof.Sharp.ram k) → LE.le
+      (HAdd.hAdd E137Proof.Explicit.cutoffBase a) (E137Proof.Sharp.ram k) →
+  And
+    (IsLeast (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k))
+      (HSub.hSub (E137Proof.Sharp.ram k) a))
+    (And
+      (IsLeast
+        (Set.ofPred
+          (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k))
+        (HSub.hSub (E137Proof.Sharp.ram k) a))
+      (Eq (E137Proof.Sharp.count a (HSub.hSub (HSub.hSub (E137Proof.Sharp.ram k) a) (OfNat.ofNat 1)))
+        (HSub.hSub k (OfNat.ofNat 1)))) :=
+  _
+
+theorem E137Proof.Explicit.first_change :
+  forall {a k : Nat},
+  LT.lt (OfNat.ofNat 0) k → LE.le (HMul.hMul (OfNat.ofNat 2) E137Proof.Explicit.cutoffBase)
+      (E137Proof.Sharp.ram k) →
+  LE.le (HMul.hMul (OfNat.ofNat 200) a) (HMul.hMul (OfNat.ofNat 67) (E137Proof.Sharp.ram k)) → And
+    (Iff
+      (IsLeast (Set.ofPred (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.From a t k))
+        (HSub.hSub (E137Proof.Sharp.ram k) a))
+      (forall (p : Nat),
+      Nat.Prime p → LE.le p a → LT.lt (HMul.hMul (OfNat.ofNat 3) p) (E137Proof.Sharp.ram k)))
+    (Iff
+      (IsLeast
+        (Set.ofPred
+          (fun (n : Nat) => forall (t : Nat), GE.ge t n → E137Proof.Sharp.SeparatedFrom a t k))
+        (HSub.hSub (E137Proof.Sharp.ram k) a))
+      (forall (p : Nat),
+      Nat.Prime p → LE.le p a → LT.lt (HMul.hMul (OfNat.ofNat 3) p) (E137Proof.Sharp.ram k))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

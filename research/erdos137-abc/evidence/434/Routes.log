@@ -1,0 +1,47 @@
+root Erdos137.erdos_137.variants.multiple_powerful_factors
+  uses OAI.NumberTheory.ABC.abc
+  uses E137Proof.radical_window
+  uses H1Finish.polynomial
+  excludes E137Proof.Elementary.Sextic.lower
+  excludes E137Proof.Fold.cluster_bound
+  excludes E137Proof.Elementary.low
+  excludes ABC.abc
+  excludes sorryAx
+root E137Proof.Elementary.solution
+  uses OAI.NumberTheory.ABC.abc
+  uses E137Proof.Elementary.Sextic.lower
+  uses E137Proof.Elementary.low
+  excludes E137Proof.radical_window
+  excludes H1Finish.polynomial
+  excludes E137Proof.Fold.cluster_bound
+  excludes ABC.abc
+  excludes sorryAx
+root E137Proof.Fold.solution
+  uses OAI.NumberTheory.ABC.abc
+  uses E137Proof.Fold.cluster_bound
+  uses E137Proof.Elementary.low
+  excludes E137Proof.radical_window
+  excludes H1Finish.polynomial
+  excludes E137Proof.Elementary.Sextic.lower
+  excludes ABC.abc
+  excludes sorryAx
+root E137Proof.Fold.prescribed
+  uses E137Proof.Fold.pell
+  excludes OAI.NumberTheory.ABC.abc
+  excludes E137Proof.Fold.cluster_bound
+  excludes E137Proof.Elementary.Sextic.lower
+  excludes H1Finish.polynomial
+  excludes E137Proof.radical_window
+  excludes E137Proof.Elementary.low
+  excludes ABC.abc
+  excludes sorryAx
+root E137Proof.Fold.proposed_step
+  uses OAI.NumberTheory.ABC.abc
+  uses E137Proof.Fold.cluster_bound
+  excludes E137Proof.radical_window
+  excludes H1Finish.polynomial
+  excludes E137Proof.Elementary.Sextic.lower
+  excludes E137Proof.Elementary.low
+  excludes ABC.abc
+  excludes sorryAx
+route audit OK

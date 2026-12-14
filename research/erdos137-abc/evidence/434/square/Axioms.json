@@ -1,0 +1,18 @@
+{
+  "SquareList137": [
+    "'E137Proof.Squares.square_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.of_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.strong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.window' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "SquareTarget137": [
+    "'E137Proof.Squares.square_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.of_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.strong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.even_center' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.odd_center' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.h2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Squares.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

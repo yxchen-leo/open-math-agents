@@ -1,0 +1,81 @@
+theorem E137Proof.Cubic.quotient_count :
+  forall {m n : Nat},
+  LT.lt (OfNat.ofNat 0) n → (forall (s : Finset Nat),
+  (forall (p : Nat),
+    Membership.mem s p → And (LT.lt n p)
+      (Exists
+        (fun (x : Nat) =>
+        And (Membership.mem (Finset.Ioc m (HAdd.hAdd m n)) x)
+          (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2)) x)))) →
+  LE.le (Finset.card s) (HDiv.hDiv (HAdd.hAdd m n) (HPow.hPow n (OfNat.ofNat 2)))) :=
+  _
+
+theorem E137Proof.Cubic.quotient_small :
+  forall {m n : Nat},
+  LT.lt (OfNat.ofNat 0) n → LE.le n m → LT.lt (HPow.hPow m (OfNat.ofNat 2))
+      (HPow.hPow n (OfNat.ofNat 5)) →
+  LE.le (HMul.hMul (OfNat.ofNat 2) (HDiv.hDiv (HAdd.hAdd m n) (HPow.hPow n (OfNat.ofNat 2))))
+    (E137Proof.Elementary.small n) :=
+  _
+
+theorem E137Proof.Cubic.low :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → LT.lt (HPow.hPow m (OfNat.ofNat 2)) (HPow.hPow n (OfNat.ofNat 5)) →
+    (forall (k : Nat),
+    LE.le (HPow.hPow n (HMul.hMul (OfNat.ofNat 64) k)) (HPow.hPow (OfNat.ofNat 2) n) →
+    E137Proof.Elementary.HasPrimes m n k)) Filter.atTop :=
+  _
+
+theorem E137Proof.Cubic.identity (t : Nat) :
+  Eq (HAdd.hAdd (OfNat.ofNat 1) (E137Proof.Cubic.B t)) (E137Proof.Cubic.C t) :=
+  _
+
+theorem E137Proof.Cubic.product_four (m n : Nat) :
+  LE.le (Finset.prod (E137Proof.Cubic.centers m n) (fun (t : Nat) => E137Proof.Cubic.four t))
+    (HPow.hPow (E137Proof.Elementary.P m n) (OfNat.ofNat 2)) :=
+  _
+
+theorem E137Proof.Cubic.high (hi : E137Proof.Cubic.Input) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LE.le n m → LE.le (HPow.hPow n (OfNat.ofNat 5)) (HPow.hPow m (OfNat.ofNat 2)) → LE.le n
+      (HMul.hMul (OfNat.ofNat 60) (Finset.card (E137Proof.Elementary.witnessRows m n)))) Filter.atTop :=
+  _
+
+theorem E137Proof.Cubic.cubic_list : E137Proof.Cubic.CubicList := _
+
+theorem E137Proof.Cubic.of_list (hs : E137Proof.Cubic.CubicList) : E137Proof.Cubic.Input := _
+
+theorem E137Proof.Cubic.many_of_input (hi : E137Proof.Cubic.Input) : E137Proof.Elementary.Uniform := _
+
+theorem E137Proof.Cubic.many : E137Proof.Elementary.Uniform := _
+
+theorem E137Proof.Cubic.solution : E137Proof.Goal := _
+
+theorem OMA.solution :
+  forall (k : Nat),
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (acc : Nat) => acc)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (acc : Nat) => acc))))))))
+    Filter.atTop :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

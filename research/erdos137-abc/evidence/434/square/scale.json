@@ -1,0 +1,22 @@
+{
+  "square_sha256": "5f900fecca91cc6fe576815d11151b1001b870ca521090f5ee2f4d392a72ae8b",
+  "module": "OneScale137",
+  "sha256": "a636bf7337cd49a914b9d10224bdec6972eede4b4dc0716ebab4151eda5cfc26",
+  "replay": true,
+  "axioms_checked": [
+    "E137Proof.OneScale.one_scale",
+    "E137Proof.OneScale.bounded",
+    "E137Proof.OneScale.one_power",
+    "E137Proof.OneScale.many",
+    "E137Proof.OneScale.solution",
+    "OMA.solution"
+  ],
+  "axiom_report": [
+    "'E137Proof.OneScale.one_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.OneScale.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.OneScale.one_power' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.OneScale.many' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.OneScale.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

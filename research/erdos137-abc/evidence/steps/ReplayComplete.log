@@ -1,0 +1,6 @@
+106645 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.TripleStep.solution
+fresh closure replay OK, 152356 ms

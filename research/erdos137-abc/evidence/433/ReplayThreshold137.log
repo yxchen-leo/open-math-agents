@@ -1,0 +1,33 @@
+107403 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.Sharp.count_exact
+replayed E137Proof.Sharp.next_lower
+replayed E137Proof.Sharp.edge_tail
+replayed E137Proof.Sharp.edge_index
+replayed E137Proof.Sharp.edge_boundary
+replayed E137Proof.Sharp.edge_correct
+replayed E137Proof.Sharp.edge_low
+replayed E137Proof.Sharp.first_two
+replayed E137Proof.Sharp.beyond_diagonal
+replayed E137Proof.Sharp.away_diagonal
+replayed E137Proof.Sharp.separated_to_diagonal
+replayed E137Proof.Sharp.all_tails
+replayed E137Proof.Sharp.diagonal_law
+replayed E137Proof.Sharp.edge_profile
+replayed E137Proof.Sharp.edge_antitone
+replayed E137Proof.Sharp.edge_sum
+replayed E137Proof.Sharp.step_weight
+replayed E137Proof.Sharp.jump_average
+replayed E137Proof.Sharp.first_break
+replayed E137Proof.Sharp.drop_at_prime
+replayed E137Proof.Sharp.count_next
+replayed E137Proof.FiniteTest.tail_hundred
+replayed E137Proof.FiniteTest.pc16384
+replayed E137Proof.FiniteTest.ram_hundred
+replayed E137Proof.FiniteTest.edge_hundred
+replayed E137Proof.FiniteTest.first_failure
+replayed E137Proof.FiniteTest.later_failure
+replayed E137Proof.FiniteTest.small_failure
+fresh closure replay OK, 421846 ms

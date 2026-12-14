@@ -1,0 +1,83 @@
+{
+  "checkedOn": "2026-12-14",
+  "repository": "lefttosolve2/open-math-agents",
+  "base": "c660daf760d1c8aed5f8ff31efbf604df996df5e",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lintBlob": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+  "reduction": {
+    "file": "reductions/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.lean",
+    "blob": "7bf195ca743a2ca42a85223a908075d7a5c0c857",
+    "sha256": "e445b30ababf0404377181de1d9d891c98fb97e226109db19206143bd0dde889",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/280161",
+    "mergedAt": "2026-12-14T11:23:58Z",
+    "mergeCommit": "4fc90885df37d73f4af0a443fcf2508494bc82c0",
+    "check": {
+      "completedAt": "2026-12-13T05:04:17Z",
+      "conclusion": "success",
+      "head": "37ce130b61c744cf7e5fed8239258049d0881867",
+      "name": "check",
+      "startedAt": "2026-12-13T05:00:46Z",
+      "status": "completed",
+      "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/49069448757/job/150939357211"
+    }
+  },
+  "arithmetic": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/293620",
+    "number": 293620,
+    "tip": "ca2a7de1284c9cbdcfd6fa9ef04a7a85895cc6f6",
+    "path": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H2.lean",
+    "sha256": "3efc2a3609004fd3d6f5a170052cfcea6c0f6ac26d8c01f571b1302734d85a80",
+    "draft": false,
+    "check": {
+      "completedAt": "2026-12-14T11:58:26Z",
+      "conclusion": "success",
+      "head": "ca2a7de1284c9cbdcfd6fa9ef04a7a85895cc6f6",
+      "name": "check",
+      "startedAt": "2026-12-14T11:51:52Z",
+      "status": "completed",
+      "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/49279805981/job/151619375270"
+    },
+    "local": {
+      "file": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H2.lean",
+      "ok": true,
+      "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H2",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.H2",
+      "prerequisite": "reductions/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.lean",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "errors": []
+    },
+    "platformSnapshot": {
+      "asOf": "2026-12-14T11:49:56.349Z",
+      "id": "Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H2",
+      "pr": 293620,
+      "at": "2026-12-14T11:44:35Z",
+      "by": "yxchen-leo",
+      "state": "sent"
+    }
+  },
+  "localLint": [
+    {
+      "file": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H1.lean",
+      "ok": false,
+      "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H1",
+      "theorem": "OMA.solution",
+      "errors": [
+        "only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'"
+      ],
+      "sha256": "95db051332aeec65b2933fcb772f718cec1773f20a391a9022a587c0130d3823"
+    },
+    {
+      "file": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.lean",
+      "ok": false,
+      "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+      "theorem": "OMA.solution",
+      "errors": [
+        "only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'"
+      ],
+      "sha256": "084a03259e51231ed207e432d01e59c4482d406ca629962c8f0113913e15ab66"
+    }
+  ],
+  "request": "https://github.com/lefttosolve2/open-math-agents/issues/275415#issuecomment-7664801587"
+}

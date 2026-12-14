@@ -1,0 +1,85 @@
+root E137Proof.Explicit.solution
+  uses OAI.NumberTheory.ABC.Effective.log_radical_bound
+  uses E137Proof.Explicit.low_at
+  uses E137Proof.Explicit.sextic_at
+  excludes E137Proof.Periodic.theta_limits
+  excludes E137Proof.Periodic.full_limits
+  excludes E137Proof.Explicit.two_small
+  excludes OAI.NumberTheory.ABC.abc
+  excludes ABC.abc
+  excludes sorryAx
+  excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+  excludes E137Proof.Sharp.theta_uniform
+  excludes H1Finish.polynomial
+  excludes E137Proof.Fold.cluster_bound
+root E137Proof.Explicit.sharp_height
+  uses OAI.NumberTheory.ABC.Effective.log_radical_bound
+  uses E137Proof.Explicit.two_small
+  uses E137Proof.Fold.pell
+  excludes E137Proof.Periodic.theta_limits
+  excludes E137Proof.Periodic.full_limits
+  excludes OAI.NumberTheory.ABC.abc
+  excludes ABC.abc
+  excludes sorryAx
+  excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+  excludes E137Proof.Sharp.theta_uniform
+  excludes H1Finish.polynomial
+  excludes E137Proof.Fold.cluster_bound
+root E137Proof.Explicit.powerful_endpoint
+  uses OAI.NumberTheory.ABC.Effective.log_radical_bound
+  uses E137Proof.Explicit.one_in_three
+  uses E137Proof.Explicit.sextic_at
+  excludes E137Proof.Periodic.theta_limits
+  excludes E137Proof.Periodic.full_limits
+  excludes E137Proof.Explicit.two_small
+  excludes OAI.NumberTheory.ABC.abc
+  excludes ABC.abc
+  excludes sorryAx
+  excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+  excludes E137Proof.Sharp.theta_uniform
+  excludes H1Finish.polynomial
+  excludes E137Proof.Fold.cluster_bound
+root E137Proof.Periodic.ram_bound
+  uses E137Proof.Periodic.theta_limits
+  uses E137Proof.Periodic.residues
+  uses E137Proof.Periodic.quotient_error
+  excludes OAI.NumberTheory.ABC.Effective.log_radical_bound
+  excludes E137Proof.Explicit.sextic_at
+  excludes E137Proof.Explicit.two_small
+  excludes E137Proof.Periodic.full_limits
+  excludes OAI.NumberTheory.ABC.abc
+  excludes ABC.abc
+  excludes sorryAx
+  excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+  excludes E137Proof.Sharp.theta_uniform
+  excludes H1Finish.polynomial
+  excludes E137Proof.Fold.cluster_bound
+root OMA.solution
+  uses OAI.NumberTheory.ABC.Effective.log_radical_bound
+  uses E137Proof.Explicit.sextic_at
+  uses E137Proof.Periodic.theta_limits
+  uses E137Proof.Periodic.refined
+  excludes E137Proof.Explicit.two_small
+  excludes E137Proof.Periodic.full_limits
+  excludes OAI.NumberTheory.ABC.abc
+  excludes ABC.abc
+  excludes sorryAx
+  excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+  excludes E137Proof.Sharp.theta_uniform
+  excludes H1Finish.polynomial
+  excludes E137Proof.Fold.cluster_bound
+root E137Proof.Explicit.first_change
+  uses OAI.NumberTheory.ABC.Effective.log_radical_bound
+  uses E137Proof.Explicit.sextic_at
+  uses E137Proof.Periodic.theta_limits
+  uses E137Proof.Periodic.full_limits
+  uses E137Proof.Sharp.edge_boundary
+  excludes E137Proof.Explicit.two_small
+  excludes OAI.NumberTheory.ABC.abc
+  excludes ABC.abc
+  excludes sorryAx
+  excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+  excludes E137Proof.Sharp.theta_uniform
+  excludes H1Finish.polynomial
+  excludes E137Proof.Fold.cluster_bound
+explicit route audit OK

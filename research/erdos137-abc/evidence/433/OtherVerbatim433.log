@@ -1,0 +1,18 @@
+106634 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+Verbatim433:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 5316
+Verbatim433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 3698
+Verbatim433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 4373
+Verbatim433:thmDecl HasFTaylorSeriesUpToOn.comp: lean4lean took 1526
+Verbatim433:thmDecl contDiffWithinAt_succ_iff_hasFDerivWithinAt: lean4lean took 1379
+Verbatim433:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry.0.OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.range_three._proof_1_1: lean4lean took 1018
+Lean4Lean checked 104411 declarations
+replayed OMA.solution
+replayed Verbatim137.both_centers
+replayed Verbatim137.even_center
+replayed Verbatim137.odd_center
+replayed Verbatim137.window
+replayed Verbatim137.solution
+Lean4Lean fresh closure replay OK, 655978 ms

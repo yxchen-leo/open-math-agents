@@ -1,0 +1,38 @@
+{
+  "square_sha256": "08a1b25d4fe61b81f93df4b3c0c7e05006816fbe8e8e163e8f2c4157f081feb8",
+  "module": "Pair433",
+  "sha256": "012777a94b49c971d7351cc2606f534244df260b5c0f59489bae3dd4e6f87dab",
+  "replay": true,
+  "axioms_checked": [
+    "E137Proof.Pairs.gap_drop",
+    "E137Proof.Pairs.bounded",
+    "E137Proof.Pairs.count",
+    "E137Proof.Pairs.slack",
+    "E137Proof.Pairs.low",
+    "E137Proof.Pairs.three_product",
+    "E137Proof.Pairs.high",
+    "E137Proof.Square64.square_list",
+    "E137Proof.Square64.of_list",
+    "E137Proof.Square64.strong",
+    "E137Proof.Pairs.many_of_input",
+    "E137Proof.Pairs.many",
+    "E137Proof.Pairs.solution",
+    "OMA.solution"
+  ],
+  "axiom_report": [
+    "'E137Proof.Pairs.gap_drop' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.slack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.low' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.three_product' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.high' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Square64.square_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Square64.of_list' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Square64.strong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.many_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.many' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'E137Proof.Pairs.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

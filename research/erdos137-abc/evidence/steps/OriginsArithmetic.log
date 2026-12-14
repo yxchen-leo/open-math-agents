@@ -1,0 +1,20 @@
+root OMA.solution
+reachable declarations 8183
+OAI imports 0
+OAI contributing modules 0
+OAI reachable declarations 0
+uses E137SevenShifts.gcd_bound
+uses E137SevenShifts.rad_bound
+excludes OAI.NumberTheory.ABC.abc
+excludes OAI.NumberTheory.ABC.abc.variants.lt_constant_mul
+excludes OAI.NumberTheory.ABC.Rational.reduction
+excludes OAI.NumberTheory.ABC.Rational.forbidden
+excludes OAI.NumberTheory.ABC.Rational.assemble
+excludes OAI.NumberTheory.ABC.finite_obstruction
+excludes OAI.NumberTheory.ABC.Effective.log_radical_bound
+excludes Erdos137.erdos_137.variants.multiple_powerful_factors
+excludes OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.main
+excludes sorryAx
+excludes ABC.abc
+excludes OAI.NumberTheory.ABC.Effective.effective_abc
+dependency audit OK

@@ -1,0 +1,40 @@
+107325 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+AuditPlus433:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 2791
+AuditPlus433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 2780
+AuditPlus433:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 2271
+AuditPlus433:thmDecl _private.OAI.NumberTheory.Transcendence.Tensor.Flat.Geometry.0.OAI.NumberTheory.Transcendence.Tensor.Flat.Cap.range_three._proof_1_1: lean4lean took 1052
+Lean4Lean checked 105102 declarations
+replayed OMA.solution
+replayed E137Audit.route_one
+replayed E137Audit.route_two
+replayed E137Audit.route_three
+replayed E137Audit.second_solution
+replayed E137Proof.Sharp.expanded
+replayed E137Audit.precise_thresholds
+replayed E137Audit.minima
+replayed E137Audit.third_solution
+replayed E137Audit.finite_all_lengths
+replayed E137Audit.separated_joint
+replayed E137Proof.Fold.cluster
+replayed E137Proof.Fold.fixed_mass
+replayed E137Proof.Fold.mass_lower
+replayed E137Proof.Fold.density
+replayed E137Proof.Fold.ratio
+replayed E137Proof.Fold.almost_all
+replayed E137Proof.Fold.at_least_half
+replayed E137Proof.Fold.uniform
+replayed E137Proof.Fold.solution
+replayed E137Proof.Fold.prescribed
+replayed E137Proof.Fold.eventually_full
+replayed E137Proof.Fold.exact_pair
+replayed E137Proof.Fold.fixed_separated
+replayed E137Proof.Fold.joint_finite
+replayed E137Proof.Fold.joint_iff
+replayed E137Proof.Fold.ordinary_finite
+replayed E137Proof.Fold.powerful_finite
+replayed E137Proof.Fold.sparse_scales
+replayed E137Proof.Fold.proposed_step
+Lean4Lean fresh closure replay OK, 448253 ms

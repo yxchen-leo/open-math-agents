@@ -1,0 +1,41 @@
+theorem E137Proof.OneScale.one_scale : E137Proof.OneScale.AtOneScale := _
+
+theorem E137Proof.OneScale.bounded (hs : E137Proof.OneScale.AtOneScale) :
+  Exists
+    (fun (B : Real) =>
+    forall (t : OAI.NumberTheory.ABC.Rational.Triple),
+    LE.le (OAI.NumberTheory.ABC.Rational.Triple.R t)
+        (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 9)))
+          (OAI.NumberTheory.ABC.Rational.Triple.H t)) →
+    LE.le (OAI.NumberTheory.ABC.Rational.Triple.H t) B) :=
+  _
+
+theorem E137Proof.OneScale.one_power : Exists (fun (L : Nat) => E137Proof.Explicit.Control L) := _
+
+theorem E137Proof.OneScale.many : E137Proof.Elementary.Uniform := _
+
+theorem E137Proof.OneScale.solution : E137Proof.Goal := _
+
+theorem OMA.solution :
+  forall (k : Nat),
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (m : Nat),
+    LT.lt (OfNat.ofNat 0) m → Exists
+      (fun (P : Finset Nat) =>
+      And (Eq (Finset.card P) k)
+        (forall (p : Nat),
+        Membership.mem P p → And (Nat.Prime p)
+          (And (Dvd.dvd p (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))
+            (Not
+              (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                (Finset.prod (Finset.Ioc m (HAdd.hAdd m n)) (fun (a : Nat) => a)))))))) Filter.atTop :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

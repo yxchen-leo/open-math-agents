@@ -1,0 +1,74 @@
+[
+  {
+    "module": "Compact433",
+    "roots": 3,
+    "lean_closure": 100554,
+    "lean4lean_additions": 98381,
+    "nanoda": 101717,
+    "export_sha256": "21eff3227150324326bec1a8a2b1762d9bc6097842ea2a019fe56ea5d25de949"
+  },
+  {
+    "module": "AuditPlus433",
+    "roots": 30,
+    "lean_closure": 107325,
+    "lean4lean_additions": 105102,
+    "nanoda": 108504,
+    "export_sha256": "2e85bf9dcf055dcc33d3c1a5cc4dca25526d5d279c4875c3dd9fc4d35d58baec"
+  },
+  {
+    "module": "Verbatim433",
+    "roots": 6,
+    "lean_closure": 106634,
+    "lean4lean_additions": 104411,
+    "nanoda": 107813,
+    "export_sha256": "4bdd3f542574cf643c3ee1cc3128eab2b154dabde1738595a0c2ec4e36e6d9d1"
+  },
+  {
+    "module": "Suite137",
+    "roots": 52,
+    "lean_closure": 107581,
+    "lean4lean_additions": 105358,
+    "nanoda": 108760,
+    "export_sha256": "63571a6b9e306c88b9a68361f4dc18ced8904f9a7aeb575314326f9591d17ad8"
+  },
+  {
+    "module": "Threshold137",
+    "roots": 28,
+    "lean_closure": 107403,
+    "lean4lean_additions": 105180,
+    "nanoda": 108582,
+    "export_sha256": "1400316ceae3421a279bf8c7c91f0cc4542847e642c1483da77a8e68ba4f50a3"
+  },
+  {
+    "module": "Consequences137",
+    "roots": 6,
+    "lean_closure": 100658,
+    "lean4lean_additions": 98472,
+    "nanoda": 101822,
+    "export_sha256": "b6c0d06e48870bab5e876766a2f9df44c243b1c45031308da4970b876e3e88bd"
+  },
+  {
+    "module": "EffectiveSet433",
+    "roots": 28,
+    "lean_closure": 102324,
+    "lean4lean_additions": 100108,
+    "nanoda": 103494,
+    "export_sha256": "f3405bafebd5a91e66e594ee2de0cd5b3eadba4202f25c25d7911b76bc6204db"
+  },
+  {
+    "module": "ExplicitThreshold433",
+    "roots": 27,
+    "lean_closure": 102603,
+    "lean4lean_additions": 100400,
+    "nanoda": 103772,
+    "export_sha256": "5fb6674d517b326c32b43d681ab6bacea5be13a48d2592d8560cf4f94cc29abf"
+  },
+  {
+    "module": "Five433",
+    "roots": 7,
+    "lean_closure": 100694,
+    "lean4lean_additions": 98521,
+    "nanoda": 101857,
+    "export_sha256": "ad069249a176bb2a35ded3858e916031a2ff589b0b130fb6997ddd78b60d5b5a"
+  }
+]

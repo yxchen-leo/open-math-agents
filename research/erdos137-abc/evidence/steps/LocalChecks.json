@@ -1,0 +1,82 @@
+{
+  "scope": "Selected fields from local tools/check.sh runs. The two children use the locally staged reduction. These are not GitHub merge decisions.",
+  "base": "d71cf3c50ca320b611a047387f61581360e9cfed",
+  "tool_git_blobs": {
+    "check.sh": "864d75360e4a66aa0722620cab84810742953221",
+    "lint.py": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+    "oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "large_proofs.txt": "6b81caa744f8df65222a8262aace22bb90e7dd09"
+  },
+  "results": {
+    "Reduction": {
+      "file": "reductions/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.lean",
+      "type": "reduction",
+      "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2",
+      "ok": true,
+      "theorem": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.main",
+      "target": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2.H2",
+      "prerequisite": "reductions/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.lean",
+      "errors": [],
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "e445b30ababf0404377181de1d9d891c98fb97e226109db19206143bd0dde889",
+      "guard_ok": true,
+      "axioms": [
+        "'OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Arithmetic": {
+      "file": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H2.lean",
+      "type": "step",
+      "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H2",
+      "ok": true,
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.H2",
+      "prerequisite": "reductions/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.lean",
+      "errors": [],
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "3efc2a3609004fd3d6f5a170052cfcea6c0f6ac26d8c01f571b1302734d85a80",
+      "guard_ok": true,
+      "axioms": [
+        "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Pilot": {
+      "file": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H1.lean",
+      "type": "step",
+      "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.H1",
+      "ok": false,
+      "theorem": "OMA.solution",
+      "target": "OMA.R_Erdos137_erdos_137_variants_multiple_powerful_factors_R2_H2_R2.H1",
+      "prerequisite": "reductions/Erdos137.erdos_137.variants.multiple_powerful_factors.R2.H2.R2.lean",
+      "errors": [
+        "only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'"
+      ],
+      "verdict": "rejected",
+      "reason": "lint: only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'",
+      "sha256": "95db051332aeec65b2933fcb772f718cec1773f20a391a9022a587c0130d3823",
+      "guard_ok": false,
+      "axioms": []
+    },
+    "Root": {
+      "file": "proofs/Erdos137.erdos_137.variants.multiple_powerful_factors.lean",
+      "type": "proof",
+      "problem": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+      "ok": false,
+      "theorem": "OMA.solution",
+      "target": "type_of% @Erdos137.erdos_137.variants.multiple_powerful_factors",
+      "prerequisite": null,
+      "errors": [
+        "only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'"
+      ],
+      "verdict": "rejected",
+      "reason": "lint: only Mathlib imports may follow the first import: 'import OAI.NumberTheory.ABC.Main'",
+      "sha256": "084a03259e51231ed207e432d01e59c4482d406ca629962c8f0113913e15ab66",
+      "guard_ok": false,
+      "axioms": []
+    }
+  }
+}

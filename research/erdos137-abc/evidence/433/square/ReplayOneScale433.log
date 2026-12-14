@@ -1,0 +1,11 @@
+100545 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed E137Proof.OneScale.one_scale
+replayed E137Proof.OneScale.bounded
+replayed E137Proof.OneScale.one_power
+replayed E137Proof.OneScale.many
+replayed E137Proof.OneScale.solution
+replayed OMA.solution
+fresh closure replay OK, 163677 ms

@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "5045d0056413266e57c625dcd7c365b10e377c52",
+      "version": "4.34.1"
+    }
+  },
+  "sha256": "36dd5cc114777c0ee64030a08e34f9d78a970fafcd37659ac5737115c783fa96",
+  "bytes": 924169172,
+  "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proofs": {
+    "E137Proof.Elementary.many": {
+      "type": 16281723,
+      "value": 16281726
+    },
+    "Erdos137.erdos_137.variants.multiple_powerful_factors": {
+      "type": 169173,
+      "value": 16281732
+    },
+    "E137Proof.Elementary.many_high": {
+      "type": 1502071,
+      "value": 16281733
+    }
+  },
+  "nanoda": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+  "lean4export": "076e8e57707e813375e8f9da8bf989799ace9680",
+  "summary": "Checked 102082 declarations with no errors",
+  "exit_code": 0,
+  "config": {
+    "export_file_path": "CompactNative.ndjson",
+    "use_stdin": false,
+    "num_threads": 2,
+    "stack_size_bytes": 134217728,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": true,
+    "pp_declars": [
+      "Erdos137.erdos_137.variants.multiple_powerful_factors",
+      "E137Proof.Elementary.many",
+      "E137Proof.Elementary.many_high"
+    ],
+    "pp_output_path": "ReadbackCompactNative.txt",
+    "pp_options": {
+      "proofs": false,
+      "width": 105
+    }
+  }
+}

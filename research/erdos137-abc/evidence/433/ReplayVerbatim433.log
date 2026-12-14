@@ -1,0 +1,11 @@
+106634 declarations in the proof closure
+axiom Quot.sound
+axiom Classical.choice
+axiom propext
+replayed OMA.solution
+replayed Verbatim137.both_centers
+replayed Verbatim137.even_center
+replayed Verbatim137.odd_center
+replayed Verbatim137.window
+replayed Verbatim137.solution
+fresh closure replay OK, 362070 ms

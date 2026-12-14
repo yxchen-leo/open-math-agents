@@ -40,7 +40,7 @@ $$
  c\le\operatorname{rad}(abc)^{1+\eta}.
 $$
 
-这是 [OpenAI 的整数 ABC 定理](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L57-L81)的形式。使用固定源码版本 0a7d702ba75db81ba09de7600adeefcd637588c1。包含该定理在内的 507 个模块已从源码编译。本题的最终证明直接调用已证明的定理。导入 Formal Conjectures 时只比较相应声明的类型。
+这是 [OpenAI 的整数 ABC 定理](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L57-L81)的形式。使用固定源码版本 0a7d702ba75db81ba09de7600adeefcd637588c1。包含该定理在内的 507 个模块已从源码编译。以下这一版直接调用已证明的定理。另有[只用上游有限列表引理及其依赖的推导](SQUARES.zh.md)，可省去导向完整 ABC 的最后三个模块。导入 Formal Conjectures 时只比较相应声明的类型。
 
 下面先给出不依赖素数定理的证明，再给出另一条更短的归约，最后确定最优常数和精确门槛。以下三条路线用有限例外形式证明渐近结论。另见[同一版本 ABC 的有效形式及显式推导](EFFECTIVE.zh.md)。
 
@@ -391,7 +391,7 @@ $$
 
 第 5 节排除所有足够大的 $n$。对余下有限个 $n\ge k+2$，固定长度估计又排除所有充分大的 $m$。反之，取 $n=k+1$，上面的 Pell 构造留下至多 $k-1$ 个可用位置。对普通计数，$n\ge k+2,\ S(m,n)<k$ 的整数对也只有有限多个。必要性方向涉及不同位置，不能直接用于普通计数。
 
-特别地，长度至少为三的 powerful 连乘积只有有限多组。这个有限性与 [Venkat 备注 2.3](https://hexagonmath.org/pdf/2611.00598v1#page=2) 及 [Prizmic 的相关工作](https://zenodo.org/records/25134529) 有关。证明没有判定例外集是否为空。代码见 [RowContent137](RowContent137.lean)、[Pell137](Pell137.lean)、[Joint137](Joint137.lean) 与 [AuditPlus433](AuditPlus433.lean)。
+特别地，长度至少为三的 powerful 连乘积只有有限多组。这个有限性与 [Venkat 备注 2.3](https://hexagonmath.org/pdf/2611.00598v1#page=2) 及 [Prizmic 的相关工作](https://zenodo.org/records/25135074) 有关。他的[固定长度定理](https://github.com/markprizmic1-source/oeis-conjecture-proofs/blob/aa97b7f0741e7c63aac4bc3fca1b8afebcb434cb/lean/openai_unconditional/MarkPort/Erdos137.lean)对每个给定长度 $h\ge3$ 控制例外起点，本文的联合有限性同时让长度与起点变化。两者都没有判定例外集是否为空。代码见 [RowContent137](RowContent137.lean)、[Pell137](Pell137.lean)、[Joint137](Joint137.lean) 与 [AuditPlus433](AuditPlus433.lean)。
 
 ## 八、高区间密度与第三条证明
 
@@ -602,6 +602,8 @@ $$
 [六个原始文件](PR277120.zip) 只用于核对提案。三组分别独立编译，将各自原有的 H1 证明和这里给出的 H2 代回原归约。所得到的结论分别是已合并的 R1、R2、R3 中的 H2。原题的三种证明均不以这些提案为前提。
 
 ## 归属与范围
+
+复查时还找到了 Max Guillabert（CRX）的[同题 Lean 证明](https://github.com/max-otc/crx-erdos-137/blob/9faf4399a4c82a4d0d836aebaa75509e82864fbe/Solution.lean#L29-L33)。其大起点估计采用 Vojta 理论中的联合根基界。详见[其他证明](RELATED.md)。本文的[三项间距法](GAPS.zh.md)和[三次多项式法](CUBIC.zh.md)另给出只用一个固定三元组族的推导。
 
 [Sunay Venkat 的论文](https://hexagonmath.org/pdf/2611.00598v1) 的定理 1.1 已在 ABC 假设下给出了允许零偏移的精确最小值和相应门槛。这里在 Lean 中给出使用已证明 ABC 的推导，高区间使用七项根基估计。本文不作首创或优先权声明。
 
