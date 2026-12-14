@@ -1,5 +1,7 @@
 # A trace inequality for three positive semidefinite matrices
 
+**Prior work.** The sharp inequality was already proved by Hao-Chung Cheng and Po-Chieh Liu in [*Sharp Tilting Inequalities*, Proposition 5, equation (13)](https://arxiv.org/pdf/2610.39598#page=4), [first posted 29 October 2026](https://arxiv.org/abs/2610.39598). Take their two matrices to be $X^{1+s},Y^{1+s}$ and $\alpha=1/(1+s)$, with $X=CAC,\ Y=CBC$. Since $X+Y=C^2$, their middle factor is $PBP$ on the support of $C$, with $P$ the support projection. As $PX=XP=X$, this compression leaves the trace unchanged. Their result therefore implies the original bound even for singular inputs. The arguments here were developed independently. No priority is claimed for the inequality.
+
 This note addresses [gondolf's question on MathOverflow](https://mathoverflow.net/questions/431996/a-matrix-inequality), indexed as [mo-431996 on Left to Solve](https://lefttosolve.com/p/mo-431996). The argument works for complex Hermitian matrices of any finite size.
 
 **Theorem.** Suppose $A,B,C\succeq0$ and $A+B=I$. Write $X=CAC$ and $Y=CBC$. For $0<s<1$,
