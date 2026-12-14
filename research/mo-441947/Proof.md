@@ -288,3 +288,15 @@ $$
 Both series use 18 terms with the coefficient of the remaining $(w^2)^{18}$ enclosed in $[0,0.04]$ for $w^2\le0.112$. No system-library evaluation of a transcendental function is needed for the verified bounds. The only ordinary floating-point optimization is a proposal for cuts, checked from scratch.
 
 The checks passed for the central equations, local Hessian (four leaves) and the global comparison (10,920 certified boxes, 95 discarded as infeasible, 58 delegated to the local argument, in the unsharded run). The exact number of subdivisions may vary with the heuristic. The procedures for the integration and interpolation bound continua, including arbitrarily close approaches to a repeated endpoint. Combining Sections 1–7 proves both the sharp supremum and the limit in the question.
+
+## 9. Integer interval replay
+
+A separate [integer verifier](./verify_exact.py) checks the continuous bounds of Sections 6 and 7 without the binary64 arithmetic assumptions of the C++ implementation. It also runs the rational centre computation from Section 5. In this directory run
+
+~~~sh
+python3 -B verify_exact.py
+~~~
+
+This uses the Python standard library. Each endpoint is stored as an integer in units of $2^{-112}$. Products and quotients round downwards and upwards by integer division. The Gauss nodes and weights are computed with integer square roots bracketing the exact radicals. The exponential divides by 128, bounds the degree-29 Taylor remainder by $2^{-104}$ for arguments of absolute value at most 1, then squares seven times. For arguments below $-80$ it can instead enclose the value between 0 and $2^{-80}$. The atanh sums use 31 terms and bound the coefficient of the remaining $(w^2)^{31}$ by 1 for $w^2\le1/4$. The local test uses 28 panels per half with the same $10^{-7}$ error allowance, checked by a rational comparison. The global quadrature uses the same derivative recurrence and a fresh set of outward bounds. The only nonrational input to the choice of cuts is the heuristic search, whose output is converted to dyadics and subjected to all the integer interval tests. The binary64 constant checks inherited from centre.py are superfluous to this replay.
+
+The full integer run passed all four local Hessian checks and the global comparison (22,145 calls including internal subdivision nodes, 10,920 certified leaves, 95 infeasible leaves and 58 local leaves). On this run the smallest certified corner difference was at least $35581162609191571450753\cdot2^{-112}>0$. This difference pertains to the off-centre comparison, which excludes the equality box. There is no uniform positive gap at the sharp value on the full parameter space.
