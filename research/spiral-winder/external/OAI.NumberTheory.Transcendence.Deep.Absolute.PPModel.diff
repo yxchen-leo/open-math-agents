@@ -1,0 +1,19 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPModel.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPModel.lean
+@@ -34,10 +34,15 @@
+ variable {p : ℕ} [Fact p.Prime] {J : Type*} [Category* J]
+     (X : J ⥤ SNC (Qpbar p)) (Y : Cell J) (i : ℤ)
+ 
++def logFamilyView {I : Type*} [Category* I] {S : LogSch} (G : J ⥤ I)
++    (F : I ⥤ LogFam S) (W : Cell J) (k : ℤ) :
++    (coeffs (G ⋙ F)).hcell W k ≃+ Piece.H G W k (LogFam.eval DiffSpace.derived F) :=
++  Piece.view G W k (coeffs F)
++
+ def snView :
+     (coeffs (X ⋙ snF p)).hcell Y i ≃+
+       Piece.H X Y i (Log (Qpbar p)) :=
+-  Piece.view X Y i (coeffs (snF p))
++  logFamilyView X (snF p) Y i
+ 
+ /-- De Rham class associated to a log de Rham cohomology class on pairs. -/
+ def snClass :

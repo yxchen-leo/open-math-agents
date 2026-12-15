@@ -1,0 +1,136 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Relative/Reflect.lean
+@@ -33,14 +33,24 @@
+     {Z : J ⥤ SchFT (Qpbar p)}
+     {M : J ⥤ SchFT A} {α : A →+* W p} {σ : A →+* Qpbar p}
+ 
++/-- The identity on cohomology, with the two presentations of the same
++cochain functor compared before specializing the log family. -/
++abbrev onCoeffs {S : LogSch} (F : J ⥤ LogFam S) (A : Cell J) (i : ℤ) :
++    (A.coh (LogFam.DR F)).H i → (LogFam.coeffs F).hcell A i := fun x => x
++
+ set_option maxHeartbeats 450000 in
+ lemma openClass_mapN (Y : Cell J) (i : ℤ) (x : (Y.map Z).HN i) :
+-    openClass Z Y i (Y.mapN Z i x) = (Y.map Z).fromN i x := by
+-  have h : openView Z Y i (Y.mapN Z i x) = Piece.pin Z Y i (Geo.N (Qpbar p)) x :=
+-    Piece.view_hpre Z Y i (LogFam.coeffs (LogFam.ofSFT (Sp (Qpbar p)))) x
+-  exact (openClass_apply Z Y i (Y.mapN Z i x)).trans
+-    (congrArg ((Y.map Z).fromN i) ((congrArg (Piece.pin Z Y i (Geo.N (Qpbar p))).symm h).trans
+-      ((Piece.pin Z Y i (Geo.N (Qpbar p))).symm_apply_apply x)))
++    openClass Z Y i (onCoeffs (openUnits Z) Y i (Y.mapN Z i x)) = (Y.map Z).fromN i x := by
++  have h : openView Z Y i (onCoeffs (openUnits Z) Y i (Y.mapN Z i x)) =
++      Piece.pin Z Y i (Geo.N (Qpbar p)) x := rfl
++  rw [openClass_apply, h, AddEquiv.symm_apply_apply]
++
++private lemma onCoeffs_wrapped {B C : Type} [CommRing B] [CommRing C]
++    {T : LogSch} {D : J ⥤ SchFT B} {F : J ⥤ LogFam T} {s : T.X ⟶ Sp C}
++    {τ : B →+* C} {f : spaceOf F ⟶ plain D} {m : ℕ}
++    (hf : Over D F s τ f) (r : Ready F m) (Y : Cell J) (i : ℤ) (a : (u D m).hcell Y i) :
++    onCoeffs F Y i (ChartModel.wrapped hf r Y i a) =
++      (hf.pullD r).hcell Y i a := rfl
+ 
+ variable {j : spaceOf (fam Z) ⟶ plain M}
+   (h : SchemeU.Over M (fam Z) (ident _) σ j) (e : generify α = σ)
+@@ -53,11 +63,11 @@
+ 
+ lemma agrees {m : ℕ} (r : Ready (fam Z) m) (Y : Cell J) (i : ℤ)
+     (y : (u M m).hcell Y i) :
+-    (overModel h e).Agrees (permits_units Z) m (ChartModel.wrapped h r Y i y) y := by
++    (overModel h e).Agrees (permits_units Z) m (onCoeffs (openUnits Z) Y i (ChartModel.wrapped h r Y i y)) y := by
+   subst σ
+-  change Matches (permits_units Z) (ChartModel.wrapped h r Y i y)
++  change Matches (permits_units Z) (onCoeffs (openUnits Z) Y i (ChartModel.wrapped h r Y i y))
+     (((overModel h rfl).gen m).hcell Y i y)
+-  erw [ChartModel.wrapped_apply, Over.pullD, CDGACoeffs.Map.hcell_post]
++  erw [onCoeffs_wrapped, Over.pullD, CDGACoeffs.Map.hcell_post]
+   exact Matches.full (permits_units Z) (r.level (ident _)) _
+ 
+ set_option maxHeartbeats 1200000 in
+@@ -69,9 +79,9 @@
+     {Y : Cell J} {i : ℤ} {x : (Y.map Z).HN i} {y : (u M m).hcell Y i}
+     (hx : Y.mapN Z i x = ChartModel.wrapped h r Y i y) :
+     Ticket pp m hl ((Y.map Z).fromN i x) y := by
+-  have ht : Ticket pp m hl (openClass Z Y i (ChartModel.wrapped h r Y i y)) y :=
++  have ht : Ticket pp m hl (openClass Z Y i (onCoeffs (openUnits Z) Y i (ChartModel.wrapped h r Y i y))) y :=
+     pp.ticket (m := toLog j) hs hp sq hl (agrees h e r Y i y)
+-  have he := (openClass_mapN Y i x).symm.trans (congrArg (openClass Z Y i) hx)
++  have he := (openClass_mapN Y i x).symm.trans (congrArg (fun a => openClass Z Y i (onCoeffs (openUnits Z) Y i a)) hx)
+   exact he.symm ▸ ht
+ 
+ end
+@@ -148,6 +158,57 @@
+   simp only [OverCenter.eval, ValBase.evalAlong, q.charting g]
+   rfl
+ 
++private lemma lens_eval (y : D.H m) :
++    (q.lens g d).eval D m n y =
++      ((q.overCenter D g).eval (Lens.cut m) n).hcell S.markCell S.r y := by
++  rw [q.evaluate D g]
++  rfl
++
++private lemma period_same {J : Type} [SmallCategory J] {G H : J ⥤ PairScheme}
++    [Admissible p G] [Admissible p H] (h : G = H)
++    (u : ValBase G (O p)) (v : ValBase H (O p)) (uv : HEq u v) (Y : Cell J) (i : ℤ)
++    (a : Periods p (Lens.cut m) G (O p) Y i) (b : Periods p (Lens.cut m) H (O p) Y i)
++    (ab : HEq a b) :
++    HEq (PM.period p (Lens.cut m) n u Y i a) (PM.period p (Lens.cut m) n v Y i b) := by
++  subst H
++  rw [eq_of_heq uv, eq_of_heq ab]
++
++private lemma base_heq :
++    HEq (q.lens g d).base ((baseO p).reindex q.fiber) := HEq.rfl
++
++private lemma diagram_map (L : Lens S p d) (t : L.tensors m) :
++    L.diagram m t = L.diagramEt.toLinearMap.baseChange (L.coeff m ⊤) t := by
++  rw [Lens.diagram, ← LinearEquiv.coe_toLinearMap, LinearEquiv.coe_baseChange]
++
++private abbrev pieceMap {J : Type} [SmallCategory J]
++    {B : Type} [CommRing B] (R : Type) [CommRing R] [FontaineBase p R]
++    (Y : Cell J) (i : ℤ) (X : J ⥤ SchFT B) :=
++  (Y.mapETZX X (SFT.forget _) p i).toLinearMap.baseChange (PD p R m ⊤)
++
++private lemma diagram_raw (L : Lens S p d) (t : L.tensors m) :
++    HEq (L.diagram m t) (pieceMap (p := p) m L.R S.markCell S.r L.fiber t) := by
++  rw [diagram_map]
++  exact HEq.rfl
++
++private lemma piece_raw {J : Type} [SmallCategory J]
++    (Y : Cell J) (i : ℤ) (X : J ⥤ SchFT (Qpbar p)) (t) :
++    pieceMap (p := p) m (O p) Y i X t = toPiece Y i X m t := rfl
++
++private lemma diagram_heq (t : (q.lens g d).tensors m) :
++    HEq ((q.lens g d).diagram m t) (toPiece S.markCell S.r q.fiber m t) := by
++  have h := diagram_raw m (q.lens g d) t
++  exact h.trans (heq_of_eq (piece_raw m S.markCell S.r q.fiber t))
++
++private lemma lens_period (t : (q.lens g d).tensors m) :
++    (q.lens g d).period m n t =
++      PM.period p (.fine m) n ((baseO p).reindex q.fiber) S.markCell S.r
++        (toPiece S.markCell S.r q.fiber m t) := by
++  rw [Lens.period_apply]
++  have ge : (q.lens g d).pair = q.fiber ⋙ arith p := rfl
++  have uv := q.base_heq (d := d) g
++  have ab := q.diagram_heq (d := d) g m t
++  exact eq_of_heq (period_same (p := p) m n ge _ _ uv S.markCell S.r _ _ ab)
++
+ end ClosedPt
+ 
+ lemma basin_reflects [Primitive.{0, 0}] (pp : PP) [pp.Model] (m : ℕ)
+@@ -155,13 +216,11 @@
+     (basin K D m).Reflects pp b := by
+   intro q g y
+   obtain ⟨t, e, a⟩ := q.getTicket D g pp b y
+-  rw [e]
+-  congr 1
++  refine Eq.trans ?_ e.symm
++  refine congrArg (PP.pay m) ?_
+   apply ((q.planet g).sound m (belt_sub d (q.mem g))).ext
+   intro n
+-  rw [basin_period]
+-  have w := a n
+-  rw [q.evaluate D g] at w
+-  exact w.symm
++  refine (basin_period (m := m) D (q.planet g) (belt_sub d (q.mem g)) n y).trans ?_
++  exact (q.lens_eval D g m n y).trans ((a n).symm.trans (q.lens_period g m n t).symm)
+ 
+ end OAI.NumberTheory.Transcendence.Deep.Rel

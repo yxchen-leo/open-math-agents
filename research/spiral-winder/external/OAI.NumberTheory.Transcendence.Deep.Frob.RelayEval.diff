@@ -1,0 +1,35 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Frob/RelayEval.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Frob/RelayEval.lean
+@@ -398,14 +398,17 @@
+     (hd : Good D) (α : R →+* W p)
+     (c : SFT.CartNat (Sp.map (generify α)) X D)
+ 
++/-- The identity on cohomology, with the two presentations of the same
++cochain functor compared before specializing the log family. -/
++abbrev onCoeffs {S : LogSch} (F : J ⥤ LogFam S) (A : Cell J) (i : ℤ) :
++    (A.coh (LogFam.DR F)).H i → (LogFam.coeffs F).hcell A i := fun x => x
++
+ set_option maxHeartbeats 450000 in
+ lemma fromN_eq_open (x : (A.map X).HN i) :
+-    (A.map X).fromN i x = openClass X A i (A.mapN X i x) := by
+-  have h : openView X A i (A.mapN X i x) = Piece.pin X A i (Geo.N (Qpbar p)) x :=
+-    Piece.view_hpre X A i (LogFam.coeffs (LogFam.ofSFT (Sp (Qpbar p)))) x
+-  exact ((openClass_apply X A i (A.mapN X i x)).trans
+-    (congrArg ((A.map X).fromN i) ((congrArg (Piece.pin X A i (Geo.N (Qpbar p))).symm h).trans
+-      ((Piece.pin X A i (Geo.N (Qpbar p))).symm_apply_apply x)))).symm
++    (A.map X).fromN i x = openClass X A i (onCoeffs (openUnits X) A i (A.mapN X i x)) := by
++  have h : openView X A i (onCoeffs (openUnits X) A i (A.mapN X i x)) =
++      Piece.pin X A i (Geo.N (Qpbar p)) x := rfl
++  rw [openClass_apply, h, AddEquiv.symm_apply_apply]
+ 
+ lemma overModel : OverModel (F := openUnits X) (chart D) α c.units.total := by
+   intro j
+@@ -424,7 +427,7 @@
+   overModel α c
+ 
+ lemma Supplies.agrees {L : ℕ∞} {x : H D A i} {a : (source D L).hcell A i} (ha : Supplies x a) :
+-    (overModel α c).Agrees (permits_units X) L (pullH c A i x) a :=
++    (overModel α c).Agrees (permits_units X) L (onCoeffs (openUnits X) A i (pullH c A i x)) a :=
+   (ha.map le_rfl c.units).symm
+ 
+ variable (pp : PP) [pp.Model]

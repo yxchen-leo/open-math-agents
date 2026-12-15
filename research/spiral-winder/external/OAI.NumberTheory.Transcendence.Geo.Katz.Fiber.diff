@@ -1,0 +1,100 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Geo/Katz/Fiber.lean
+@@ -73,15 +73,91 @@
+ attribute [local irreducible]
+   CxSh.sectionCx CxSh.god CxSh.Arrow.rg CxSh.Hom.rg
+ 
+-set_option maxHeartbeats 800000 in
++private lemma cohomology_compare.{z} {P Q P' Q' : Jᵒᵖ ⥤ Cx.{z}} (A : Cell J) (n : ℤ)
++    (e : P = P') (e' : Q = Q') (f : Cx.NatX P Q) (g : Cx.NatX P' Q')
++    (h : HEq f g) (x : (A.coh P).H n) (y : (A.coh P').H n) (hy : HEq x y) :
++    HEq ((A.cohNat f).H n x) ((A.cohNat g).H n y) := by
++  subst P'
++  subst Q'
++  have hf := eq_of_heq h
++  subst g
++  exact heq_of_eq (congrArg ((A.cohNat f).H n) (eq_of_heq hy))
++
++private lemma alg_eq : (coeffs (alg Y)).Rsections = Y.op ⋙ N K :=
++    (DR_eq (alg Y)).symm.trans (DiffSpace.derived.eval_reindex (naiveSpaces K) Y)
++
++private lemma hol_eq : (fc κ Y).cx.Rsections = Y.op ⋙ Hol κ :=
++    (DiffSpace.deRham.hyper_eval (Y ⋙ holSpaces κ)).symm.trans
++      (DiffSpace.derived.eval_reindex (holSpaces κ) Y)
++
++private lemma rg_transport {S T : Sites J} {D D' : Coeffs S} {E E' : Coeffs T}
++    (d : D = D') (e : E = E') (f : D.Arrow E) (g : D'.Arrow E')
++    (h : HEq f g) : HEq f.rg g.rg := by
++  subst D'
++  subst E'
++  exact heq_of_eq (congrArg (fun a : D.Arrow E => a.rg) (eq_of_heq h))
++
++private lemma compatible_rg :
++    HEq (arrow κ Y).cx.rg
++      (DiffSpace.deRham.nat (Functor.whiskerLeft Y (compareSpaces κ))).rg := by
++  have d : (forms (alg Y)).cx = DiffSpace.deRham.coeffs (Y ⋙ naiveSpaces K) := rfl
++  have e : (fc κ Y).cx = DiffSpace.deRham.coeffs (Y ⋙ holSpaces κ) := rfl
++  have h : HEq (arrow κ Y).cx
++      (DiffSpace.deRham.nat (Functor.whiskerLeft Y (compareSpaces κ))) := HEq.rfl
++  exact rg_transport d e _ _ h
++
++private lemma rg_hyper (S : DiffSpace.SheafTheory) {U V : J ⥤ DiffSpace} (η : U ⟶ V) :
++    HEq (S.nat η).rg (S.hyper.nat η) := HEq.rfl
++
++private lemma nat_pre {I : Type*} [Category* I] (Z : J ⥤ I)
++    (S : DiffSpace.Theory) {U V : I ⥤ DiffSpace} (η : U ⟶ V) :
++    HEq (S.nat (Functor.whiskerLeft Z η)) ((S.nat η).whisker Z.op) := HEq.rfl
++
++private lemma arrow_heq : HEq (arrow κ Y).cx.rg ((NtoHol κ).whisker Y.op) :=
++  (compatible_rg κ Y).trans ((rg_hyper DiffSpace.deRham
++    (Functor.whiskerLeft Y (compareSpaces κ))).trans
++      (nat_pre Y DiffSpace.derived (compareSpaces κ)))
++
++private lemma coefficient (x : hcell (alg Y) W i) : HEq (hcoeff (alg Y) (LogSch.spScalars K) W i x) x := HEq.rfl
++
++private lemma compare_overlap (x : hcell (alg Y) W i) :
++    HEq (compare κ Y W i x) ((W.cohNat ((NtoHol κ).whisker Y.op)).H i x) := by
++  letI := (ac Y).scalar
++  have eqn := cohomology_compare W i (alg_eq Y) (hol_eq κ Y) (arrow κ Y).cx.rg
++    ((NtoHol κ).whisker Y.op) (arrow_heq κ Y)
++    (hcoeff (alg Y) (LogSch.spScalars K) W i x) x (coefficient Y W i x)
++  exact (heq_of_eq (compare_apply κ Y W i x)).trans eqn
++
++private lemma scalar_rg {X : J ⥤ DiffSpace} (s : DiffSpace.Scalars X ℂ) :
++    HEq s.over.constMap.single.rg s.augment := HEq.rfl
++
++private lemma scalar_pre {I : Type*} [Category* I] (Z : J ⥤ I)
++    {X : I ⥤ DiffSpace} (s : DiffSpace.Scalars X ℂ) :
++    HEq (s.reindex Z).augment (s.augment.whisker Z.op) := HEq.rfl
++
++private lemma constant_heq :
++    HEq (c κ Y).single.rg
++      (((holScalars κ).reindex Y).over.constMap.single.rg) := HEq.rfl
++
++private lemma augment_cast :
++    HEq (c κ Y).single.rg ((toHol κ).whisker Y.op) :=
++  (constant_heq κ Y).trans ((scalar_rg ((holScalars κ).reindex Y)).trans
++    ((scalar_pre Y (holScalars κ)).trans
++      (show HEq ((holScalars κ).augment.whisker Y.op) ((toHol κ).whisker Y.op) from HEq.rfl)))
++
++private lemma betti_overlap (z : W.HSh (an κ Y) ℂ i) :
++    HEq (betti κ Y W i z) ((W.cohNat ((toHol κ).whisker Y.op)).H i z) := by
++  have h := DFunLike.congr_fun (Coeffs.Hom.hcell_arrow (c κ Y).single W i) z
++  have t := cohomology_compare W i rfl (hol_eq κ Y) (c κ Y).single.rg
++    ((toHol κ).whisker Y.op) (augment_cast κ Y) z z HEq.rfl
++  exact (heq_of_eq h).trans t
++
+ private lemma bridge (x : hcell (alg Y) W i) (z : W.HSh (an κ Y) ℂ i)
+     (h : compare κ Y W i x = betti κ Y W i z) :
+     (W.cohNat ((NtoHol κ).whisker Y.op)).H i x =
+-      (W.cohNat ((toHol κ).whisker Y.op)).H i z := by
+-  have ex : compare κ Y W i x = (W.cohNat ((NtoHol κ).whisker Y.op)).H i x := rfl
+-  have ez : betti κ Y W i z = (W.cohNat ((toHol κ).whisker Y.op)).H i z :=
+-    (DFunLike.congr_fun (Coeffs.Hom.hcell_arrow (c κ Y).single W i) z).trans rfl
+-  exact ex.symm.trans (h.trans ez)
++      (W.cohNat ((toHol κ).whisker Y.op)).H i z :=
++  eq_of_heq ((compare_overlap κ Y W i x).symm.trans
++    ((heq_of_eq h).trans (betti_overlap κ Y W i z)))
+ 
+ attribute [local irreducible] compare betti toHol
+ 

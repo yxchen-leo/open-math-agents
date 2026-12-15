@@ -1,0 +1,97 @@
+## mo-116925
+identical: OMA.S_mo_116925.lineThrough
+identical: OMA.S_mo_116925.circleThrough
+identical: OMA.S_mo_116925.spiral
+identical: OMA.S_mo_116925.IsDrawn
+identical: OMA.S_mo_116925.Constructible
+identical: OMA.S_mo_116925.Constructible.zero
+identical: OMA.S_mo_116925.Constructible.one
+identical: OMA.S_mo_116925.Constructible.inter
+identical: OMA.S_mo_116925.Constructible.spiral_inter
+identical: type of OMA.S_mo_116925.main = body of OMA.S_mo_116925.Target
+
+## mo-506172
+identical: OMA.S_mo_506172.lineThrough
+identical: OMA.S_mo_506172.circleThrough
+identical: OMA.S_mo_506172.winderCurve
+identical: OMA.S_mo_506172.IsDrawn
+identical: OMA.S_mo_506172.Constructible
+identical: OMA.S_mo_506172.Constructible.zero
+identical: OMA.S_mo_506172.Constructible.one
+identical: OMA.S_mo_506172.Constructible.inter
+identical: type of OMA.S_mo_506172.main = body of OMA.S_mo_506172.Target
+
+## mo-488066
+identical: OMA.S_mo_488066.lineThrough
+identical: OMA.S_mo_488066.circleThrough
+identical: OMA.S_mo_488066.quadratrix
+identical: OMA.S_mo_488066.IsDrawn
+identical: OMA.S_mo_488066.Constructible
+identical: OMA.S_mo_488066.Constructible.zero
+identical: OMA.S_mo_488066.Constructible.one
+identical: OMA.S_mo_488066.Constructible.inter
+identical: OMA.S_mo_488066.Constructible.quadratrix_inter
+inlined closed proof: OMA.S_mo_488066.Target._proof_1 : Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+identical: type of OMA.S_mo_488066.main = body of OMA.S_mo_488066.Target
+
+## oeis-a225053
+stripping macro scopes from binder names in body of OMA.S_oeis_a225053.tower
+identical: OMA.S_oeis_a225053.tower
+identical: type of OMA.S_oeis_a225053.main = body of OMA.S_oeis_a225053.Target
+
+## oeis-a225064
+identical: OMA.S_oeis_a225064.tower
+identical: OMA.S_oeis_a225064.fracTower
+identical: OMA.S_oeis_a225064.digit
+identical: type of OMA.S_oeis_a225064.main = body of OMA.S_oeis_a225064.Target
+
+## mo-140261
+stripping macro scopes from binder names in body of OMA.S_mo_140261.f
+identical: OMA.S_mo_140261.f
+identical: type of OMA.S_mo_140261.main = body of OMA.S_mo_140261.Target
+
+## oeis-a073226
+inlined closed proof: OMA.S_oeis_a073226.Target._proof_1 : CharZero.{0} Real (AddCommMonoidWithOne.toAddMonoidWithOne.{0} Real (NonAssocSemiring.toAddCommMonoidWithOne.{0} Real (Semiring.toNonAssocSemiring.{0} Real (Ring.toSemiring.{0} Real (DivisionRing.toRing.{0} Real Real.instDivisionRing)))))
+identical: type of OMA.S_oeis_a073226.main = body of OMA.S_oeis_a073226.Target
+
+## oeis-a073227
+inlined closed proof: OMA.S_oeis_a073226.Target._proof_1 : CharZero.{0} Real (AddCommMonoidWithOne.toAddMonoidWithOne.{0} Real (NonAssocSemiring.toAddCommMonoidWithOne.{0} Real (Semiring.toNonAssocSemiring.{0} Real (Ring.toSemiring.{0} Real (DivisionRing.toRing.{0} Real Real.instDivisionRing)))))
+identical: type of OMA.S_oeis_a073227.main = body of OMA.S_oeis_a073227.Target
+
+## oeis-a159825
+identical: OMA.S_oeis_a159825.cf
+identical: type of OMA.S_oeis_a159825.main = body of OMA.S_oeis_a159825.Target
+
+## mo-363011
+inlined closed proof: OMA.S_mo_140261.f._proof_1 : Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+identical: type of OMA.S_mo_363011.main = body of OMA.S_mo_363011.Target
+
+## oeis-a194348
+identical: OMA.S_oeis_a194348.x
+inlined closed proof: OMA.S_oeis_a073226.Target._proof_1 : CharZero.{0} Real (AddCommMonoidWithOne.toAddMonoidWithOne.{0} Real (NonAssocSemiring.toAddCommMonoidWithOne.{0} Real (Semiring.toNonAssocSemiring.{0} Real (Ring.toSemiring.{0} Real (DivisionRing.toRing.{0} Real Real.instDivisionRing)))))
+identical: type of OMA.S_oeis_a194348.main = body of OMA.S_oeis_a194348.Target
+
+## oeis-a193178
+identical: OMA.S_oeis_a193178.x
+inlined closed proof: OMA.S_oeis_a073226.Target._proof_1 : CharZero.{0} Real (AddCommMonoidWithOne.toAddMonoidWithOne.{0} Real (NonAssocSemiring.toAddCommMonoidWithOne.{0} Real (Semiring.toNonAssocSemiring.{0} Real (Ring.toSemiring.{0} Real (DivisionRing.toRing.{0} Real Real.instDivisionRing)))))
+identical: type of OMA.S_oeis_a193178.main = body of OMA.S_oeis_a193178.Target
+
+## oeis-a220781
+inlined closed proof: OMA.S_mo_140261.f._proof_1 : Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+inlined closed proof: OMA.S_oeis_a073226.Target._proof_1 : CharZero.{0} Real (AddCommMonoidWithOne.toAddMonoidWithOne.{0} Real (NonAssocSemiring.toAddCommMonoidWithOne.{0} Real (Semiring.toNonAssocSemiring.{0} Real (Ring.toSemiring.{0} Real (DivisionRing.toRing.{0} Real Real.instDivisionRing)))))
+identical: type of OMA.S_oeis_a220781.main = body of OMA.S_oeis_a220781.Target
+
+## mo-409244
+inlined closed proof: OMA.S_mo_140261.f._proof_1 : Nat.AtLeastTwo (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))
+identical: type of OMA.S_mo_409244.main = body of OMA.S_mo_409244.Target
+
+## mo-438294
+identical: type of OMA.S_mo_438294.main = body of OMA.S_mo_438294.Target
+
+## mo-94626
+identical: type of OMA.S_mo_94626.main = body of OMA.S_mo_94626.Target
+
+## mo-393261
+identical helper definition: _private.ReferenceTowers.0.OMA.S_mo_393261.LogarithmsConjecture = OMA.S_mo_393261.LogarithmsConjecture
+identical: type of OMA.S_mo_393261.main = body of OMA.S_mo_393261.Target
+

@@ -1,0 +1,74 @@
+--- a/lean/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean
++++ b/lean/OAI/NumberTheory/Transcendence/MumfordTate/M/MarkMarkerSpread.lean
+@@ -94,6 +94,21 @@
+   exact (NcfLine.Cart.chartPull_factor b c _ ub b.aff w.aff c.aff W i x).trans
+     (NcfLine.Cart.chartPull_factor a c _ ua a.aff v.aff c.aff W i x).symm
+ 
++omit [CohFacts] [NcfFacts] in
++private lemma basis_agrees {p : Nat.Primes} {g : R →+* ℤ_[p.val]}
++    {D : NcfLine J ι ℤ_[p.val]} {E : NcfLine J ι ℚ_[p.val]}
++    (a : C'.Cart f C) (b : D.Cart g C)
++    {u : R →+* ℚ_[p.val]} (c : E.Cart u C)
++    (ua : (algebraMap ℚ ℚ_[p.val]).comp f = u)
++    (ub : (algebraMap ℤ_[p.val] ℚ_[p.val]).comp g = u)
++    (e : Module.Basis I ℚ[X] (C'.chartH C'.aff W i))
++    (e' : Module.Basis I ℤ_[p.val][X] (D.chartH D.aff W i))
++    (h : ∀ j, ∃ z : ℤ, z ≠ 0 ∧ ∃ x, a.chartPull a.aff W i x = z • e j ∧
++      b.chartPull b.aff W i x = z • e' j) :
++    ∀ j, (c.factor b _ ub).chartPull (c.factor b _ ub).aff W i (e' j) =
++      (c.factor a _ ua).chartPull (c.factor a _ ua).aff W i (e j) :=
++  fun j => agrees a b c ua ub (h j)
++
+ variable [CenterExcision]
+ 
+ omit [CohFacts] in
+@@ -118,6 +133,24 @@
+ 
+ end
+ 
++private lemma compatible [NcfFacts] [CenterExcision] {S : Stage} {I : Type} [Fintype I]
++    (e : S.C.AffBasis S.r I) (p : Nat.Primes)
++    {R : Type} [CommRing R] {f : R →+* ℚ} {g : R →+* ℤ_[p.val]} {u : R →+* ℚ_[p.val]}
++    {C : NcfLine (Cube (Fin S.n)) S.ι R} (b₀ : C.Beacon S.r)
++    (a : S.C.Cart f C) (ha : a.beacon b₀ = S.beacon)
++    {D : NcfLine (Cube (Fin S.n)) S.ι ℤ_[p.val]} (b : D.Cart g C)
++    {E : NcfLine (Cube (Fin S.n)) S.ι ℚ_[p.val]} (c : E.Cart u C)
++    (ea : (algebraMap ℚ ℚ_[p.val]).comp f = u)
++    (eb : (algebraMap ℤ_[p.val] ℚ_[p.val]).comp g = u)
++    (ua : D.UniformChart D.aff (Cube.baseCell (Fin S.n))) (ui : D.UniformChart D.inv (Cube.baseCell (Fin S.n)))
++    (e' : D.AffBasis S.r I)
++    (he : ∀ j, ∃ z : ℤ, z ≠ 0 ∧ ∃ x, a.chartPull a.aff (Cube.baseCell (Fin S.n)) S.r x = z • e j ∧
++      b.chartPull b.aff (Cube.baseCell (Fin S.n)) S.r x = z • e' j) :
++    Nonempty (S.Modelℓ p.val e) := by
++  refine exists_modelℓ e p (b.beacon b₀) ua ui e'
++    (c.factor a _ ea) (c.factor b _ eb) ?_ (basis_agrees (W := (Cube.baseCell (Fin S.n))) (i := S.r) a b c ea eb e e' he)
++  rw [← ha, NcfLine.Cart.beacon_factor, NcfLine.Cart.beacon_factor]
++
+ theorem assemblyStep [NcfFacts] [CohFacts] [CenterExcision] [BeaconSpread] :
+     MarkerSpread := by
+   constructor
+@@ -127,17 +160,16 @@
+   filter_upwards [spread_chart N hN a a.aff e, spread_chart N hN a a.inv k,
+     eventually_isUnit hN] with p h₁ h₂ hp
+   let g : R →+* ℤ_[p.val] := IsLocalization.Away.lift N (show IsUnit ((Int.castRingHom _) N) from hp)
+-  let D := C.baseChange g
+-  let b := C.cart g
+-  obtain ⟨ua,e',he⟩ := h₁ g D b D.aff b.aff
+-  obtain ⟨ui,_⟩ := h₂ g D b D.inv b.inv
+   let u := (algebraMap ℚ ℚ_[p.val]).comp f
+-  let c := C.cart u
+   have ub : (algebraMap ℤ_[p.val] ℚ_[p.val]).comp g = u :=
+     IsLocalization.ringHom_ext (.powers N) (Subsingleton.elim _ _)
+-  refine exists_modelℓ e p (b.beacon b₀) ua ui e'
+-    (c.factor a _ rfl) (c.factor b _ ub) ?_ (fun j => agrees a b c rfl ub (he j))
+-  rw [← ha, NcfLine.Cart.beacon_factor, NcfLine.Cart.beacon_factor]
++  have make (D : NcfLine (Cube (Fin S.n)) S.ι ℤ_[p.val]) (b : D.Cart g C)
++      (E : NcfLine (Cube (Fin S.n)) S.ι ℚ_[p.val]) (c : E.Cart u C) :
++      Nonempty (S.Modelℓ p.val e) := by
++    obtain ⟨ua,e',he⟩ := h₁ g D b D.aff b.aff
++    obtain ⟨ui,_⟩ := h₂ g D b D.inv b.inv
++    exact compatible e p b₀ a ha b c rfl ub ua ui e' he
++  exact make _ (C.cart g) _ (C.cart u)
+ 
+ end MarkerSpread
+ end OAI.NumberTheory.Transcendence.MumfordTate.M

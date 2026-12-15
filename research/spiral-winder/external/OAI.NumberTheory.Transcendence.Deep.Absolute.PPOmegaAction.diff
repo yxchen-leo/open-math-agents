@@ -1,0 +1,151 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPOmegaAction.lean
+@@ -62,23 +62,65 @@
+ abbrev ΩSeries := (Ωbc p).rg
+ abbrev ωAct := (aΩb p).rg
+ 
+-abbrev snTruncate := (truncC p).rg
++abbrev truncAsLog {J : Type*} [Category* J] {S : LogSch} (X : J ⥤ LogFam S)
++    {D : Sites J} {B : Coef D}
++    (t : Coef.Map (S := sites X) (fun _ => coeffs X) B) :
++    Series.Map (fun _ => LogFam.eval DiffSpace.derived X) B.rg :=
++  t.rg
++
++abbrev snTruncate := truncAsLog (snF p) (B := Ωbc p) (truncC p)
+ abbrev snBasicMap : (SSeries p).Map (ΩSeries p) := (basicC p).rg
+ 
++private lemma move_preserves {J : Type*} [Category* J] {p : ℕ} [Fact p.Prime]
++    {b : GQp p → J ⥤ J} {P P' : Series J} {Q : Series J} {a : Actions b P}
++    {a' : Actions b P'} {c : Actions b Q} {t : P.Map Q} {t' : P'.Map Q}
++    (h : Preserves a' c t') (e : P = P') (et : HEq t t')
++    (er : ∀ {L K : ℕ} (hu : (K : ℕ∞) ≤ L) (g : GQp p),
++         HEq (a.res hu g) (a'.res hu g))
++    (ec : ∀ L, HEq (a.cup L) (a'.cup L)) :
++    Preserves a c t := by
++  subst P'
++  have hte := eq_of_heq et
++  subst t'
++  constructor
++  · intro L K hu g
++    rw [eq_of_heq (er hu g)]
++    exact h.res hu g
++  · intro L
++    rw [eq_of_heq (ec L)]
++    exact h.cup L
++
++private lemma res_compatible {J : Type*} [Category* J] {S : LogSch}
++    (F : J ⥤ LogFam S) (G : J ⥤ J) {u : S ⟶ S} (f : DMap (G ⋙ F) F u) :
++    @HEq (Cx.NatX (LogFam.eval DiffSpace.derived F)
++      (G.op ⋙ LogFam.eval DiffSpace.derived F))
++      (f.eval DiffSpace.derived)
++      (Cx.NatX (coeffs F).Rsections (G.op ⋙ (coeffs F).Rsections))
++      (Coeffs.Arrow.rgOver G (A := coeffs F) (B := coeffs F) f.coeffArrow) :=
++  heq_of_eq f.dr_eq
++
++private lemma res_match {L K : ℕ} (hu : (K : ℕ∞) ≤ L) (g : GQp p) :
++    HEq ((logAct p).res hu g) ((aΩ p).rg.res hu g) :=
++  res_compatible (snF p) (snBC g) (snTwist g)
++
++private lemma cup_compatible {J : Type*} [Category* J] {S : LogSch} (F : J ⥤ LogFam S) :
++    HEq (LogFam.evalPairing DiffSpace.cup F) (forms F).cup.rg :=
++  heq_of_eq (DiffSpace.cup_eval (spaces F))
++
++private lemma cup_match (L : ℕ) :
++    HEq ((logAct p).cup L) ((aΩ p).rg.cup L) :=
++  cup_compatible (snF p)
++
++private lemma trunc_match {J : Type*} [Category* J] {S : LogSch} (X : J ⥤ LogFam S)
++    {D : Sites J} {B : Coef D}
++    (t : Coef.Map (S := sites X) (fun _ => coeffs X) B) :
++    HEq (truncAsLog X (B := B) t) t.rg := HEq.rfl
++
+ set_option maxHeartbeats 4000000 in
+-lemma trunc_preserves : Preserves (logAct p) (ωAct p) (snTruncate p) := by
+-  have h₀ := (truncC_maps p).preserves
+-  constructor
+-  · intro L K h g
+-    have e : (logAct p).res h g = (aΩ p).rg.res h g := (snTwist g).dr_eq
+-    exact (congrArg (fun u => ((snTruncate p K).whisker (snBC g).op).comp u) e).trans
+-      (h₀.res h g)
+-  · intro L X
+-    have e : ((logAct p).cup L).app X = ((aΩ p).rg.cup L).app X :=
+-      congrArg (fun q => q.app X) (DiffSpace.cup_eval (spaces (snF p)))
+-    change (((logAct p).cup L).app X).Maps _ _ _ _
+-    rw [e]
+-    exact h₀.cup L X
++lemma trunc_preserves : Preserves (logAct p) (ωAct p) (snTruncate p) :=
++  move_preserves (a := logAct p) (t := snTruncate p) (truncC_maps p).preserves
++    (funext fun _ => DR_eq (snF p))
++    (trunc_match (snF p) (B := Ωbc p) (truncC p)) (fun h g => res_match p h g) (cup_match p)
+ 
+ lemma basic_preserves : Preserves (sAct p) (ωAct p) (snBasicMap p) :=
+   (basicC_maps p).preserves
+@@ -88,12 +130,64 @@
+     ((T.toTrunc L).cdga.cxHom.arrow.rg).comp ((T.cdga.cx.cut L).ι.rg) = 0 := by
+   rw [Coeffs.Hom.rg_arrow, ← Coeffs.Hom.rg_comp, TrayCoeffs.toTrunc_cut, Coeffs.Hom.rg_zero]
+ 
++private lemma zero_comp_of_heq {J : Type*} [Category* J]
++    {A A' : J ⥤ Cx} {B B' : J ⥤ Cx} {C : J ⥤ Cx}
++    {f : Cx.NatX B C} {f' : Cx.NatX B' C}
++    {g : Cx.NatX A B} {g' : Cx.NatX A' B'}
++    (h : f'.comp g' = 0) (eA : A = A') (eB : B = B') (ef : HEq f f') (eg : HEq g g') :
++    f.comp g = 0 := by
++  subst A'
++  subst B'
++  rw [eq_of_heq ef, eq_of_heq eg]
++  exact h
++
++private lemma cut_family_eq {J : Type*} [Category* J] {S : LogSch} (X : J ⥤ LogFam S) (L : ℕ) :
++    LogFam.eval (DiffSpace.derivedF L) X = ((coeffs X).cut L).cx.Rsections :=
++  ((DiffSpace.formDegree L).sh.hyper_eval (spaces X)).trans
++    (congrArg Coeffs.Rsections
++      (show (DiffSpace.formDegree L).sh.coeffs (spaces X) = ((coeffs X).cut L).cx from rfl))
++
++private lemma hyper_on_diagram {J : Type*} [Category* J] {S T : DiffSpace.SheafTheory}
++    (u : S.Hom T) (X : J ⥤ DiffSpace) :
++    HEq (u.hyper.eval X) (u.hom.pre X).rg :=
++  heq_of_eq (u.hyper_eval X)
++
++private lemma same_rg {J : Type*} [Category* J] {V : Sites J} {C C' D : Coeffs V}
++    (f : C.Hom D) (g : C'.Hom D) (e : C = C') (h : HEq f g) : HEq f.rg g.rg := by
++  subst C'
++  rw [eq_of_heq h]
++
++private lemma cut_on_diagram {I J : Type*} [Category* I] [Category* J] {V : Sites I}
++    (C : Coeffs V) (X : J ⥤ I) (L : ℕ) :
++    HEq ((C.cut L).ι.pre X).rg ((C.pre X).cut L).ι.rg :=
++  same_rg _ _ rfl HEq.rfl
++
++private lemma cut_over_space {J : Type*} [Category* J] (T : DiffSpace.SheafTheory)
++    (X : J ⥤ DiffSpace) (L : ℕ) :
++    HEq ((T.cut L).ι.hyper.eval X) (((T.coeffs X).cut L).ι.rg) :=
++  (hyper_on_diagram (T.cut L).ι X).trans (cut_on_diagram T.data X L)
++
++private lemma cut_over_coeffs {J : Type*} [Category* J] {U V : Sites J}
++    (C : Coeffs.{0,0} U) (D : Coeffs.{0,0} V) (e : U = V) (h : HEq C D) (L : ℕ) :
++    HEq (C.cut L).ι.rg (D.cut L).ι.rg := by
++  subst V
++  rw [eq_of_heq h]
++
++private lemma inc_family_heq {J : Type*} [Category* J] {S : LogSch} (X : J ⥤ LogFam S) (L : ℕ) :
++    HEq (LogFam.evalMap (DiffSpace.incF L) X) ((coeffs X).cut L).ι.rg :=
++  (cut_over_space DiffSpace.deRham (spaces X) L).trans
++    (cut_over_coeffs (DiffSpace.deRham.coeffs (spaces X)) (coeffs X) rfl HEq.rfl L)
++
++private lemma trunc_family_heq {J : Type*} [Category* J] {S : LogSch} (X : J ⥤ LogFam S)
++    {D : Sites J} {B : Coef D} (t : Coef.Map (S := sites X) (fun _ => coeffs X) B) (L : ℕ) :
++    HEq (truncAsLog X (B := B) t L) (t.rg L) := HEq.rfl
++
+ set_option maxHeartbeats 4000000 in
+ lemma snTruncate_zero (L : ℕ) :
+-    (snTruncate p L).comp (Geo.Loginc (Qpbar p) L) = 0 := by
+-  have e : Geo.Loginc (Qpbar p) L = ((coeffs (snF p)).cut L).ι.rg :=
+-    (DiffSpace.formDegree (L : ℤ)).ι.hyper_eval (spaces (snF p))
+-  exact (congrArg (fun u => (snTruncate p L).comp u) e).trans (rg_toTrunc_cut (snOmega p) L)
++    (snTruncate p L).comp (Geo.Loginc (Qpbar p) L) = 0 :=
++  zero_comp_of_heq (rg_toTrunc_cut (snOmega p) L) (cut_family_eq (snF p) L)
++    (DR_eq (snF p)) (trunc_family_heq (snF p) (B := Ωbc p) (truncC p) L)
++    (inc_family_heq (snF p) L)
+ 
+ lemma snBasic_qiso [Tray.Poincare.{0}] (L : ℕ) : (snBasicMap p L).Qiso := by
+   have h : (snBasic p L).FQ :=

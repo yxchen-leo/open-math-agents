@@ -1,0 +1,150 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Frob/Evaluation.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Frob/Evaluation.lean
+@@ -312,12 +312,78 @@
+   rw [X.specialize.hpull_hcell, eval_specialize, eval_specialize]
+   exact X.allows.hpull_cev _ (a.safe_pdb _) g x
+ 
++omit [Tray.Poincare.{0}] in
++private lemma hpre_coeff.{z} {D E : Jᵒᵖ ⥤ Cx.{z}} (K : I ⥤ J)
++    (A : Cell I) (i : ℤ) (e : D = E)
++    (x : ((A.map K).coh D).H i) (y : ((A.map K).coh E).H i) (h : HEq x y) :
++    HEq (Cx.isoH (A.cohMapIso K D) i x) (Cx.isoH (A.cohMapIso K E) i y) := by
++  subst E
++  exact heq_of_eq (congrArg (Cx.isoH (A.cohMapIso K D) i) (eq_of_heq h))
++
++private lemma model_cev_eq (A : Cell J) (i : ℤ)
++    (x : (X.allows.crystal a.pdb).hcell A i) :
++    HEq (X.cev A i x) (X.allows.cev a.pdb (a.safe_pdb _) A i x) :=
++  HEq.rfl
++
++omit [Tray.Poincare.{0}] in
++private lemma hcell_coeff.{z} {D E D' E' : Jᵒᵖ ⥤ Cx.{z}} (A : Cell J) (i : ℤ)
++    (e : D = D') (e' : E = E') (f : Cx.NatX D E) (g : Cx.NatX D' E')
++    (h : HEq f g) (x : (A.coh D).H i) (y : (A.coh D').H i) (hy : HEq x y) :
++    HEq ((A.cohNat f).H i x) ((A.cohNat g).H i y) := by
++  subst D'
++  subst E'
++  have hf := eq_of_heq h
++  subst g
++  exact heq_of_eq (congrArg ((A.cohNat f).H i) (eq_of_heq hy))
++
++omit [Tray.Poincare.{0}] in
++private lemma rg_transport {S T : Sites J} {ϕ : T.Map S}
++    {D D' : CDGACoeffs S} {E E' : CDGACoeffs T}
++    (d : D = D') (e : E = E') (f : CDGACoeffs.Map ϕ D E)
++    (g : CDGACoeffs.Map ϕ D' E') (h : HEq f g) : HEq f.cx.rg g.cx.rg := by
++  subst D'
++  subst E'
++  exact heq_of_eq (congrArg (fun x : CDGACoeffs.Map ϕ D E => x.cx.rg) (eq_of_heq h))
++
++private lemma model_rg (u : a ⟶ b) (f : DMap F G u.hom)
++    : HEq f.dr
++      (Y.allows.map b.pdb X.allows a.pdb u.pdb f.allows (PLRingSh.Chart.fam_nat u.pull f)).cdga.cx.rg := by
++  let s := PLRingSh.Chart.fam_nat u.pull f
++  have e : HEq f.formsMap
++      (Y.allows.map b.pdb X.allows a.pdb u.pdb f.allows s).cdga := HEq.rfl
++  have h := rg_transport (Y.allows.tray_cdga b.pdb).symm
++    (X.allows.tray_cdga a.pdb).symm f.formsMap _ e
++  have w : HEq f.dr f.coeffArrow.rg :=
++    f.of_rg b.sec a.sec (fun _ _ _ _ m => HEq m f.coeffArrow.rg) HEq.rfl
++  exact w.trans h
++
++private lemma model_hcell (u : a ⟶ b) (f : DMap F G u.hom)
++    (x : (Y.allows.crystal b.pdb).hcell A i) :
++    HEq (f.hcell A i (Y.cev A i x))
++      ((Y.allows.map b.pdb X.allows a.pdb u.pdb f.allows (PLRingSh.Chart.fam_nat u.pull f)).hcell A i
++        (Y.allows.cev b.pdb (b.safe_pdb _) A i x)) := by
++  let s := PLRingSh.Chart.fam_nat u.pull f
++  let l := (Y.allows.map b.pdb X.allows a.pdb u.pdb f.allows s).cdga.cx
++  have d : DR G = (Y.allows.tray b.pdb).cdga.cx.Rsections :=
++    (DR_eq G).trans (congrArg (fun C : CDGACoeffs (sites G) => C.cx.Rsections)
++      (Y.allows.tray_cdga b.pdb).symm)
++  have e : DR F = (X.allows.tray a.pdb).cdga.cx.Rsections :=
++    (DR_eq F).trans (congrArg (fun C : CDGACoeffs (sites F) => C.cx.Rsections)
++      (X.allows.tray_cdga a.pdb).symm)
++  have h := model_rg X Y u f
++  exact hcell_coeff A i d e f.dr l.rg h _ _ (model_cev_eq Y A i x)
++
+ lemma hpre_eval (K : I ⥤ J) (A : Cell I) (x) :
+     hpre F K A i (X.eval _ i x) = (X.whisker K).eval A i (X.crystal.hpre K A i x) := by
+   obtain ⟨x, rfl⟩ := (X.specialize_bijective _ _).surjective x
+   rw [X.specialize.hpre_hcell, eval_specialize]
+   refine Eq.trans ?_ ((X.whisker K).eval_specialize ((X.allows.crystal a.pdb).hpre K A i x)).symm
+-  exact X.allows.hpre_cev _ (a.safe_pdb _) K A x
++  have e : DR F = (X.allows.tray a.pdb).cdga.cx.Rsections :=
++    (DR_eq F).trans (congrArg (fun C : CDGACoeffs (sites F) => C.cx.Rsections) (X.allows.tray_cdga a.pdb).symm)
++  have u := hpre_coeff K A i e _ _ (model_cev_eq X (A.map K) i x)
++  have v := heq_of_eq (X.allows.hpre_cev a.pdb (a.safe_pdb _) K A x)
++  have w := model_cev_eq (X.whisker K) A i ((X.allows.crystal a.pdb).hpre K A i x)
++  exact eq_of_heq (u.trans (v.trans w.symm))
+ 
+ lemma eval_nat (u : a ⟶ b) (f : DMap F G u.hom) (x) :
+     X.eval A i ((X.ofLift Y u f).crystal.hcell A i x) = f.hcell A i (Y.eval A i x) := by
+@@ -330,8 +396,10 @@
+       (Y.reduction.specialize_nat Y.allows X.reduction X.allows (le_refl ⊤) u.pdb
+         f.allows s _ (X.ofLift_pl Y u f)) x
+   rw [e, eval_specialize, eval_specialize]
+-  exact (Y.allows.cev_nat b.pdb (b.safe_pdb _) X.allows a.pdb (a.safe_pdb _)
+-    u.pdb f.allows s x).symm
++  have r := Y.allows.cev_nat b.pdb (b.safe_pdb _) X.allows a.pdb (a.safe_pdb _)
++    u.pdb f.allows s x
++  have q := model_hcell X Y u f x
++  exact eq_of_heq ((model_cev_eq X A i (g.hcell A i x)).trans ((heq_of_eq r.symm).trans q.symm))
+ 
+ section
+ 
+@@ -391,20 +459,43 @@
+ 
+ end
+ 
++omit [Tray.Poincare.{0}] in
++private lemma same_hcell {S : Sites J} {C D E : CDGACoeffs S}
++    (h : C = D) (k : C = E) (f : D.Arrow E)
++    (hf : HEq f (CDGACoeffs.Arrow.id C)) (A : Cell J) (i : ℤ) (x : D.hcell A i) :
++    HEq (f.hcell A i x) x := by
++  subst D
++  subst E
++  rw [eq_of_heq hf, CDGACoeffs.Arrow.hcell_id]
++  exact HEq.rfl
++
+ private lemma cev_bridge (x) :
+-    X.cev A i ((X.bridge d hf).hcell A i x) =
+-      X.allows.cev d (a.safe_pdb _) A i x := by
+-  refine Eq.trans (X.allows.cev_nat d (a.safe_pdb _) X.allows a.pdb (a.safe_pdb _)
+-    (d.map_of_zero a.pdb hf (.id _)) (dmap F).allows dmap_w x).symm ?_
+-  exact DFunLike.congr_fun (DMap.hcell_id (F := F) A i) _
+-
+-lemma eval_ofFine (x) :
+-    X.eval A i ((X.ofFine d hf).hcell A i x) =
+-      (X.allows.fineFull d hf (X.allows.tray d).at_top).hcell A i x := by
++    HEq (X.cev A i ((X.bridge d hf).hcell A i x))
++      (X.allows.cev d (a.safe_pdb _) A i x) := by
++  let y := X.allows.cev d (a.safe_pdb _) A i x
++  let m := X.allows.map d X.allows a.pdb (d.map_of_zero a.pdb hf (.id _)) (dmap F).allows dmap_w
++  have e := X.allows.cev_nat d (a.safe_pdb _) X.allows a.pdb (a.safe_pdb _)
++    (d.map_of_zero a.pdb hf (.id _)) (dmap F).allows dmap_w x
++  have h : HEq m.cdga.arrow (dmap F).formsMap.arrow := HEq.rfl
++  have g := same_hcell (X.allows.tray_cdga d).symm (X.allows.tray_cdga a.pdb).symm
++    m.cdga.arrow (h.trans (heq_of_eq (DMap.formsMap_id (X := F)))) A i y
++  have c := model_cev_eq X A i ((X.bridge d hf).hcell A i x)
++  exact c.trans ((heq_of_eq e.symm).trans g)
++
++private lemma eval_ofFine_heq (x) :
++    HEq (X.eval A i ((X.ofFine d hf).hcell A i x))
++      ((X.allows.fineFull d hf (X.allows.tray d).at_top).hcell A i x) := by
+   rw [← TrayCoeffs.Map.arrow_hcell, ← bridge_comp, TrayCoeffs.Arrow.hcell_comp_apply,
+     TrayCoeffs.Arrow.hcell_comp_apply, TrayCoeffs.Map.arrow_hcell,
+-    TrayCoeffs.Map.arrow_hcell, eval_specialize, cev_bridge]
+-  exact X.allows.cev_fine d (a.safe_pdb _) hf x
++    TrayCoeffs.Map.arrow_hcell, eval_specialize]
++  have h := X.cev_bridge d hf (A := A) (i := i) ((X.fst d hf).hcell A i x)
++  have g := X.allows.cev_fine d (a.safe_pdb _) hf (A := A) (i := i) x
++  exact h.trans (heq_of_eq g)
++
++lemma eval_ofFine (x) :
++    @Eq ((coeffs F).hcell A i) (X.eval A i ((X.ofFine d hf).hcell A i x))
++      ((X.allows.fineFull d hf (X.allows.tray d).at_top).hcell A i x) := by
++  exact eq_of_heq (X.eval_ofFine_heq d hf x)
+ 
+ end
+ 

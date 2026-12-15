@@ -1,0 +1,112 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/ComparisonProof.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/ComparisonProof.lean
+@@ -17,13 +17,42 @@
+ section
+ 
+ open Geo LogFam
++
++private lemma on_components {J : Type*} [Category* J] {F G U V : J ⥤ Cx}
++    (hf : F = U) (hg : G = V) (f : Cx.NatX F G) (g : Cx.NatX U V)
++    (h : ∀ j, HEq (f.app j) (g.app j)) : HEq f g := by
++  subst U
++  subst V
++  exact heq_of_eq (Cx.NatX.ext (fun j => eq_of_heq (h j)))
++
++private lemma zero_of_cast {J : Type*} [Category* J] {A B A' B' T : J ⥤ Cx}
++    (e : B' = B) (d : A' = A)
++    {f : Cx.NatX B T} {g : Cx.NatX A B} {u : Cx.NatX A' B'}
++    (hu : HEq u g) (h : f.comp g = 0) :
++    (Eq.mpr (congrArg (fun R => Cx.NatX R T) e) f).comp u = 0 := by
++  subst A'
++  subst B'
++  rw [eq_of_heq hu]
++  exact h
++
++private lemma hyper_filter {J : Type*} [Category* J]
++    (S : DiffSpace.SheafTheory) (Y : J ⥤ DiffSpace) (p : ℤ) :
++    ((S.coeffs Y).cut p).cx.Rsections = (S.cut p).sh.hyper.eval Y :=
++  ((S.cut p).sh.hyper_eval Y).symm
++
++private lemma hyper_inc {J : Type*} [Category* J]
++    (S : DiffSpace.SheafTheory) (Y : J ⥤ DiffSpace) (p : ℤ) :
++    HEq ((S.coeffs Y).cut p).ι.rg ((S.cut p).ι.hyper.eval Y) :=
++  on_components (hyper_filter S Y p) (S.hyper_eval Y).symm _ _ (fun _ => HEq.rfl)
+ 
+ private lemma cut_zero_hyper {J : Type*} [Category* J]
+     (S : DiffSpace.SheafTheory) (X : J ⥤ DiffSpace) {T : Jᵒᵖ ⥤ Cx} (d : ℤ)
+     (f : Cx.NatX (S.coeffs X).Rsections T)
+     (h : f.comp ((S.coeffs X).cut d).ι.rg = 0) :
+     (Eq.mpr (congrArg (fun R => Cx.NatX R T) (S.hyper_eval X)) f).comp
+-      ((S.cut d).ι.hyper.eval X) = 0 := h
++      ((S.cut d).ι.hyper.eval X) = 0 := by
++  exact zero_of_cast (S.hyper_eval X) (hyper_filter S X d).symm
++    (hyper_inc S X d).symm h
+ 
+ private lemma cut_zero_logFamily {J : Type*} [Category* J] {S : LogSch}
+     (X : J ⥤ LogFam S) {T : Jᵒᵖ ⥤ Cx} (d : ℤ)
+@@ -54,12 +83,26 @@
+   subst P'
+   rfl
+ 
++private lemma same_map {J : Type*} [Category* J] {P P' Q : Series.{0} J}
++    (e : P = P') (f : P'.Map Q) (g : P.Map Q) (h : HEq f g) :
++    Eq.mpr (congrArg (fun F : Series.{0} J => F.Map Q) e) f = g := by
++  subst P'
++  exact eq_of_heq h
++
++private lemma as_log_map {J : Type*} [Category* J] {S : LogSch} (X : J ⥤ LogFam S)
++    {D : Sites J} {B : Coef D}
++    (t : Coef.Map (S := sites X) (fun _ => coeffs X) B) :
++    HEq t.rg (truncAsLog X (B := B) t) := HEq.rfl
++
++private lemma logTruncate_eq (p : ℕ) [Fact p.Prime] :
++    logTruncate p = snTruncate p := by
++  exact same_map (logSeries_eq p) (truncC p).rg (snTruncate p)
++    (as_log_map (snF p) (B := Ωbc p) (truncC p))
++
+ private lemma logTruncate_zero (p : ℕ) [Fact p.Prime] (L : ℕ) :
+     (logTruncate p L).comp (Loginc (Qpbar p) L) = 0 := by
+-  change ((Eq.mpr (congrArg (fun F : Series.{0} (Sn p) => F.Map (ΩSeries p))
+-    (logSeries_eq p)) (snTruncate p)) L).comp (Loginc (Qpbar p) L) = 0
+-  rw [map_cast_apply (logSeries_eq p) (snTruncate p) L]
+-  exact cut_zero_log L (snTruncate p L) (cut_rg_zero (snOmega p) L)
++  rw [logTruncate_eq]
++  exact snTruncate_zero p L
+ 
+ end
+ 
+@@ -82,10 +125,10 @@
+ private lemma dr_heq {J : Type*} [Category* J] {S T : LogSch}
+     {X : J ⥤ LogFam S} {Y : J ⥤ LogFam T} {u : S ⟶ T} (f : LogFam.DMap X Y u) :
+     HEq f.dr f.coeffArrow.rg :=
+-  heq_of_eq f.dr_eq
++  on_components (LogFam.DR_eq Y) (LogFam.DR_eq X) f.dr f.coeffArrow.rg (fun _ => HEq.rfl)
+ 
+ private lemma cup_heq {J : Type*} [Category* J] {S : LogSch} (X : J ⥤ LogFam S) :
+-    HEq (LogFam.drCup X) (LogFam.forms X).cup.rg :=
++    HEq (LogFam.evalPairing DiffSpace.cup X) (LogFam.forms X).cup.rg :=
+   heq_of_eq (DiffSpace.cup_eval (LogFam.spaces X))
+ 
+ private lemma preserves_cast {q : ℕ} [Fact q.Prime]
+@@ -114,10 +157,8 @@
+ 
+ private lemma logTruncate_preserves (q : ℕ) [Fact q.Prime] :
+     Preserves (logAct q) (ωAct q) (logTruncate q) := by
+-  unfold logTruncate
+-  exact preserves_cast (a := logAct q) (a' := (aΩ q).rg) (b := ωAct q)
+-    (f := snTruncate q) (logSeries_eq q)
+-    (fun _ g => dr_heq (snTwist g)) (fun _ => cup_heq (snF q)) (truncC_maps q).preserves
++  rw [logTruncate_eq]
++  exact trunc_preserves q
+ 
+ lemma witness_good [RightOK] [Tray.Poincare.{0}] [Geo.LogComparison] (p : ℕ) [Fact p.Prime] :
+     Weave.Good (dAct p).ops (periodsOps p) (Witness p) := by
+@@ -187,7 +228,7 @@
+       map X Y i (logTruncate p L) (snView X Y i x) := by
+   have := congrArg (trayView X Y i (snBrutal p L)) h
+   rw [trayView_map, trayView_map] at this
+-  rw [logTruncate, pieceMap_cast X Y (logSeries_eq p) (snTruncate p)]
++  rw [logTruncate, pieceMap_cast X Y (logSeries_eq p) (truncC p).rg]
+   rw [snView_cast]
+   exact this
+ 

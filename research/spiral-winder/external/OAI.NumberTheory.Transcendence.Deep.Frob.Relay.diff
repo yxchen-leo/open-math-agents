@@ -1,0 +1,127 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Frob/Relay.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Frob/Relay.lean
+@@ -227,21 +227,81 @@
+ 
+ abbrev sourceMap := (chart D).UBmap _ le _ _ (chart_nat D f)
+ 
++private lemma hcell_coeff.{z} {D E D' E' : Jᵒᵖ ⥤ Cx.{z}} (A : Cell J) (i : ℤ)
++    (e : D = D') (e' : E = E') (f : Cx.NatX D E) (g : Cx.NatX D' E')
++    (h : HEq f g) (x : (A.coh D).H i) (y : (A.coh D').H i) (hy : HEq x y) :
++    HEq ((A.cohNat f).H i x) ((A.cohNat g).H i y) := by
++  subst D'
++  subst E'
++  have hf := eq_of_heq h
++  subst g
++  exact heq_of_eq (congrArg ((A.cohNat f).H i) (eq_of_heq hy))
++
++private lemma rg_transport {S T : Sites J} {ϕ : T.Map S}
++    {D D' : CDGACoeffs S} {E E' : CDGACoeffs T}
++    (d : D = D') (e : E = E') (f : CDGACoeffs.Map ϕ D E)
++    (g : CDGACoeffs.Map ϕ D' E') (h : HEq f g) : HEq f.cx.rg g.cx.rg := by
++  subst D'
++  subst E'
++  exact heq_of_eq (congrArg (fun x : CDGACoeffs.Map ϕ D E => x.cx.rg) (eq_of_heq h))
++
++private lemma source_rg :
++    HEq f.dr ((allows D).baseMap (allows E) σ f.allows (chart_nat D f)).cdga.cx.rg := by
++  have e : HEq f.formsMap ((allows D).baseMap (allows E) σ f.allows (chart_nat D f)).cdga :=
++    HEq.rfl
++  have h := rg_transport ((allows D).tray_cdga (PDBase.basic R)).symm
++    ((allows E).tray_cdga (PDBase.basic S)).symm f.formsMap _ e
++  have w : HEq f.dr f.coeffArrow.rg :=
++    f.of_rg (Int.castRingHom _) (Int.castRingHom _) (fun _ _ _ _ m => HEq m f.coeffArrow.rg) HEq.rfl
++  exact w.trans h
++
++private lemma source_hcell (x : H D A i) (y : (allows D).baseTray.hcell A i)
++    (hy : HEq x y) :
++    HEq (f.hcell A i x) (((allows D).baseMap (allows E) σ f.allows (chart_nat D f)).hcell A i y) := by
++  let m := (allows D).baseMap (allows E) σ f.allows (chart_nat D f)
++  have d : DR (Fam D) = (allows D).baseTray.cdga.cx.Rsections :=
++    (DR_eq _).trans (congrArg (fun C : CDGACoeffs (sites (Fam D)) => C.cx.Rsections)
++      ((allows D).tray_cdga _).symm)
++  have e : DR (Fam E) = (allows E).baseTray.cdga.cx.Rsections :=
++    (DR_eq _).trans (congrArg (fun C : CDGACoeffs (sites (Fam E)) => C.cx.Rsections)
++      ((allows E).tray_cdga _).symm)
++  exact hcell_coeff A i d e f.dr m.cdga.cx.rg (source_rg f) x y hy
++
++private abbrev asSource (D : J ⥤ SchFT R) (v : H D A i) : (allows D).baseTray.hcell A i := v
++
++private lemma asSource_heq (D : J ⥤ SchFT R) (v : H D A i) :
++    HEq v (asSource D v) :=
++  HEq.rfl
++
++private lemma supplies_iff (x : H D A i) (a : (source D L).hcell A i) :
++    Supplies x a ↔ ((allows D).basic L).hcell A i a =
++      ((allows D).baseTray.toTrunc L).hcell A i (asSource D x) :=
++  Iff.rfl
++
+ lemma Supplies.map (h : Supplies x a) :
+     Supplies (f.hcell A i x) ((sourceMap le f).hcell A i a) := by
+-  unfold Supplies sourceMap
++  rw [supplies_iff] at h ⊢
++  unfold sourceMap
+   rw [TrayCoeffs.Map.hcell_pre_post
+     ((allows D).basic_nat (allows E) le σ f.allows (chart_nat D f)).symm, h]
+-  exact (TrayCoeffs.Map.hcell_pre_post (TrayCoeffs.Map.truncMap_pre _ _).symm _).symm
++  let m := (allows D).baseMap (allows E) σ f.allows (chart_nat D f)
++  have e := TrayCoeffs.Map.hcell_pre_post (TrayCoeffs.Map.truncMap_pre m le).symm (asSource D x)
++  have q := source_hcell f x (asSource D x) (asSource_heq D x)
++  have g := eq_of_heq (q.symm.trans (asSource_heq E (f.hcell A i x)))
++  exact e.symm.trans (congrArg (((allows E).baseTray.toTrunc L').hcell A i) g)
+ 
+ abbrev sourceEval (D : J ⥤ SchFT R) :=
+   (allows D).basicFull (allows D).baseTray.at_top
+ 
+-lemma Supplies.eval {a : (source D ⊤).hcell A i} (h : Supplies x a) :
+-    (sourceEval D).hcell A i a = x := by
++private lemma supplied_source {a : (source D ⊤).hcell A i} (h : Supplies x a) :
++    (sourceEval D).hcell A i a = asSource D x := by
+   apply (((allows D).baseTray.toTrunc_isIso (allows D).baseTray.at_top).fq.bijective_hcell A i).injective
+   rw [← TrayCoeffs.Map.hcell_post, sourceEval, DiffCoeffs.AllowsBase.basicFull_trunc]
+-  exact h
++  exact (supplies_iff x a).mp h
++
++lemma Supplies.eval {a : (source D ⊤).hcell A i} (h : Supplies x a) :
++    @Eq ((coeffs (Fam D)).hcell A i) ((sourceEval D).hcell A i a) x :=
++  eq_of_heq ((heq_of_eq (supplied_source h)).trans (asSource_heq D x).symm)
+ 
+ lemma basic_bijective [Tray.Poincare.{0}]
+     (h : HasCoord (Fam D)) (s : (PDBase.basic R).tray.Safe L) (A : Cell J) (i : ℤ) :
+@@ -607,11 +667,24 @@
+     Function.Bijective (cEval d n A i) :=
+   ((model d n).eval_bijective (d.coord hc n) A i).comp (coarseSpec_bijective d n A i)
+ 
++abbrev Evaluated {B : Type} [CommRing B] (F : J ⥤ SchFT B)
++    (y : H F A i) (a : (source F ⊤).hcell A i) : Prop :=
++  @Eq ((coeffs (Fam F)).hcell A i) y ((sourceEval F).hcell A i a)
++
++private lemma finish_evaluation {B : Type} [CommRing B] {F : J ⥤ SchFT B}
++    {y x : H F A i} {a : (source F ⊤).hcell A i}
++    (h : Evaluated F y a) (g : Supplies x a) : y = x :=
++  Eq.trans h g.eval
++
+ lemma cEval_coarsen (n) (a : (fine p D n ⊤).hcell A i) :
+-    cEval d n A i ((coarsen p D n).hcell A i a) =
+-      (sourceEval (d.diag n)).hcell A i ((fineSpec d n ⊤).hcell A i a) := by
+-  rw [cEval, AddMonoidHom.comp_apply, TrayCoeffs.Map.square (coarseSpec_coarsen_arrow d n)]
+-  exact (model d n).eval_ofFine (PDBase.basic (Stage p R n)) rfl _
++    Evaluated (d.diag n) (cEval d n A i ((coarsen p D n).hcell A i a))
++      ((fineSpec d n ⊤).hcell A i a) := by
++  have e : cEval d n A i ((coarsen p D n).hcell A i a) =
++      (model d n).eval A i ((ofFine d n).hcell A i ((fineSpec d n ⊤).hcell A i a)) :=
++    congrArg ((model d n).eval A i) (TrayCoeffs.Map.square (coarseSpec_coarsen_arrow d n) a)
++  rw [e]
++  exact (model d n).eval_ofFine (PDBase.basic (Stage p R n)) rfl
++    ((fineSpec d n ⊤).hcell A i a)
+ 
+ lemma cEval_phi (n) (a : (coarse p D n).hcell A i) :
+     cEval d n A i ((phi D r n).hcell A i a) =
+@@ -627,7 +700,7 @@
+ 
+ lemma cEval_coarseVoucher (x : H D A i) (n) :
+     cEval d n A i (coarseVoucher d hc x n) = d.cut A i n x :=
+-  (cEval_coarsen d n (voucher d hc x n ⊤)).trans (voucher_spec d hc x n ⊤).eval
++  finish_evaluation (cEval_coarsen d n (voucher d hc x n ⊤)) (voucher_spec d hc x n ⊤)
+ 
+ /-- In coarse U the voucher classes respect Frobenius. -/
+ lemma phi_coarseVoucher (g : AbsPhi comparisonOp r D A i) (x) (n) :

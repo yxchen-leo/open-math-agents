@@ -1,0 +1,26 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Relative/ChartModel.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Relative/ChartModel.lean
+@@ -145,6 +145,12 @@
+     g.hcell W i (wrapped h r W i x) = wrapped h' r' W i x :=
+   h.pullD_natural r h' r' g φ e ec ej W i x
+ 
++abbrev pullValue (W : Cell J) (i : ℤ) (x : (u M m).hcell W i) :
++    hcell X W i := (h.pullD r).hcell W i x
++
++private lemma wrapped_value (W : Cell J) (i : ℤ) (x : (u M m).hcell W i) :
++    wrapped h r W i x = pullValue h r W i x := rfl
++
+ lemma wrapped_apply (W : Cell J) (i : ℤ) (x : (u M m).hcell W i) :
+     wrapped h r W i x = (h.pullD r).hcell W i x := rfl
+ 
+@@ -163,8 +169,8 @@
+ 
+ set_option maxHeartbeats 700000 in
+ lemma toBundle_apply (x : D.H m) :
+-    D.toBundle b x = (D.pullBundle b).hcell S.markCell S.r x :=
+-  wrapped_apply D.over b S.markCell S.r x
++    D.toBundle b x = pullValue D.over b S.markCell S.r x :=
++  wrapped_value D.over b S.markCell S.r x
+ 
+ variable {A : Type} [CommRing A]
+ 

@@ -1,0 +1,84 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPProjective.lean
+@@ -24,10 +24,19 @@
+ 
+ attribute [local irreducible] CxSh.Arrow.rg CxSh.god Coeffs.Arrow.hcell
+ 
++section
++attribute [local irreducible] DiffSpace.derived LogFam.space LogFam.Map.space
++
++def naiveView {K : Type} [CommRing K] (G : J ⥤ SchFT K) (W : Cell J) (n : ℤ) :
++    (coeffs (G ⋙ ofSFT (Sp K))).hcell W n ≃+ Piece.H G W n (N K) :=
++  logFamilyView G (ofSFT (Sp K)) W n
++
++end
++
+ def openView :
+     (coeffs (openUnits Z)).hcell Y i ≃+
+       Piece.H Z Y i (N (Qpbar p)) :=
+-  Piece.view Z Y i (coeffs (ofSFT (Sp (Qpbar p))))
++  naiveView Z Y i
+ 
+ /-- The map of cohomology on the diagram to the de Rham group. -/
+ def openClass :
+@@ -58,12 +67,58 @@
+ abbrev snJ : openUnits (X ⋙ openF p) ⟶ X ⋙ snF p :=
+   Functor.whiskerLeft X (SnPair.logJNat _)
+ 
++private lemma map_heq {I : Type*} [Category* I] (Z : J ⥤ I)
++    {A B C D : Iᵒᵖ ⥤ Cx} (ac : A = C) (bd : B = D)
++    (f : Cx.NatX A B) (g : Cx.NatX C D) (fg : HEq f g)
++    (x : H Z Y i A) (y : H Z Y i C) (xy : HEq x y) :
++    HEq (map Z Y i f x) (map Z Y i g y) := by
++  subst C
++  subst D
++  rw [eq_of_heq fg, eq_of_heq xy]
++
++private lemma view_heq {I : Type*} [Category* I] {S : LogSch}
++    (Z : J ⥤ I) (U : I ⥤ LogFam S) (x : (coeffs (Z ⋙ U)).hcell Y i) :
++    HEq (logFamilyView Z U Y i x) (view Z Y i (coeffs U) x) := HEq.rfl
++
++private lemma map_rg_heq {I : Type*} [Category* I] {S : LogSch}
++    {U V : I ⥤ LogFam S} (η : V ⟶ U) :
++    HEq ((DMap.ofHom η).eval DiffSpace.derived) (DMap.ofHom η).coeffArrow.rg :=
++  (DMap.ofHom η).of_rg (Int.castRingHom _) (Int.castRingHom _)
++    (fun _ _ _ _ f => HEq f (DMap.ofHom η).coeffArrow.rg) HEq.rfl
++
++private lemma view_lhs {I L : Type*} [Category* I] [Category* L] {S : LogSch}
++    (Z : J ⥤ I) (F : I ⥤ L) (U : I ⥤ LogFam S) (V : L ⥤ LogFam S)
++    (η : F ⋙ V ⟶ U) (x : (coeffs (Z ⋙ U)).hcell Y i) :
++    HEq (logFamilyView (Z ⋙ F) V Y i
++      ((DMap.ofHom (Functor.whiskerLeft Z η)).coeffArrow.hcell Y i x))
++      (view (Z ⋙ F) Y i (coeffs V) (((DMap.ofHom η).coeffArrow.pre Z).hcell Y i x)) :=
++  view_heq Y i (Z ⋙ F) V (((DMap.ofHom η).coeffArrow.pre Z).hcell Y i x)
++
++private lemma familyView_over {I L : Type*} [Category* I] [Category* L] {S : LogSch}
++    (Z : J ⥤ I) (F : I ⥤ L) (U : I ⥤ LogFam S) (V : L ⥤ LogFam S)
++    (η : F ⋙ V ⟶ U) (x : (coeffs (Z ⋙ U)).hcell Y i) :
++    logFamilyView (Z ⋙ F) V Y i
++      ((DMap.ofHom (Functor.whiskerLeft Z η)).coeffArrow.hcell Y i x) =
++    map Z Y i (P := LogFam.eval DiffSpace.derived U)
++      (Q := F.op ⋙ LogFam.eval DiffSpace.derived V)
++      ((DMap.ofHom η).eval DiffSpace.derived) (logFamilyView Z U Y i x) := by
++  let f := DMap.ofHom η
++  have ac : LogFam.eval DiffSpace.derived U = (coeffs U).Rsections := DR_eq U
++  have bd : F.op ⋙ LogFam.eval DiffSpace.derived V = F.op ⋙ (coeffs V).Rsections :=
++    congrArg (F.op ⋙ ·) (DR_eq V)
++  have fg : HEq (f.eval DiffSpace.derived) f.coeffArrow.rg := map_rg_heq η
++  have key := map_heq Y i Z ac bd (f.eval DiffSpace.derived) f.coeffArrow.rg fg
++    (logFamilyView Z U Y i x) (view Z Y i (coeffs U) x) (view_heq Y i Z U x)
++  have e := view_over Z Y i F (Q := coeffs V) f.coeffArrow x
++  have lhs := view_lhs Y i Z F U V η x
++  exact eq_of_heq ((lhs.trans (heq_of_eq e)).trans key.symm)
++
+ set_option maxHeartbeats 1200000 in
+ lemma openView_snJ (x) :
+     openView (X ⋙ openF p) Y i ((DMap.ofHom (snJ X)).coeffArrow.hcell Y i x) =
+       map X Y i (LogOpen (Qpbar p)) (snView X Y i x) :=
+-  view_over X Y i (openF p) (Q := coeffs (ofSFT _))
+-    (DMap.ofHom (SnPair.logJNat _)).coeffArrow x
++  familyView_over Y i X (openF p) (snF p) (ofSFT (Sp (Qpbar p)))
++    (SnPair.logJNat _) x
+ 
+ attribute [local irreducible] DiffSpace.derived LogFam.space LogFam.Map.space
+ 

@@ -1,0 +1,142 @@
+[
+  {
+    "name": "PublicSpiralResults",
+    "version": 34,
+    "mode": "lean",
+    "sha256": "6a7a1ad1a0a76a7386f577a76196006852c081974f46c669cc4c325f68203793",
+    "rc": 0,
+    "peak": 4279,
+    "seconds": 66.34,
+    "at": "2026-12-15T19:24:50.069161+00:00",
+    "log": {
+      "file": "PublicSpiralResults.34.txt",
+      "sha256": "c449abc33d32c4b3bb386e9667f4213ee5d23b200c288a125ada466f3ee06e52"
+    }
+  },
+  {
+    "name": "PublicSpiralResults",
+    "version": 34,
+    "mode": "replay",
+    "sha256": "6a7a1ad1a0a76a7386f577a76196006852c081974f46c669cc4c325f68203793",
+    "rc": 0,
+    "peak": 4061,
+    "seconds": 51.99,
+    "at": "2026-12-15T19:37:54.965327+00:00",
+    "log": {
+      "file": "PublicSpiralResults.34.replay.txt",
+      "sha256": "9edd637553b39392219465bd574bc4b3a88b464e2505d1e5c1c2c03106c764b9"
+    }
+  },
+  {
+    "name": "PublicCountResults",
+    "version": 34,
+    "mode": "lean",
+    "sha256": "0e35042da1d9d98b2512ee63fe9b40c8934894b92df1ce86c44795bb6f769b32",
+    "rc": 0,
+    "peak": 3978,
+    "seconds": 18.04,
+    "at": "2026-12-15T19:25:10.127844+00:00",
+    "log": {
+      "file": "PublicCountResults.34.txt",
+      "sha256": "f30a1177e7e553d2725e2c669fde6cc6e3b0649ea7699633726484c8c4cb76f8"
+    }
+  },
+  {
+    "name": "PublicCountResults",
+    "version": 34,
+    "mode": "replay",
+    "sha256": "0e35042da1d9d98b2512ee63fe9b40c8934894b92df1ce86c44795bb6f769b32",
+    "rc": 0,
+    "peak": 4068,
+    "seconds": 32.86,
+    "at": "2026-12-15T19:38:27.837812+00:00",
+    "log": {
+      "file": "PublicCountResults.34.replay.txt",
+      "sha256": "78ed12a8b5dee0525921d209fa904241dba5329640438f6ed610876dd697e9dd"
+    }
+  },
+  {
+    "name": "PublicSizeResults",
+    "version": 34,
+    "mode": "lean",
+    "sha256": "02127d72caadf6d897be22147a5ce4d5d46fb7393161874fb5b86856eaac15cc",
+    "rc": 0,
+    "peak": 3960,
+    "seconds": 14.27,
+    "at": "2026-12-15T19:25:28.412972+00:00",
+    "log": {
+      "file": "PublicSizeResults.34.txt",
+      "sha256": "2eefb6f1ca210f878b36a44443d26e87f551c5798fa9a1e9dea3b71f02cc461b"
+    }
+  },
+  {
+    "name": "PublicSizeResults",
+    "version": 34,
+    "mode": "replay",
+    "sha256": "02127d72caadf6d897be22147a5ce4d5d46fb7393161874fb5b86856eaac15cc",
+    "rc": 0,
+    "peak": 4052,
+    "seconds": 35.8,
+    "at": "2026-12-15T19:39:03.654205+00:00",
+    "log": {
+      "file": "PublicSizeResults.34.replay.txt",
+      "sha256": "434aefbbc74d3a0f1244653e2ff567384ad7b08c8b91c440507fa0850b886d05"
+    }
+  },
+  {
+    "name": "PublicTowerResults",
+    "version": 34,
+    "mode": "lean",
+    "sha256": "da1f52d8f93ee9940489346ba1d501998374ea5cd3efa1d99589e8079538aaf9",
+    "rc": 0,
+    "peak": 4065,
+    "seconds": 27.08,
+    "at": "2026-12-15T19:29:05.610717+00:00",
+    "log": {
+      "file": "PublicTowerResults.34.txt",
+      "sha256": "892291448b1de547edd0e7e49703f14f3a9b0932c154f83056f4995e4d7c3d75"
+    }
+  },
+  {
+    "name": "PublicTowerResults",
+    "version": 34,
+    "mode": "replay",
+    "sha256": "da1f52d8f93ee9940489346ba1d501998374ea5cd3efa1d99589e8079538aaf9",
+    "rc": 0,
+    "peak": 4101,
+    "seconds": 33.09,
+    "at": "2026-12-15T19:39:38.762700+00:00",
+    "log": {
+      "file": "PublicTowerResults.34.replay.txt",
+      "sha256": "44dcbe15cb087f2b5d0fdb6a3192d78cc4e0353ea3c5ca6b5abf360c2921216d"
+    }
+  },
+  {
+    "name": "PublicFinal",
+    "version": 34,
+    "mode": "lean",
+    "sha256": "2d9fe37a243daf1893561254848bf80202cde5e61958e03f989ec37c304fe5be",
+    "rc": 0,
+    "peak": 7697,
+    "seconds": 192.78,
+    "at": "2026-12-15T19:42:59.639473+00:00",
+    "log": {
+      "file": "PublicFinal.34.txt",
+      "sha256": "277f7b551a71e43dfc510bd950aa488e0fe580fc17e0f9ac9b69149f5e292075"
+    }
+  },
+  {
+    "name": "PublicFinal",
+    "version": 34,
+    "mode": "interface",
+    "sha256": "2d9fe37a243daf1893561254848bf80202cde5e61958e03f989ec37c304fe5be",
+    "rc": 0,
+    "peak": 7992,
+    "seconds": 29.32,
+    "at": "2026-12-15T19:50:25.324014+00:00",
+    "log": {
+      "file": "PublicFinal.34.interface.txt",
+      "sha256": "50ca9bd582fc01c94dfc24d79a4ba47fb1f7e38c1360fb4901ab2d06c30021be"
+    }
+  }
+]

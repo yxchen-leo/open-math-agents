@@ -1,0 +1,19 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/WeaveEt.lean
+@@ -76,7 +76,15 @@
+     change pay _ (tensorCoeff (pushPC h _ g) _) = _
+     rw [pushPC, tensorCoeff_comp, pay_lower]
+     exact congrArg (tensorCoeff (BT.lower h)) (pay_along g f x)
+-  shift h x := pay_shift h x
++  shift {L X s j i} h x := by
++    have hz : (periodsZOps p).shift (L := L) (X := X) h =
++        ((X.shiftETZX (SFT.forget _) p h).toLinearMap.baseChange (PC p L)).toAddMonoidHom :=
++      rfl
++    have hq : (periodsOps p).shift (L := L) (X := X) h =
++        ((X.shiftETX (SFT.forget _) p h).toLinearMap.baseChange (TC p L)).toAddMonoidHom :=
++      rfl
++    rw [hz, hq]
++    exact @pay_shift p _ X i L s j h x
+   cross h x y := pay_cross h x y
+ 
+ lemma periods_bijective (L X i) (n : ℕ) :

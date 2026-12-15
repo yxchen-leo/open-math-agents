@@ -1,0 +1,16 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/PPBatch.lean
+@@ -102,7 +102,12 @@
+ 
+ lemma batch_morph (n : ℕ) :
+     Morph (periodsZOps p) (vAct p n).ops (batch p n) where
+-  shift h x := (PM.shift_period p (fine _) n (baseO p) h x).symm
++  shift {L X s j i} h x := by
++    have hz : (periodsZOps p).shift (L := L) (X := X) h =
++        ((X.shiftETZX (SFT.forget _) p h).toLinearMap.baseChange (PC p L)).toAddMonoidHom :=
++      rfl
++    rw [hz]
++    exact (PM.shift_period p (fine L) n (baseO p) h x).symm
+   cross h x y := PM.period_tensorPair p (fine _) n (baseO p) h x y
+   res {L K X Y i} h g f x := by
+     change PC p L ⊗[ℤ_[p]] Y.ETZ p i at x

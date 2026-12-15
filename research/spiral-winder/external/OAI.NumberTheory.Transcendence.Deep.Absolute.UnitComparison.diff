@@ -1,0 +1,116 @@
+--- a/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/UnitComparison.lean
++++ b/lean/OAI/NumberTheory/Transcendence/Deep/Absolute/UnitComparison.lean
+@@ -179,9 +179,13 @@
+     (hy : (dlogInput B).gGlobal y)
+     (he : B.logJ.hom.log.gRawMap y = gUnitRaw B.U.X b)
+ 
++abbrev familySymbol {S : LogSch} (F : LogFam S) {y : F.total.log.GRaw}
++    (hy : F.total.log.gGlobal y) : (DiffSpace.derived.obj F.space).H 1 :=
++  F.diff.symbol hy
++
+ abbrev logClass :
+     ((Log (Qpbar p)).obj (op B)).H 1 :=
+-  B.family.diff.symbol hy
++  familySymbol B.family hy
+ 
+ include hy he in
+ lemma sn_symbol :
+@@ -192,7 +196,7 @@
+ 
+ lemma sn_matches :
+     here B 1 (snBasic p L) ((snChart p).symbol L B y) =
+-      here B 1 ((snOmega p).toTrunc L) (logClass B hy) :=
++      here B 1 ((snOmega p).toTrunc L) (B.family.diff.symbol hy) :=
+   DiffSh.AllowsBase.fine_symbol hy (permits p B) _ rfl L
+ 
+ private lemma symbol_allows {S T : Site} {R : RingSh S} {U : RingSh T}
+@@ -206,6 +210,35 @@
+     ← CxSh.Arrow.intoRsections, Cx.Hom.comp_H, AddMonoidHom.comp_apply,
+     Cx.Hom.H_cl _ (D.cycle_gDlog₁ hy), h.global_gDlog₁ hy hz he]
+ 
++private lemma familySymbol_pull {S T : LogSch} {F : LogFam S} {G : LogFam T}
++    {g : S ⟶ T} (f : F.Map G g)
++    {y z} (hy : G.total.log.gGlobal y) (hz : F.total.log.gGlobal z)
++    (e : f.hom.log.gRawMap y = z) :
++    (DiffSpace.derived.map f.space).H 1 (familySymbol G hy) = familySymbol F hz :=
++  symbol_allows f.allows hy hz e
++
++private abbrev familyDlog {S : LogSch} (F : LogFam S) {y : F.total.log.GRaw}
++    (hy : F.total.log.gGlobal y) : (DiffSpace.sections.obj F.space).E 1 :=
++  F.diff.gDlog₁ hy
++
++private lemma familyDlog_class {S : LogSch} (F : LogFam S) {y : F.total.log.GRaw}
++    (hy : F.total.log.gGlobal y) :
++    familySymbol F hy =
++      (DiffSpace.into.app F.space).H 1 ((DiffSpace.sections.obj F.space).cl (familyDlog F hy)) :=
++  rfl
++
++private lemma unitSymbol {K : Type} [CommRing K] (X : SchFT K) (a : Γ(X.X, ⊤)ˣ) :
++    familySymbol ((LogFam.ofSFT (Sp K)).obj X) (gGlobal_gUnitRaw a) =
++      ((Ninto K).app (op X)).H 1 (((NΓ K).obj (op X)).cl (X.dlog a)) :=
++  familyDlog_class ((LogFam.ofSFT (Sp K)).obj X) (gGlobal_gUnitRaw a)
++
++private lemma unitSymbol_pull {K : Type} [Field K] (P : SNC K) (a : Γ(P.U.X, ⊤)ˣ)
++    {y : P.family.total.log.GRaw} (hy : P.family.total.log.gGlobal y)
++    (he : P.logJ.hom.log.gRawMap y = gUnitRaw P.U.X a) :
++    ((LogOpen K).snAt P).H 1 (familySymbol P.family hy) =
++      ((Ninto K).app (op P.U)).H 1 (((NΓ K).obj (op P.U)).cl (P.U.dlog a)) :=
++  (familySymbol_pull P.logJ hy (gGlobal_gUnitRaw a) he).trans (unitSymbol P.U a)
++
+ include he in
+ lemma logClass_deRham :
+     singleFromLog 1 B (logClass B hy) = B.U.dlogD b := by
+@@ -213,7 +246,43 @@
+   rw [singleFromLog_eq, SFT.dlogD, SFT.singleD_formsD, dRforms,
+     Cx.NatX.comp_app, Cx.Hom.comp_H, AddMonoidHom.comp_apply]
+   apply congrArg
+-  exact symbol_allows (LogFam.Map.allows B.logJ) hy (gGlobal_gUnitRaw b) he
++  exact unitSymbol_pull B b hy he
++
++private lemma familySymbol_heq {S : LogSch} (F : LogFam S) {y : F.total.log.GRaw}
++    (h : F.total.log.gGlobal y) : HEq (familySymbol F h) (F.diff.symbol h) := HEq.rfl
++
++private lemma cast_match {P P' Q : Series.{0} (Sn p)} (e : P = P') (f : P'.Map Q)
++    (g : P.Map Q) (hf : HEq f g)
++    (x : ((P L).obj (op B)).H 1) (x' : ((P' L).obj (op B)).H 1)
++    (z : ((Q L).obj (op B)).H 1)
++    (hx : cast (congrArg (fun F => (((F L).obj (op B)).H 1 : Type _)) e) x = x')
++    (hz : z = ((f L).app (op B)).H 1 x') :
++    z = ((g L).app (op B)).H 1 x := by
++  subst P'
++  have := eq_of_heq hf
++  subst g
++  subst x'
++  exact hz
++
++private lemma logClass_cast :
++    cast (congrArg (fun F : Series.{0} (Sn p) => (((F L).obj (op B)).H 1 : Type _))
++      (logSeries_eq p)) (logClass B hy) = B.family.diff.symbol hy :=
++  eq_of_heq ((cast_heq _ _).trans (familySymbol_heq B.family hy))
++
++private lemma map_heq {P P' Q : Series.{0} (Sn p)} (e : P = P') (f : P'.Map Q) :
++    HEq f (show P.Map Q from by rw [e]; exact f) := by
++  subst P'
++  rfl
++
++private lemma logTruncate_heq : HEq (truncC p).rg (logTruncate p) :=
++  map_heq (logSeries_eq p) (truncC p).rg
++
++private lemma logClass_matches :
++    here B 1 (snBasic p L) ((snChart p).symbol L B y) =
++      ((logTruncate p L).app (op B)).H 1 (logClass B hy) :=
++  cast_match L B (logSeries_eq p) (truncC p).rg (logTruncate p) logTruncate_heq
++    (logClass B hy) (B.family.diff.symbol hy)
++    _ (logClass_cast L B hy) (sn_matches L B hy)
+ 
+ set_option maxHeartbeats 1000000 in
+ lemma witness_unit {e : Cyclo p (O p)} {κ : (single B.U).ETZ p 1}
+@@ -222,7 +291,7 @@
+       (PP.pay L ((-PD.t L ⊤ e) ⊗ₜ[ℤ_[p]] κ)) := by
+   obtain ⟨y, hy, he⟩ := (SnPair.extend_unit B B.logJ.hom rfl b).exists
+   rw [← logClass_deRham B b hy he]
+-  exact witness_single B 1 L _ _ _ (sn_matches L B hy)
++  exact witness_single B 1 L _ _ _ (logClass_matches L B hy)
+     ((sn_symbol L B b hy he).trans (loc_arithClass L b).symm)
+     (stamp_arithClass L b hk)
+ 
